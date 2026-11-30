@@ -1,8 +1,12 @@
 package net.midget807.disenchanted.mixin;
 
 import net.midget807.disenchanted.DisenchantedMain;
+import net.minecraft.client.particle.Particle;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
@@ -23,7 +27,7 @@ import java.util.Optional;
 
 abstract class SpawnEggItemMixin {
 
-    @Inject(method = "spawnMob", at = @At( "HEAD" ), cancellable = true)
+    @Inject(method = "spawnMob", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/item/ItemStack;consume(ILnet/minecraft/world/entity/LivingEntity;)V"), cancellable = true)
     private static void particlesOnUseSpawnEgg(
             EntityType<?> type,
             @Nullable LivingEntity user,
@@ -35,11 +39,13 @@ abstract class SpawnEggItemMixin {
             CallbackInfoReturnable<InteractionResult> cir
     ) {
 
-        DisenchantedMain.LOGGER.info("Used spawn egg");
+        ((ServerLevel) level).sendParticles(ParticleTypes.POOF, spawnPos.getX()+0.5, spawnPos.getY()+0.8, spawnPos.getZ()+0.5, 8, 0.3, 0.5, 0.3, 0.05);
+        ((ServerLevel) level).sendParticles(ParticleTypes.POOF, spawnPos.getX()+0.5, spawnPos.getY()+0.2, spawnPos.getZ()+0.5, 10, 0.3, 0.3, 0.3, 0);
 
+        //DisenchantedMain.LOGGER.info("Used spawn egg");
     }
 
-    @Inject(method = "spawnOffspringFromSpawnEgg", at = @At( "HEAD" ), cancellable = true)
+    @Inject(method = "spawnOffspringFromSpawnEgg", at = @At( value = "INVOKE", target = "Lnet/minecraft/world/item/ItemStack;consume(ILnet/minecraft/world/entity/LivingEntity;)V"), cancellable = true)
     private static void particlesOnOffspringFromSpawnEgg(
             Player player,
             Mob parent,
@@ -49,7 +55,10 @@ abstract class SpawnEggItemMixin {
             CallbackInfoReturnable<Optional<Mob>> cir
     ) {
 
-        DisenchantedMain.LOGGER.info("Created offspring");
+        ((ServerLevel) level).sendParticles(ParticleTypes.HEART, pos.x, pos.y+0.5, pos.z, 8, 0.3, 0.5, 0.3, 0.05);
+        ((ServerLevel) level).sendParticles(ParticleTypes.POOF, pos.x, pos.y+0.1, pos.z, 10, 0.3, 0.3, 0.3, 0);
+        ((ServerLevel) level).playSound(null, pos.x, pos.y, pos.z, SoundEvents.CAT_PURREOW_BABY, SoundSource.NEUTRAL,2, 2);
 
+        //DisenchantedMain.LOGGER.info("Created offspring");
     }
 }
