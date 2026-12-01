@@ -17,7 +17,7 @@
     ],
     "fallback": {
       "type": "minecraft:model",
-      "model": "disenchanted:item/firebirb"
+      "model": "disenchanted:item/firebirb_handheld"
     },
     "property": "minecraft:display_context"
   }
