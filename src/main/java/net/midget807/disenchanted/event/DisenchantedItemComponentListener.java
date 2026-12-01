@@ -15,17 +15,19 @@ import net.minecraft.world.entity.EquipmentSlotGroup;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
 import net.minecraft.world.item.component.ItemLore;
 import net.minecraft.world.item.component.TooltipDisplay;
 
 import java.util.List;
 
-public class DisenchantedItemComponentListener {
-    public static void execute() {
+public class DisenchantedItemComponentListener { public static void execute() {
         DefaultItemComponentEvents.MODIFY.register(context -> {
             context.modify(DisenchantedItems.OVERWORLD_TABLET, builder -> modifyOverworldTablet(builder));
             context.modify(DisenchantedItems.UNDERWORLD_TABLET, builder -> modifyUnderworldTablet(builder));
+
+            context.modify(DisenchantedItems.FIREBIRB, builder -> modifyFirebirb(builder));
         });
     }
 
@@ -46,5 +48,12 @@ public class DisenchantedItemComponentListener {
         builder.set(DisenchantedDataComponents.EXPANDABLE_TOOLTIP, new ExpandableTooltip(List.of(
                 Component.translatable("item.disenchanted.lore.overworld_tablet").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY).withItalic(true))
         )));
+    }
+
+    private static void modifyFirebirb(DataComponentMap.Builder builder) {
+
+        builder.set(DataComponents.RARITY, Rarity.RARE);
+        builder.set(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true);
+
     }
 }

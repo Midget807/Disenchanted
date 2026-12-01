@@ -31,7 +31,7 @@ public class DisenchantedItems {
     public static final Item REINFORCED_IRON_PLATING = register("reinforced_iron_plating", Item::new);
 
     public static final Item CHARYBDIS = register("charybdis", properties -> new Item(properties.sword(ToolMaterial.DIAMOND, 3.0F, -2.4F)));
-    public static final Item FIREBIRB = register("firebirb", properties -> new Item(properties.sword(ToolMaterial.DIAMOND, 5.0F, -2.4F)));
+    public static final Item FIREBIRB = register("firebirb", properties -> new Item(properties.sword(ToolMaterial.NETHERITE, 5.0F, -2.4F)));
 
     private static Item register(String name, Function<Item.Properties, Item> function) {
         Identifier id = DisenchantedMain.id(name);
