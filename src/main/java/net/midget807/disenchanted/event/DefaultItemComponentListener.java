@@ -2,6 +2,8 @@ package net.midget807.disenchanted.event;
 
 import net.fabricmc.fabric.api.item.v1.DefaultItemComponentEvents;
 import net.midget807.disenchanted.DisenchantedMain;
+import net.midget807.disenchanted.component.ExpandableTooltip;
+import net.midget807.disenchanted.registry.DisenchantedDataComponents;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.core.component.DataComponents;
@@ -23,6 +25,8 @@ import java.util.List;
 public class DefaultItemComponentListener {
     public static void execute() {
         DefaultItemComponentEvents.MODIFY.register(context -> {
+            context.modify(Items.VILLAGER_SPAWN_EGG, builder -> modifyVillagerSpawnEgg(builder));
+
             context.modify(Items.LEATHER_BOOTS, builder -> modifyLeatherBoots(builder));
             context.modify(Items.LEATHER_LEGGINGS, builder -> modifyLeatherLeggings(builder));
             context.modify(Items.LEATHER_CHESTPLATE, builder -> modifyLeatherChestplate(builder));
@@ -58,6 +62,14 @@ public class DefaultItemComponentListener {
             context.modify(Items.NETHERITE_CHESTPLATE, builder -> modifyNetheriteChestplate(builder));
             context.modify(Items.NETHERITE_HELMET, builder -> modifyNetheriteHelmet(builder));
         });
+    }
+
+    //Misc
+    private static void modifyVillagerSpawnEgg(DataComponentMap.Builder builder) {
+        builder.set(DataComponents.ITEM_NAME, Component.literal("Villager's Request"));
+        builder.set(DisenchantedDataComponents.EXPANDABLE_TOOLTIP, new ExpandableTooltip(List.of(
+                Component.translatable("item.disenchanted.lore.villager_invite").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY).withItalic(true))
+        )));
     }
 
     //Leather Armour
