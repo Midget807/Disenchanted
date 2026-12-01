@@ -28,5 +28,13 @@ public class DisenchantedItemGroups {
                     REINFORCED_IRON_PLATING
             );
         });
+
+        CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.COMBAT).register(output -> {
+            output.insertBefore(WOODEN_SWORD,
+                    FIREBIRB,
+                    DIGDAG,
+                    SKY_FRACTURE
+            );
+        });
     }
 }

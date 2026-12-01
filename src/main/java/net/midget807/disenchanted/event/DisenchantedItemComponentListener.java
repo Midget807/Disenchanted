@@ -28,6 +28,8 @@ public class DisenchantedItemComponentListener { public static void execute() {
             context.modify(DisenchantedItems.UNDERWORLD_TABLET, builder -> modifyUnderworldTablet(builder));
 
             context.modify(DisenchantedItems.FIREBIRB, builder -> modifyFirebirb(builder));
+            context.modify(DisenchantedItems.DIGDAG, builder -> modifyDigdag(builder));
+            context.modify(DisenchantedItems.SKY_FRACTURE, builder -> modifySkyFracture(builder));
         });
     }
 
@@ -52,8 +54,26 @@ public class DisenchantedItemComponentListener { public static void execute() {
 
     private static void modifyFirebirb(DataComponentMap.Builder builder) {
 
-        builder.set(DataComponents.RARITY, Rarity.RARE);
+        builder.set(DataComponents.RARITY, Rarity.EPIC);
         builder.set(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true);
+        builder.set(DataComponents.UNBREAKABLE, Unit.INSTANCE);
 
     }
+
+    private static void modifyDigdag(DataComponentMap.Builder builder) {
+
+        builder.set(DataComponents.RARITY, Rarity.EPIC);
+        builder.set(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true);
+        builder.set(DataComponents.UNBREAKABLE, Unit.INSTANCE);
+
+    }
+
+    private static void modifySkyFracture(DataComponentMap.Builder builder) {
+
+        builder.set(DataComponents.RARITY, Rarity.EPIC);
+        builder.set(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true);
+        builder.set(DataComponents.UNBREAKABLE, Unit.INSTANCE);
+
+    }
+
 }
