@@ -1,20 +1,6 @@
 {
   "values": [
-    "disenchanted:wandering_trader/emerald_packed_ice",
-    "disenchanted:wandering_trader/emerald_blue_ice",
-    "disenchanted:wandering_trader/emerald_gunpowder",
-    "disenchanted:wandering_trader/emerald_podzol",
-    "disenchanted:wandering_trader/emerald_acacia_log",
-    "disenchanted:wandering_trader/emerald_birch_log",
-    "disenchanted:wandering_trader/emerald_dark_oak_log",
-    "disenchanted:wandering_trader/emerald_jungle_log",
-    "disenchanted:wandering_trader/emerald_oak_log",
-    "disenchanted:wandering_trader/emerald_spruce_log",
-    "disenchanted:wandering_trader/emerald_cherry_log",
-    "disenchanted:wandering_trader/emerald_mangrove_log",
-    "disenchanted:wandering_trader/emerald_pale_oak_log",
-    "disenchanted:wandering_trader/emerald_poplar_log",
-    "disenchanted:wandering_trader/emerald_enchanted_iron_pickaxe",
+    "disenchanted:wandering_trader/emerald_request",
     "disenchanted:wandering_trader/emerald_long_invisibility_potion"
   ]
 }
