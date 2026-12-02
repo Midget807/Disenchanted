@@ -1,0 +1,12 @@
+{
+  "gives": {
+    "count": 3,
+    "id": "disenchanted:chain_mail"
+  },
+  "max_uses": 12,
+  "reputation_discount": 0.2,
+  "wants": {
+    "id": "minecraft:emerald"
+  },
+  "xp": 5
+}
