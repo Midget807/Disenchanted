@@ -1,12 +1,12 @@
 {
   "gives": {
-    "id": "minecraft:emerald"
+    "id": "minecraft:writable_book"
   },
   "max_uses": 12,
   "reputation_discount": 0.05,
   "wants": {
-    "count": 2,
-    "id": "minecraft:writable_book"
+    "count": 6,
+    "id": "minecraft:emerald"
   },
   "xp": 30
 }

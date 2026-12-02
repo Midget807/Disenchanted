@@ -1,0 +1,13 @@
+{
+  "gives": {
+    "count": 1,
+    "id": "minecraft:music_disc_creator_music_box"
+  },
+  "max_uses": 1,
+  "reputation_discount": 0.05,
+  "wants": {
+    "count": 31,
+    "id": "minecraft:emerald"
+  },
+  "xp": 10
+}

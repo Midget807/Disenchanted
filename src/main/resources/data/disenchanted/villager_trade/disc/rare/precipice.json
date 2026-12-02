@@ -1,0 +1,13 @@
+{
+  "gives": {
+    "count": 1,
+    "id": "minecraft:music_disc_precipice"
+  },
+  "max_uses": 1,
+  "reputation_discount": 0.05,
+  "wants": {
+    "count": 49,
+    "id": "minecraft:emerald"
+  },
+  "xp": 10
+}

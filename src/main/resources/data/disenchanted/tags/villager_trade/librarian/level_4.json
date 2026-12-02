@@ -1,8 +1,5 @@
 {
   "values": [
-    "disenchanted:librarian/4/writable_book_emerald",
-    "disenchanted:librarian/4/emerald_book_and_enchanted_book",
-    "disenchanted:librarian/4/emerald_clock",
-    "disenchanted:librarian/4/emerald_compass"
+    "#disenchanted:disc/rare"
   ]
 }
