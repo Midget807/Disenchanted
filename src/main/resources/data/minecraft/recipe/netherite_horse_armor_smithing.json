@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smithing_transform",
+  "addition": "minecraft:netherite_ingot",
+  "base": "minecraft:iron_horse_armor",
+  "result": {
+    "id": "minecraft:netherite_horse_armor"
+  },
+  "template": "disenchanted:underworld_tablet"
+}

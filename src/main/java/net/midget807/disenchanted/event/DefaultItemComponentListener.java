@@ -86,19 +86,11 @@ public class DefaultItemComponentListener {
 
         builder.set(DataComponents.ATTRIBUTE_MODIFIERS, ItemAttributeModifiers.builder()
                 .add(
-                        Attributes.MOVEMENT_SPEED,
-                        new AttributeModifier(
-                                DisenchantedMain.id("speed"),
-                                -0.25,
-                                AttributeModifier.Operation.ADD_MULTIPLIED_BASE
-                        ),
-                        EquipmentSlotGroup.ARMOR
-                ).add(
                         Attributes.ARMOR,
                         new AttributeModifier(
                                 DisenchantedMain.id("armor"),
                                 19,
-                                AttributeModifier.Operation.ADD_MULTIPLIED_BASE
+                                AttributeModifier.Operation.ADD_VALUE
                         ),
                         EquipmentSlotGroup.ARMOR
                 ).add(
@@ -106,6 +98,22 @@ public class DefaultItemComponentListener {
                         new AttributeModifier(
                                 DisenchantedMain.id("toughness"),
                                 3,
+                                AttributeModifier.Operation.ADD_VALUE
+                        ),
+                        EquipmentSlotGroup.ARMOR
+                ).add(
+                        Attributes.KNOCKBACK_RESISTANCE,
+                        new AttributeModifier(
+                                DisenchantedMain.id("kbres"),
+                                0.1,
+                                AttributeModifier.Operation.ADD_VALUE
+                        ),
+                        EquipmentSlotGroup.ARMOR
+                ).add(
+                        Attributes.MOVEMENT_SPEED,
+                        new AttributeModifier(
+                                DisenchantedMain.id("speed"),
+                                -0.25,
                                 AttributeModifier.Operation.ADD_MULTIPLIED_BASE
                         ),
                         EquipmentSlotGroup.ARMOR

@@ -48,7 +48,7 @@ public record ExpandableTooltip(List<Component> lines, List<Component> styledLin
         if (shiftKeyDown) {
             DisenchantedTextUtil.getWrappedText(this.styledLines).forEach(consumer);
         } else {
-            consumer.accept(Component.literal("Hold ").append(Component.literal("[Shift]").withColor(TextColor.GOLD)).append(Component.literal(" for more information.")));
+            consumer.accept(Component.literal("Hold ").withColor(TextColor.GRAY).append(Component.literal("[Shift]").withColor(TextColor.GOLD)).append(Component.literal(" for more information.").withColor(TextColor.GRAY)));
         }
     }
 

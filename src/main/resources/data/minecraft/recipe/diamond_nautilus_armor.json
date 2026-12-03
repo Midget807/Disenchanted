@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smithing_transform",
+  "addition": "disenchanted:heavy_crystal",
+  "base": "minecraft:iron_nautilus_armor",
+  "result": {
+    "id": "minecraft:diamond_nautilus_armor"
+  },
+  "template": "disenchanted:overworld_tablet"
+}
