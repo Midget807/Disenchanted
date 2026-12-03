@@ -3,10 +3,10 @@
     "id": "minecraft:saddle"
   },
   "max_uses": 12,
-  "reputation_discount": 0.2,
+  "reputation_discount": 0.05,
   "wants": {
     "count": 6,
     "id": "minecraft:emerald"
   },
-  "xp": 30
+  "xp": 2
 }

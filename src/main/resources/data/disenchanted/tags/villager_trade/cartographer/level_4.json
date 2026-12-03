@@ -1,20 +1,6 @@
 {
   "values": [
     "disenchanted:cartographer/4/emerald_item_frame",
-    "disenchanted:cartographer/4/emerald_white_banner",
-    "disenchanted:cartographer/4/emerald_orange_banner",
-    "disenchanted:cartographer/4/emerald_magenta_banner",
-    "disenchanted:cartographer/4/emerald_blue_banner",
-    "disenchanted:cartographer/4/emerald_light_blue_banner",
-    "disenchanted:cartographer/4/emerald_yellow_banner",
-    "disenchanted:cartographer/4/emerald_lime_banner",
-    "disenchanted:cartographer/4/emerald_pink_banner",
-    "disenchanted:cartographer/4/emerald_gray_banner",
-    "disenchanted:cartographer/4/emerald_cyan_banner",
-    "disenchanted:cartographer/4/emerald_purple_banner",
-    "disenchanted:cartographer/4/emerald_brown_banner",
-    "disenchanted:cartographer/4/emerald_green_banner",
-    "disenchanted:cartographer/4/emerald_red_banner",
-    "disenchanted:cartographer/4/emerald_black_banner"
+    "disenchanted:cartographer/4/emerald_horse"
   ]
 }
