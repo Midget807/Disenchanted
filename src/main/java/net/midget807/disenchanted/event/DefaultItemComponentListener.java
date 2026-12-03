@@ -25,7 +25,10 @@ import java.util.List;
 public class DefaultItemComponentListener {
     public static void execute() {
         DefaultItemComponentEvents.MODIFY.register(context -> {
+
             context.modify(Items.VILLAGER_SPAWN_EGG, builder -> modifyVillagerSpawnEgg(builder));
+
+            context.modify(Items.NETHERITE_HORSE_ARMOR, builder -> modifyNetheriteHorseArmor(builder));
 
             context.modify(Items.LEATHER_BOOTS, builder -> modifyLeatherBoots(builder));
             context.modify(Items.LEATHER_LEGGINGS, builder -> modifyLeatherLeggings(builder));
@@ -70,6 +73,22 @@ public class DefaultItemComponentListener {
         builder.set(DisenchantedDataComponents.EXPANDABLE_TOOLTIP, new ExpandableTooltip(List.of(
                 Component.translatable("item.disenchanted.lore.villager_invite").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY).withItalic(true))
         )));
+    }
+
+    private static void modifyNetheriteHorseArmor(DataComponentMap.Builder builder) {
+
+        builder.set(DataComponents.ATTRIBUTE_MODIFIERS, ItemAttributeModifiers.builder()
+                .add(
+                        Attributes.MOVEMENT_SPEED,
+                        new AttributeModifier(
+                                DisenchantedMain.id("speed"),
+                                -0.25,
+                                AttributeModifier.Operation.ADD_MULTIPLIED_BASE
+                        ),
+                        EquipmentSlotGroup.ARMOR
+                ).build()
+        );
+
     }
 
     //Leather Armour
