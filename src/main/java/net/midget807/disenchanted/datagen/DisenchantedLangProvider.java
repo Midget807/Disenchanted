@@ -34,7 +34,8 @@ public class DisenchantedLangProvider extends FabricLanguageProvider {
         addLore(translationBuilder, "overworld_tablet", "Holds the artisanal secret of alloying iron with dense crystal.\\n\\nUpgrades Iron gear to Diamond.\\n");
         addLore(translationBuilder, "underworld_tablet", "Holds the ancient secret of smithing with the Forbidden Alloy.\\n\\nUpgrades Iron gear to Netherite.\\n");
 
-        addLore(translationBuilder, "villager_invite", "A Villager's request to settle with you. Use on a block to spawn a Villager. \\n");
+        addLore(translationBuilder, "villager_invite", "A Villager's request to settle with you. Spawns a Villager. \\n");
+        addLore(translationBuilder, "goat_horn", "Upon blowing the horn, all players in a 5 block radius receive strength 1 for 60 seconds. Has a 5 minute cooldown.\\n");
 
         //addLore(translationBuilder, "overworld_tablet_line2", "Contains the artisanal secret of");
         //addLore(translationBuilder, "overworld_tablet_line3", "alloying iron with dense crystal");

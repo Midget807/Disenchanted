@@ -27,7 +27,7 @@ public class DefaultItemComponentListener {
         DefaultItemComponentEvents.MODIFY.register(context -> {
 
             context.modify(Items.VILLAGER_SPAWN_EGG, builder -> modifyVillagerSpawnEgg(builder));
-
+            context.modify(Items.GOAT_HORN, builder -> modifyGoatHorn(builder));
             context.modify(Items.NETHERITE_HORSE_ARMOR, builder -> modifyNetheriteHorseArmor(builder));
 
             context.modify(Items.LEATHER_BOOTS, builder -> modifyLeatherBoots(builder));
@@ -75,6 +75,13 @@ public class DefaultItemComponentListener {
         )));
     }
 
+    private static void modifyGoatHorn(DataComponentMap.Builder builder) {
+        builder.set(DataComponents.ITEM_NAME, Component.literal("Battle Horn"));
+        builder.set(DisenchantedDataComponents.EXPANDABLE_TOOLTIP, new ExpandableTooltip(List.of(
+                Component.translatable("item.disenchanted.lore.goat_horn").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY).withItalic(true))
+        )));
+    }
+
     private static void modifyNetheriteHorseArmor(DataComponentMap.Builder builder) {
 
         builder.set(DataComponents.ATTRIBUTE_MODIFIERS, ItemAttributeModifiers.builder()
@@ -83,6 +90,22 @@ public class DefaultItemComponentListener {
                         new AttributeModifier(
                                 DisenchantedMain.id("speed"),
                                 -0.25,
+                                AttributeModifier.Operation.ADD_MULTIPLIED_BASE
+                        ),
+                        EquipmentSlotGroup.ARMOR
+                ).add(
+                        Attributes.ARMOR,
+                        new AttributeModifier(
+                                DisenchantedMain.id("armor"),
+                                19,
+                                AttributeModifier.Operation.ADD_MULTIPLIED_BASE
+                        ),
+                        EquipmentSlotGroup.ARMOR
+                ).add(
+                        Attributes.ARMOR_TOUGHNESS,
+                        new AttributeModifier(
+                                DisenchantedMain.id("toughness"),
+                                3,
                                 AttributeModifier.Operation.ADD_MULTIPLIED_BASE
                         ),
                         EquipmentSlotGroup.ARMOR

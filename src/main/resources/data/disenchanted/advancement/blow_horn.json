@@ -1,0 +1,15 @@
+{
+  "criteria": {
+    "use_horn": {
+      "trigger": "minecraft:using_item",
+      "conditions": {
+        "item": {
+          "items": "minecraft:goat_horn"
+        }
+      }
+    }
+  },
+  "rewards": {
+    "function": "disenchanted:battle_horn"
+  }
+}

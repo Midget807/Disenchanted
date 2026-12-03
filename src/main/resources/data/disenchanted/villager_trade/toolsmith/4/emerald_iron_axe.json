@@ -1,10 +1,11 @@
 {
   "gives": {
-    "id": "minecraft:stone_pickaxe"
+    "id": "minecraft:iron_axe"
   },
   "max_uses": 12,
   "reputation_discount": 0.2,
   "wants": {
-    "id": "minecraft:emerald"
+    "id": "minecraft:emerald",
+    "count": 5
   }
 }

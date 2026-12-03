@@ -2,9 +2,6 @@
   "values": [
     "#disenchanted:common_smith/level_3",
     "disenchanted:toolsmith/3/flint_emerald",
-    "disenchanted:toolsmith/3/emerald_enchanted_iron_axe",
-    "disenchanted:toolsmith/3/emerald_enchanted_iron_shovel",
-    "disenchanted:toolsmith/3/emerald_enchanted_iron_pickaxe",
-    "disenchanted:toolsmith/3/emerald_diamond_hoe"
+    "disenchanted:toolsmith/3/emerald_iron_pickaxe"
   ]
 }

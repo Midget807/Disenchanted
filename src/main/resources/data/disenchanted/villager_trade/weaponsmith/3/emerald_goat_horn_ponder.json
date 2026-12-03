@@ -1,0 +1,15 @@
+{
+  "gives": {
+    "id": "minecraft:goat_horn",
+    "components": {
+      "minecraft:instrument": "ponder_goat_horn"
+    }
+  },
+  "max_uses": 12,
+  "reputation_discount": 0.05,
+  "wants": {
+    "count": 24,
+    "id": "minecraft:emerald"
+  },
+  "xp": 20
+}
