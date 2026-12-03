@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "disenchanted:item/charybdis"
+    "layer0": "disenchanted:item/infernal_shard"
   }
 }

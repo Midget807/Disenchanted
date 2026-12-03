@@ -37,6 +37,7 @@ public class DisenchantedLangProvider extends FabricLanguageProvider {
         addLore(translationBuilder, "villager_invite", "A Villager's request to settle with you. Spawns a Villager. \\n");
         addLore(translationBuilder, "goat_horn", "Upon blowing the horn, all players in a 5 block radius receive strength 1 for 60 seconds. Has a 5 minute cooldown.\\n");
 
+        addLore(translationBuilder, "infernal_shard", "Holds the enchanted power of the draconian edge.\\n");
         //addLore(translationBuilder, "overworld_tablet_line2", "Contains the artisanal secret of");
         //addLore(translationBuilder, "overworld_tablet_line3", "alloying iron with dense crystal");
 

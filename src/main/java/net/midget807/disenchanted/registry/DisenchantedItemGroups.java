@@ -25,7 +25,8 @@ public class DisenchantedItemGroups {
                     COPPER_PLATING,
                     GOLDEN_PLATING,
                     CHAIN_MAIL,
-                    REINFORCED_IRON_PLATING
+                    REINFORCED_IRON_PLATING,
+                    INFERNAL_SHARD
             );
         });
 
