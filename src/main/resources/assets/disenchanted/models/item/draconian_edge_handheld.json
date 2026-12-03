@@ -2,8 +2,8 @@
 	"format_version": "26.3",
 	"credit": "Made with Blockbench",
 	"textures": {
-		"0": "disenchanted:item/firebirb_handheld",
-		"particle": "disenchanted:item/firebirb_handheld"
+		"0": "disenchanted:item/draconian_edge_handheld",
+		"particle": "disenchanted:item/draconian_edge_handheld"
 	},
 	"elements": [
 		{

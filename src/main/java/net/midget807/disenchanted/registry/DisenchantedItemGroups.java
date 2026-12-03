@@ -31,8 +31,8 @@ public class DisenchantedItemGroups {
 
         CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.COMBAT).register(output -> {
             output.insertBefore(WOODEN_SWORD,
-                    FIREBIRB,
-                    DIGDAG,
+                    DRACONIAN_EDGE,
+                    SCYLLA,
                     SKY_FRACTURE
             );
         });

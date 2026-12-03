@@ -27,8 +27,8 @@ public class DisenchantedItemComponentListener { public static void execute() {
             context.modify(DisenchantedItems.OVERWORLD_TABLET, builder -> modifyOverworldTablet(builder));
             context.modify(DisenchantedItems.UNDERWORLD_TABLET, builder -> modifyUnderworldTablet(builder));
 
-            context.modify(DisenchantedItems.FIREBIRB, builder -> modifyFirebirb(builder));
-            context.modify(DisenchantedItems.DIGDAG, builder -> modifyDigdag(builder));
+            context.modify(DisenchantedItems.DRACONIAN_EDGE, builder -> modifyFirebirb(builder));
+            context.modify(DisenchantedItems.SCYLLA, builder -> modifyDigdag(builder));
             context.modify(DisenchantedItems.SKY_FRACTURE, builder -> modifySkyFracture(builder));
         });
     }
