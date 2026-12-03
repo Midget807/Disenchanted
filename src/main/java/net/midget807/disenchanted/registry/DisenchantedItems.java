@@ -33,7 +33,7 @@ public class DisenchantedItems {
     public static final Item CHARYBDIS = register("charybdis", properties -> new Item(properties.sword(ToolMaterial.DIAMOND, 3.0F, -2.4F)));
 
     public static final Item DRACONIAN_EDGE = register("draconian_edge", properties -> new Item(properties.sword(ToolMaterial.NETHERITE, 4.0F, -2.4F)));
-    public static final Item SKY_FRACTURE = register("sky_fracture", properties -> new Item(properties.spear(ToolMaterial.NETHERITE, 1.15F, 100.0F, 0.4F, 2.5F, 9.0F, 5.5F, 5.1F, 8.75F, 4.6F)));
+    public static final Item SKY_FRACTURE = register("sky_fracture", properties -> new Item(properties.spear(ToolMaterial.NETHERITE, 1.15F, 1.2F, 0.4F, 2.5F, 9.0F, 5.5F, 5.1F, 8.75F, 4.6F)));
     public static final Item SCYLLA = register("scylla", properties -> new Item(properties.sword(ToolMaterial.NETHERITE, 2.0F, -2F)));
 
     private static Item register(String name, Function<Item.Properties, Item> function) {
