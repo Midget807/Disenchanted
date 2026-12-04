@@ -39,6 +39,10 @@ public class DisenchantedModelProvider extends FabricModelProvider {
         this.generateWithCustomHandModel(itemModelGenerators, DisenchantedItems.SCYLLA);
 
         itemModelGenerators.generateFlatItem(DisenchantedItems.INFERNAL_SHARD, ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(DisenchantedItems.ABYSSOPALEGIC_SHARD, ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(DisenchantedItems.FRACTURED_SHARD, ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(DisenchantedItems.AERIALITE_SHARD, ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(DisenchantedItems.CRYSTALLISED_AFFINITY, ModelTemplates.FLAT_ITEM);
     }
 
     /** Generates the 16x16 GUI model and allows for a custom handheld model to be used. Append "_handheld" to assign the desired model JSON.

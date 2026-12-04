@@ -26,7 +26,11 @@ public class DisenchantedItemGroups {
                     GOLDEN_PLATING,
                     CHAIN_MAIL,
                     REINFORCED_IRON_PLATING,
-                    INFERNAL_SHARD
+                    ABYSSOPALEGIC_SHARD,
+                    INFERNAL_SHARD,
+                    FRACTURED_SHARD,
+                    AERIALITE_SHARD,
+                    CRYSTALLISED_AFFINITY
             );
         });
 

@@ -30,7 +30,11 @@ public class DisenchantedItemComponentListener { public static void execute() {
             context.modify(DisenchantedItems.DRACONIAN_EDGE, builder -> modifyFirebirb(builder));
             context.modify(DisenchantedItems.SCYLLA, builder -> modifyDigdag(builder));
             context.modify(DisenchantedItems.SKY_FRACTURE, builder -> modifySkyFracture(builder));
+            context.modify(DisenchantedItems.ABYSSOPALEGIC_SHARD, builder -> modifyAbyssopalegicShard(builder));
             context.modify(DisenchantedItems.INFERNAL_SHARD, builder -> modifyInfernalShard(builder));
+            context.modify(DisenchantedItems.FRACTURED_SHARD, builder -> modifyFracturedShard(builder));
+            context.modify(DisenchantedItems.AERIALITE_SHARD, builder -> modifyAerialiteShard(builder));
+            context.modify(DisenchantedItems.CRYSTALLISED_AFFINITY, builder -> modifyCrystallisedAffinity(builder));
         });
     }
 
@@ -77,12 +81,52 @@ public class DisenchantedItemComponentListener { public static void execute() {
 
     }
 
+    private static void modifyAbyssopalegicShard(DataComponentMap.Builder builder) {
+
+        builder.set(DataComponents.RARITY, Rarity.RARE);
+        builder.set(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true);
+        builder.set(DisenchantedDataComponents.EXPANDABLE_TOOLTIP, new ExpandableTooltip(List.of(
+                Component.translatable("item.disenchanted.lore.abyssopalegic_shard").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY).withItalic(true))
+        )));
+
+    }
+
     private static void modifyInfernalShard(DataComponentMap.Builder builder) {
 
         builder.set(DataComponents.RARITY, Rarity.RARE);
         builder.set(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true);
         builder.set(DisenchantedDataComponents.EXPANDABLE_TOOLTIP, new ExpandableTooltip(List.of(
                 Component.translatable("item.disenchanted.lore.infernal_shard").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY).withItalic(true))
+        )));
+
+    }
+
+    private static void modifyFracturedShard(DataComponentMap.Builder builder) {
+
+        builder.set(DataComponents.RARITY, Rarity.RARE);
+        builder.set(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true);
+        builder.set(DisenchantedDataComponents.EXPANDABLE_TOOLTIP, new ExpandableTooltip(List.of(
+                Component.translatable("item.disenchanted.lore.fractured_shard").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY).withItalic(true))
+        )));
+
+    }
+
+    private static void modifyAerialiteShard(DataComponentMap.Builder builder) {
+
+        builder.set(DataComponents.RARITY, Rarity.RARE);
+        builder.set(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true);
+        builder.set(DisenchantedDataComponents.EXPANDABLE_TOOLTIP, new ExpandableTooltip(List.of(
+                Component.translatable("item.disenchanted.lore.aerialite_shard").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY).withItalic(true))
+        )));
+
+    }
+
+    private static void modifyCrystallisedAffinity(DataComponentMap.Builder builder) {
+
+        builder.set(DataComponents.RARITY, Rarity.RARE);
+        builder.set(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true);
+        builder.set(DisenchantedDataComponents.EXPANDABLE_TOOLTIP, new ExpandableTooltip(List.of(
+                Component.translatable("item.disenchanted.lore.crystallised_affinity").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY).withItalic(true))
         )));
 
     }

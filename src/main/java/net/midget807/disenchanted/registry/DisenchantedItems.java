@@ -1,15 +1,16 @@
 package net.midget807.disenchanted.registry;
 
-import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
 import net.midget807.disenchanted.DisenchantedMain;
 import net.midget807.disenchanted.item.CustomSmithingTemplates;
+import net.midget807.disenchanted.item.custom.AbyssopalegicShardItem;
+import net.midget807.disenchanted.item.custom.AerialiteShardItem;
+import net.midget807.disenchanted.item.custom.FracturedShardItem;
 import net.midget807.disenchanted.item.custom.InfernalShardItem;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ToolMaterial;
 
@@ -35,7 +36,11 @@ public class DisenchantedItems {
     public static final Item SKY_FRACTURE = register("sky_fracture", properties -> new Item(properties.spear(ToolMaterial.NETHERITE, 1.15F, 1.2F, 0.4F, 2.5F, 9.0F, 5.5F, 5.1F, 8.75F, 4.6F)));
     public static final Item SCYLLA = register("scylla", properties -> new Item(properties.sword(ToolMaterial.NETHERITE, 2.0F, -2F)));
 
+    public static final Item ABYSSOPALEGIC_SHARD = register("abyssopalegic_shard", properties -> new AbyssopalegicShardItem(properties));
     public static final Item INFERNAL_SHARD = register("infernal_shard", properties -> new InfernalShardItem(properties));
+    public static final Item FRACTURED_SHARD = register("fractured_shard", properties -> new FracturedShardItem(properties));
+    public static final Item AERIALITE_SHARD = register("aerialite_shard", properties -> new AerialiteShardItem(properties));
+    public static final Item CRYSTALLISED_AFFINITY = register("crystallised_affinity", Item::new);
 
     private static Item register(String name, Function<Item.Properties, Item> function) {
         Identifier id = DisenchantedMain.id(name);
