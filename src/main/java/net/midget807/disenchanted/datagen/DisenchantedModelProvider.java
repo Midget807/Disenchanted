@@ -23,6 +23,12 @@ public class DisenchantedModelProvider extends FabricModelProvider {
 
     @Override
     public void generateItemModels(ItemModelGenerators itemModelGenerators) {
+
+        itemModelGenerators.generateFlatItem(DisenchantedItems.HARVEST_TABLET_FRAGMENT, ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(DisenchantedItems.VAULT_TABLET_FRAGMENT, ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(DisenchantedItems.FORTRESS_TABLET_FRAGMENT, ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(DisenchantedItems.BASTION_TABLET_FRAGMENT, ModelTemplates.FLAT_ITEM);
+
         itemModelGenerators.generateFlatItem(DisenchantedItems.OVERWORLD_TABLET, ModelTemplates.FLAT_ITEM);
         itemModelGenerators.generateFlatItem(DisenchantedItems.UNDERWORLD_TABLET, ModelTemplates.FLAT_ITEM);
 

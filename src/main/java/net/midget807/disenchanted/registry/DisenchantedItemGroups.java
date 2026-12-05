@@ -14,6 +14,10 @@ public class DisenchantedItemGroups {
 
         CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.INGREDIENTS).register(output -> {
             output.insertBefore(NETHERITE_UPGRADE_SMITHING_TEMPLATE,
+                    HARVEST_TABLET_FRAGMENT,
+                    VAULT_TABLET_FRAGMENT,
+                    FORTRESS_TABLET_FRAGMENT,
+                    BASTION_TABLET_FRAGMENT,
                     OVERWORLD_TABLET,
                     UNDERWORLD_TABLET
             );

@@ -24,6 +24,11 @@ public class DisenchantedItems {
     public static final Item OVERWORLD_TABLET = register("overworld_tablet", CustomSmithingTemplates::createDiamondUpgradeTemple);
     public static final Item UNDERWORLD_TABLET = register("underworld_tablet", CustomSmithingTemplates::createNetheriteUpgradeTemplate);
 
+    public static final Item HARVEST_TABLET_FRAGMENT = register("harvest_tablet_fragment", Item::new);
+    public static final Item VAULT_TABLET_FRAGMENT = register("vault_tablet_fragment", Item::new);
+    public static final Item FORTRESS_TABLET_FRAGMENT = register("fortress_tablet_fragment", Item::new);
+    public static final Item BASTION_TABLET_FRAGMENT = register("bastion_tablet_fragment", Item::new);
+
     public static final Item HEAVY_CRYSTAL = register("heavy_crystal", Item::new);
 
     public static final Item CUT_LEATHER = register("cut_leather", Item::new);
