@@ -73,6 +73,8 @@ public class DefaultItemComponentListener {
         builder.set(DisenchantedDataComponents.EXPANDABLE_TOOLTIP, new ExpandableTooltip(List.of(
                 Component.translatable("item.disenchanted.lore.villager_invite").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY).withItalic(true))
         )));
+
+        builder.set(DataComponents.MAX_STACK_SIZE, 1);
     }
 
     private static void modifyGoatHorn(DataComponentMap.Builder builder) {

@@ -1,0 +1,11 @@
+{
+  "gives": {
+    "id": "minecraft:cocoa_beans"
+  },
+  "max_uses": 7,
+  "reputation_discount": 0.05,
+  "wants": {
+    "id": "minecraft:emerald",
+    "count": 2
+  }
+}
