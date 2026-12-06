@@ -42,7 +42,8 @@ public class DisenchantedItemGroups {
             output.insertBefore(WOODEN_SWORD,
                     DRACONIAN_EDGE,
                     SCYLLA,
-                    SKY_FRACTURE
+                    SKY_FRACTURE,
+                    AEROLITE_MACE
             );
         });
     }

@@ -1,0 +1,33 @@
+{
+  "parent": "disenchanted:mythics/root",
+  "criteria": {
+    "scylla": {
+      "conditions": {
+        "items": [
+          {
+            "items": "disenchanted:scylla"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.mythics.scylla.description"
+    },
+    "icon": {
+      "id": "disenchanted:scylla"
+    },
+    "frame": "challenge",
+    "title": {
+      "translate": "advancements.mythics.scylla.title"
+    }
+  },
+  "requirements": [
+    [
+      "scylla"
+    ]
+  ],
+  "sends_telemetry_event": true
+}
