@@ -31,6 +31,42 @@ public class LootTableListener {
                      .apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 2)).build());
              builder.pool(pool.build());
         });
+
+        addLoot("blocks/wheat", key, pool -> {
+            pool
+                    .setRolls(ContextIntProviders.exactly(1))
+                    .when(LootItemRandomChanceCondition.randomChance(0.01f))
+                    .add(LootItem.lootTableItem(DisenchantedItems.HARVEST_TABLET_FRAGMENT))
+                    .apply(SetItemCountFunction.setCount(ContextIntProviders.exactly(1)).build());
+            builder.pool(pool.build());
+        });
+
+        addLoot("blocks/carrots", key, pool -> {
+            pool
+                    .setRolls(ContextIntProviders.exactly(1))
+                    .when(LootItemRandomChanceCondition.randomChance(0.01f))
+                    .add(LootItem.lootTableItem(DisenchantedItems.HARVEST_TABLET_FRAGMENT))
+                    .apply(SetItemCountFunction.setCount(ContextIntProviders.exactly(1)).build());
+            builder.pool(pool.build());
+        });
+
+        addLoot("blocks/potatoes", key, pool -> {
+            pool
+                    .setRolls(ContextIntProviders.exactly(1))
+                    .when(LootItemRandomChanceCondition.randomChance(0.01f))
+                    .add(LootItem.lootTableItem(DisenchantedItems.HARVEST_TABLET_FRAGMENT))
+                    .apply(SetItemCountFunction.setCount(ContextIntProviders.exactly(1)).build());
+            builder.pool(pool.build());
+        });
+
+        addLoot("blocks/beetroots", key, pool -> {
+            pool
+                    .setRolls(ContextIntProviders.exactly(1))
+                    .when(LootItemRandomChanceCondition.randomChance(0.01f))
+                    .add(LootItem.lootTableItem(DisenchantedItems.HARVEST_TABLET_FRAGMENT))
+                    .apply(SetItemCountFunction.setCount(ContextIntProviders.exactly(1)).build());
+            builder.pool(pool.build());
+        });
     }
 
     private static void addLoot(String name, ResourceKey<LootTable> key, Consumer<LootPool.Builder> pool) {
