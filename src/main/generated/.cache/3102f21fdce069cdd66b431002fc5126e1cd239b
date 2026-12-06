@@ -1,2 +1,18 @@
 // 26.3	-999999999-01-01T00:00:00	Disenchanted/Tags for minecraft:item
+35133e95f1c8fdd7a1c21afcc231fc0bffefb9a8 data/disenchanted/tags/item/advancement_disabler.json
+b7cd9e6be493e4ea71ebc878ab84a8e049d52ec5 data/disenchanted/tags/item/chainmail_armor.json
+3fa06a06f5199d32c47c428435527b7ba699854d data/disenchanted/tags/item/copper_armor.json
+18134a782538763f51c7aa814e03fe56ad4eb54e data/disenchanted/tags/item/copper_tools.json
+6aa426218f8573cbe41f2101ee6376c903610274 data/disenchanted/tags/item/diamond_armor.json
 d6016c13336d8840aeda66e7360db931d9be7dd4 data/disenchanted/tags/item/diamond_smithing_upgrade_templates.json
+e092cbcf7c1cd2c9eb97967d323aca7aa45549d3 data/disenchanted/tags/item/diamond_tools.json
+ab153ea3f7f6c0071205e1ec246950e36a5d00f2 data/disenchanted/tags/item/golden_armor.json
+1a0f09b0419713bd9fcdd66bb5a17b77b73a1bcc data/disenchanted/tags/item/golden_tools.json
+7f09c31013d499235930d9db6bdf2eb1ccdf2d21 data/disenchanted/tags/item/iron_armor.json
+060c78acad38c01d974aea3a2ff8c1287b4408f1 data/disenchanted/tags/item/iron_tools.json
+9d8c5d5a827debee4c2fb518a200930d115af382 data/disenchanted/tags/item/leather_armor.json
+3d38ec3f51ed53350e628f989df1cf2805086d3b data/disenchanted/tags/item/netherite_armor.json
+b6418e2b6d178af92ae954205267a4c3a49025a5 data/disenchanted/tags/item/netherite_tools.json
+5715f1bfefb6fe4c982bc0480ac84d41c5c9f45b data/disenchanted/tags/item/stone_tools.json
+30351bcc005a82471a0b8ef44b205fa03776398d data/disenchanted/tags/item/unbreakable.json
+75c2367ef53ee74f77ac0b8a919163edff282904 data/disenchanted/tags/item/wooden_tools.json

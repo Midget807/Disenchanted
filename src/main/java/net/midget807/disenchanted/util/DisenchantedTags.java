@@ -8,7 +8,7 @@ import net.minecraft.world.level.block.Block;
 
 public class DisenchantedTags {
     public static class Blocks {
-
+        public static final TagKey<Block> EMPTY_TAG = createTag("advancement_disabler");
 
         private static TagKey<Block> createTag(String name) {
             return TagKey.create(Registries.BLOCK, DisenchantedMain.id(name));
@@ -16,8 +16,25 @@ public class DisenchantedTags {
     }
 
     public static class Items {
+        public static final TagKey<Item> EMPTY_TAG = createTag("advancement_disabler");
         public static final TagKey<Item> DIAMOND_SMITHING_UPGRADE_TEMPLATES = createTag("diamond_smithing_upgrade_templates");
         public static final TagKey<Item> POTIONS = createTag("potions");
+        public static final TagKey<Item> UNBREAKABLE = createTag("unbreakable");
+        
+        public static final TagKey<Item> WOODEN_TOOLS = createTag("wooden_tools");
+        public static final TagKey<Item> STONE_TOOLS = createTag("stone_tools");
+        public static final TagKey<Item> COPPER_TOOLS = createTag("copper_tools");
+        public static final TagKey<Item> GOLDEN_TOOLS = createTag("golden_tools");
+        public static final TagKey<Item> IRON_TOOLS = createTag("iron_tools");
+        public static final TagKey<Item> DIAMOND_TOOLS = createTag("diamond_tools");
+        public static final TagKey<Item> NETHERITE_TOOLS = createTag("netherite_tools");
+        public static final TagKey<Item> LEATHER_ARMOR = createTag("leather_armor");
+        public static final TagKey<Item> CHAINMAIL_ARMOR = createTag("chainmail_armor");
+        public static final TagKey<Item> COPPER_ARMOR = createTag("copper_armor");
+        public static final TagKey<Item> GOLDEN_ARMOR = createTag("golden_armor");
+        public static final TagKey<Item> IRON_ARMOR = createTag("iron_armor");
+        public static final TagKey<Item> DIAMOND_ARMOR = createTag("diamond_armor");
+        public static final TagKey<Item> NETHERITE_ARMOR = createTag("netherite_armor");
 
         private static TagKey<Item> createTag(String name) {
             return TagKey.create(Registries.ITEM, DisenchantedMain.id(name));

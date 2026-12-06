@@ -1,10 +1,10 @@
 {
   "criteria": {
-    "barrier": {
+    "has_amethyst": {
       "conditions": {
         "items": [
           {
-            "items": "minecraft:barrier"
+            "items": "minecraft:amethyst_shard"
           }
         ]
       },
@@ -13,21 +13,21 @@
   },
   "display": {
     "announce_to_chat": false,
-    "background": "minecraft:gui/advancements/backgrounds/nether",
+    "background": "disenchanted:gui/advancements/background/mythics",
     "description": {
-      "translate": "advancements.story.root.description"
+      "translate": "advancements.disenchanted.mythic.root.description"
     },
     "icon": {
-      "id": "minecraft:barrier"
+      "id": "disenchanted:overworld_tablet"
     },
     "show_toast": false,
     "title": {
-      "translate": "advancements.nether.all_effects.title"
+      "translate": "advancements.disenchanted.mythic.root.title"
     }
   },
   "requirements": [
     [
-      "barrier"
+      "has_amethyst"
     ]
   ],
   "sends_telemetry_event": true

@@ -1,0 +1,16 @@
+{
+  "values": [
+    "#disenchanted:wooden_tools",
+    "#disenchanted:stone_tools",
+    "#disenchanted:copper_tools",
+    "#disenchanted:golden_tools",
+    "#disenchanted:diamond_tools",
+    "#disenchanted:netherite_tools",
+    "#disenchanted:leather_armor",
+    "#disenchanted:chainmail_armor",
+    "#disenchanted:copper_armor",
+    "#disenchanted:golden_armor",
+    "#disenchanted:diamond_armor",
+    "#disenchanted:netherite_armor"
+  ]
+}

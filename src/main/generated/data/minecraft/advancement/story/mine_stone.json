@@ -1,11 +1,11 @@
 {
   "parent": "minecraft:story/root",
   "criteria": {
-    "barrier": {
+    "crafting_table": {
       "conditions": {
         "items": [
           {
-            "items": "minecraft:barrier"
+            "items": "#disenchanted:advancement_disabler"
           }
         ]
       },
@@ -14,19 +14,19 @@
   },
   "display": {
     "description": {
-      "translate": "advancements.nether.all_effects.title"
+      "translate": "advancements.story.mine_stone.description"
     },
     "icon": {
-      "id": "minecraft:barrier"
+      "id": "minecraft:wooden_pickaxe"
     },
     "title": {
-      "translate": "advancements.nether.all_effects.title"
+      "translate": "advancements.story.mine_stone.title"
     }
   },
   "requirements": [
     [
-      "barrier"
+      "crafting_table"
     ]
   ],
-  "sends_telemetry_event": false
+  "sends_telemetry_event": true
 }

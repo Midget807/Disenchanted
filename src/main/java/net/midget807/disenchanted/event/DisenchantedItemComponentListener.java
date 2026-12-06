@@ -5,20 +5,22 @@ import net.midget807.disenchanted.DisenchantedMain;
 import net.midget807.disenchanted.component.ExpandableTooltip;
 import net.midget807.disenchanted.registry.DisenchantedDataComponents;
 import net.midget807.disenchanted.registry.DisenchantedItems;
+import net.midget807.disenchanted.util.DisenchantedTags;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.Style;
 import net.minecraft.util.Unit;
 import net.minecraft.world.entity.EquipmentSlotGroup;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
-import net.minecraft.world.item.component.ItemLore;
-import net.minecraft.world.item.component.TooltipDisplay;
+import org.w3c.dom.Attr;
 
 import java.util.List;
 
@@ -35,6 +37,25 @@ public class DisenchantedItemComponentListener { public static void execute() {
             context.modify(DisenchantedItems.FRACTURED_SHARD, builder -> modifyFracturedShard(builder));
             context.modify(DisenchantedItems.AERIALITE_SHARD, builder -> modifyAerialiteShard(builder));
             context.modify(DisenchantedItems.CRYSTALLISED_AFFINITY, builder -> modifyCrystallisedAffinity(builder));
+
+            BuiltInRegistries.ITEM.forEach(item -> {
+                ItemStack stack = new ItemStack(item);
+                if (stack.get(DataComponents.TOOL) != null || stack.get(DataComponents.WEAPON) != null || stack.is(DisenchantedTags.Items.UNBREAKABLE)) {
+                    // Makes all tools and weapons, and items in the Unbreakable tag unbreakable
+                    context.modify(item, builder -> builder.set(DataComponents.UNBREAKABLE, Unit.INSTANCE));
+
+                    // Tool material base modifiers
+                    if (stack.is(DisenchantedTags.Items.DIAMOND_TOOLS) && stack.get(DataComponents.ATTRIBUTE_MODIFIERS) != null) {
+                        ItemAttributeModifiers itemAttributeModifiers = stack.get(DataComponents.ATTRIBUTE_MODIFIERS)
+                                .withModifierAdded(
+                                        Attributes.MINING_EFFICIENCY,
+                                        new AttributeModifier(DisenchantedMain.id("tool_efficiency"), 26.0, AttributeModifier.Operation.ADD_VALUE),
+                                        EquipmentSlotGroup.MAINHAND
+                                );
+                        context.modify(item, builder -> builder.set(DataComponents.ATTRIBUTE_MODIFIERS, itemAttributeModifiers));
+                    }
+                }
+            });
         });
     }
 
