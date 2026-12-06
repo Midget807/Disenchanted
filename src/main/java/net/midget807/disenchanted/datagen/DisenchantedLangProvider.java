@@ -68,6 +68,8 @@ public class DisenchantedLangProvider extends FabricLanguageProvider {
         addProgressionAdvancement(translationBuilder, "underworld_tablet", "Knowledge of the Ancients", "Obtain an Underworld Tablet by combining two tablet fragments");
         addProgressionAdvancement(translationBuilder, "titans_armour", "Titan's Armour", "Smith netherite armour using an Underworld Tablet and a Netherite Ingot");
         addProgressionAdvancement(translationBuilder, "tools_of_the_underworld", "Tools of the Underworld", "Smith netherite tools using an Underworld Tablet and a Netherite Ingot");
+
+        addMythicsAdvancement(translationBuilder, "root", "Mythics", "The most powerful weapons await you");
     }
 
     /** Adds translation for Smithing Template tooltips. Uses the prepended string of <blockquote><pre>"item.disenchanted.smithing_template."</pre></blockquote>. <br>
@@ -101,6 +103,17 @@ public class DisenchantedLangProvider extends FabricLanguageProvider {
     public static void addProgressionAdvancement(TranslationBuilder translationBuilder, String append, String title, String description) {
         translationBuilder.add("advancements.progression.".concat(append).concat(".title"), title);
         translationBuilder.add("advancements.progression.".concat(append).concat(".description"), description);
+    }
+
+    /** Adds translation for Disenchanted's custom mythics advancements. Defines both a title and description for a given advancement under the following translation key: <blockquote><pre>advancements.progression.[append]</pre></blockquote>
+     * @param translationBuilder translationBuilder
+     * @param append The id of the advancement, eg "decent_tools"
+     * @param title The title of the Advancement, eg "Decent Tools"
+     * @param description The description of the Advancement, eg "Obtain an Iron Pickaxe"
+     */
+    public static void addMythicsAdvancement(TranslationBuilder translationBuilder, String append, String title, String description) {
+        translationBuilder.add("advancements.mythics.".concat(append).concat(".title"), title);
+        translationBuilder.add("advancements.mythics.".concat(append).concat(".description"), description);
     }
 
 

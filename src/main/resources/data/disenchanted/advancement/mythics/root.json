@@ -1,10 +1,10 @@
 {
   "criteria": {
-    "crafting_table": {
+    "amethyst_shard": {
       "conditions": {
         "items": [
           {
-            "items": "minecraft:crafting_table"
+            "items": "minecraft:amethyst_shard"
           }
         ]
       },
@@ -13,21 +13,21 @@
   },
   "display": {
     "announce_to_chat": false,
-    "background": "disenchanted:gui/advancements/background/progression",
+    "background": "disenchanted:gui/advancements/background/mythics",
     "description": {
-      "translate": "advancements.progression.root.description"
+      "translate": "advancements.mythics.root.description"
     },
     "icon": {
-      "id": "minecraft:crafting_table"
+      "id": "minecraft:amethyst_shard"
     },
     "show_toast": false,
     "title": {
-      "translate": "advancements.progression.root.title"
+      "translate": "advancements.mythics.root.title"
     }
   },
   "requirements": [
     [
-      "crafting_table"
+      "amethyst_shard"
     ]
   ],
   "sends_telemetry_event": false
