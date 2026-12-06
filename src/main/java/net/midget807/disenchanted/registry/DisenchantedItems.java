@@ -40,6 +40,7 @@ public class DisenchantedItems {
     public static final Item DRACONIAN_EDGE = register("draconian_edge", properties -> new Item(properties.sword(ToolMaterial.NETHERITE, 4.0F, -2.4F)));
     public static final Item SKY_FRACTURE = register("sky_fracture", properties -> new Item(properties.spear(ToolMaterial.NETHERITE, 1.15F, 1.2F, 0.4F, 2.5F, 9.0F, 5.5F, 5.1F, 8.75F, 4.6F)));
     public static final Item SCYLLA = register("scylla", properties -> new Item(properties.sword(ToolMaterial.NETHERITE, 2.0F, -2F)));
+    public static final Item AEROLITE_MACE = register("aerolite_mace", properties -> new Item(properties.sword(ToolMaterial.NETHERITE, 2.0F, -2F)));
 
     public static final Item ABYSSOPALEGIC_SHARD = register("abyssopalegic_shard", properties -> new AbyssopalegicShardItem(properties));
     public static final Item INFERNAL_SHARD = register("infernal_shard", properties -> new InfernalShardItem(properties));

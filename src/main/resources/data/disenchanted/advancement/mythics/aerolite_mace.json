@@ -1,0 +1,33 @@
+{
+  "parent": "disenchanted:mythics/root",
+  "criteria": {
+    "aerolite_mace": {
+      "conditions": {
+        "items": [
+          {
+            "items": "disenchanted:aerolite_mace"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.mythics.aerolite_mace.description"
+    },
+    "icon": {
+      "id": "disenchanted:aerolite_mace"
+    },
+    "frame": "challenge",
+    "title": {
+      "translate": "advancements.mythics.aerolite_mace.title"
+    }
+  },
+  "requirements": [
+    [
+      "aerolite_mace"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

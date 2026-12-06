@@ -1,0 +1,33 @@
+{
+  "parent": "disenchanted:mythics/root",
+  "criteria": {
+    "draconian_edge": {
+      "conditions": {
+        "items": [
+          {
+            "items": "disenchanted:draconian_edge"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.mythics.draconian_edge.description"
+    },
+    "icon": {
+      "id": "disenchanted:draconian_edge"
+    },
+    "frame": "challenge",
+    "title": {
+      "translate": "advancements.mythics.draconian_edge.title"
+    }
+  },
+  "requirements": [
+    [
+      "draconian_edge"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

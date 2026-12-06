@@ -1,0 +1,33 @@
+{
+  "parent": "disenchanted:mythics/root",
+  "criteria": {
+    "sky_fracture": {
+      "conditions": {
+        "items": [
+          {
+            "items": "disenchanted:sky_fracture"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.mythics.sky_fracture.description"
+    },
+    "icon": {
+      "id": "disenchanted:sky_fracture"
+    },
+    "frame": "challenge",
+    "title": {
+      "translate": "advancements.mythics.sky_fracture.title"
+    }
+  },
+  "requirements": [
+    [
+      "sky_fracture"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

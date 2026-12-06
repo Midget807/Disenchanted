@@ -70,6 +70,10 @@ public class DisenchantedLangProvider extends FabricLanguageProvider {
         addProgressionAdvancement(translationBuilder, "tools_of_the_underworld", "Tools of the Underworld", "Smith netherite tools using an Underworld Tablet and a Netherite Ingot");
 
         addMythicsAdvancement(translationBuilder, "root", "Mythics", "The most powerful weapons await you");
+        addMythicsAdvancement(translationBuilder, "sky_fracture", "Spear of the Cosmos", "Wield the Sky Fracture");
+        addMythicsAdvancement(translationBuilder, "aerolite_mace", "Mace of the Heavens", "Wield the Aerolite Mace");
+        addMythicsAdvancement(translationBuilder, "scylla", "Dagger of the Deep Sea", "Wield Scylla's Blade");
+        addMythicsAdvancement(translationBuilder, "draconian_edge", "Sword of the Inferno", "Wield the Draconian Edge");
     }
 
     /** Adds translation for Smithing Template tooltips. Uses the prepended string of <blockquote><pre>"item.disenchanted.smithing_template."</pre></blockquote>. <br>
