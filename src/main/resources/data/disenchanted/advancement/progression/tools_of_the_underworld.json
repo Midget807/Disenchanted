@@ -14,13 +14,13 @@
   },
   "display": {
     "description": {
-      "translate": "advancements.progression.tools_of_the_heavens.description"
+      "translate": "advancements.progression.tools_of_the_underworld.description"
     },
     "icon": {
       "id": "minecraft:netherite_pickaxe"
     },
     "title": {
-      "translate": "advancements.progression.tools_of_the_heavens.title"
+      "translate": "advancements.progression.tools_of_the_underworld.title"
     }
   },
   "requirements": [

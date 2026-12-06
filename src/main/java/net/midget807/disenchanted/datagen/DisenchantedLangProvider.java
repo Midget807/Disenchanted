@@ -50,12 +50,12 @@ public class DisenchantedLangProvider extends FabricLanguageProvider {
 
         addProgressionAdvancement(translationBuilder, "root", "Disenchanted", "And so it begins...");
         addProgressionAdvancement(translationBuilder, "stone_age", "Stone Age", "Mine stone with a wooden pickaxe");
-        addProgressionAdvancement(translationBuilder, "iron_age", "Iron Age", "Smelt your first iron ingot");
+        addProgressionAdvancement(translationBuilder, "iron_age", "Acquire Hardware", "Smelt your first iron ingot");
 
         addProgressionAdvancement(translationBuilder, "decent_tools", "Decent Tools", "Obtain an iron pickaxe");
-        addProgressionAdvancement(translationBuilder, "rudimentary_armour", "Rudimentary Armour", "Craft chainmail armour. It should suffice for now");
+        addProgressionAdvancement(translationBuilder, "rudimentary_armour", "Rudimentary Armour", "Craft chainmail armour");
 
-        addProgressionAdvancement(translationBuilder, "diamonds", "Diamonds!", "Acquire diamonds");
+        addProgressionAdvancement(translationBuilder, "diamonds", "Diamonds", "Acquire diamonds");
         addProgressionAdvancement(translationBuilder, "improved_armour", "Improved Armour", "Craft stronger iron armour from reinforced iron plating");
 
         addProgressionAdvancement(translationBuilder, "volcanic_glass", "Ice Bucket Challenge", "Obtain obsidian (an iron pickaxe now works too!)");

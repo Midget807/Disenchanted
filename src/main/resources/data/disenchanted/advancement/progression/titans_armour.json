@@ -44,7 +44,7 @@
   },
   "display": {
     "description": {
-      "translate": "advancements.progression.paladins_armour.description"
+      "translate": "advancements.progression.titans_armour.description"
     },
     "icon": {
       "id": "minecraft:netherite_chestplate"
