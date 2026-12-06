@@ -105,8 +105,8 @@ public class DisenchantedLangProvider extends FabricLanguageProvider {
      * @param description The description of the Advancement, eg "Obtain an Iron Pickaxe"
      */
     public static void addProgressionAdvancement(TranslationBuilder translationBuilder, String append, String title, String description) {
-        translationBuilder.add("advancements.progression.".concat(append).concat(".title"), title);
-        translationBuilder.add("advancements.progression.".concat(append).concat(".description"), description);
+        translationBuilder.add("advancements.disenchanted.progression.".concat(append).concat(".title"), title);
+        translationBuilder.add("advancements.disenchanted.progression.".concat(append).concat(".description"), description);
     }
 
     /** Adds translation for Disenchanted's custom mythics advancements. Defines both a title and description for a given advancement under the following translation key: <blockquote><pre>advancements.progression.[append]</pre></blockquote>
@@ -116,8 +116,8 @@ public class DisenchantedLangProvider extends FabricLanguageProvider {
      * @param description The description of the Advancement, eg "Obtain an Iron Pickaxe"
      */
     public static void addMythicsAdvancement(TranslationBuilder translationBuilder, String append, String title, String description) {
-        translationBuilder.add("advancements.mythics.".concat(append).concat(".title"), title);
-        translationBuilder.add("advancements.mythics.".concat(append).concat(".description"), description);
+        translationBuilder.add("advancements.disenchanted.mythics.".concat(append).concat(".title"), title);
+        translationBuilder.add("advancements.disenchanted.mythics.".concat(append).concat(".description"), description);
     }
 
 

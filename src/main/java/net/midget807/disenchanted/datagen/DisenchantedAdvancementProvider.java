@@ -38,6 +38,22 @@ public class DisenchantedAdvancementProvider extends FabricAdvancementProvider {
 
     }
 
+    private void generateMythicAdvancements(HolderLookup.RegistryLookup<Item> items, HolderLookup.RegistryLookup<Block> blocks, Consumer<AdvancementHolder> output) {
+        AdvancementHolder root = Advancement.Builder.advancement()
+                .rootDisplay(
+                        DisenchantedItems.OVERWORLD_TABLET,
+                        Component.translatable("advancements.disenchanted.mythics.root.title"),
+                        Component.translatable("advancements.disenchanted.mythics.root.description"),
+                        DisenchantedMain.id("gui/advancements/background/mythics"),
+                        AdvancementType.TASK,
+                        false,
+                        false,
+                        false
+                )
+                .addCriterion("has_amethyst", InventoryChangeTrigger.TriggerInstance.hasItems(ItemPredicate.Builder.item().of(items, Items.AMETHYST_SHARD)))
+                .save(output, DisenchantedMain.id("mythic/root"));
+    }
+
     private void overrideVanillaStoryAdvancements(HolderLookup.Provider registryLookup, Consumer<AdvancementHolder> output) {
         AdvancementHolder root = Advancement.Builder.advancement()
                 .rootDisplay(
@@ -249,19 +265,4 @@ public class DisenchantedAdvancementProvider extends FabricAdvancementProvider {
                 .save(output, Identifier.withDefaultNamespace("story/enter_the_end"));
     }
 
-    private void generateMythicAdvancements(HolderLookup.RegistryLookup<Item> items, HolderLookup.RegistryLookup<Block> blocks, Consumer<AdvancementHolder> output) {
-        AdvancementHolder root = Advancement.Builder.advancement()
-                .rootDisplay(
-                        DisenchantedItems.OVERWORLD_TABLET,
-                        Component.translatable("advancements.disenchanted.mythic.root.title"),
-                        Component.translatable("advancements.disenchanted.mythic.root.description"),
-                        DisenchantedMain.id("gui/advancements/background/mythics"),
-                        AdvancementType.TASK,
-                        false,
-                        false,
-                        false
-                )
-                .addCriterion("has_amethyst", InventoryChangeTrigger.TriggerInstance.hasItems(ItemPredicate.Builder.item().of(items, Items.AMETHYST_SHARD)))
-                .save(output, DisenchantedMain.id("mythic/root"));
-    }
 }

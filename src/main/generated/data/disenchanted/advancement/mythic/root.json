@@ -15,14 +15,14 @@
     "announce_to_chat": false,
     "background": "disenchanted:gui/advancements/background/mythics",
     "description": {
-      "translate": "advancements.disenchanted.mythic.root.description"
+      "translate": "advancements.disenchanted.mythics.root.description"
     },
     "icon": {
       "id": "disenchanted:overworld_tablet"
     },
     "show_toast": false,
     "title": {
-      "translate": "advancements.disenchanted.mythic.root.title"
+      "translate": "advancements.disenchanted.mythics.root.title"
     }
   },
   "requirements": [
