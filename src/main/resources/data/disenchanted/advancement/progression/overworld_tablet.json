@@ -19,6 +19,7 @@
     "icon": {
       "id": "disenchanted:overworld_tablet"
     },
+    "frame": "goal",
     "title": {
       "translate": "advancements.progression.overworld_tablet.title"
     }

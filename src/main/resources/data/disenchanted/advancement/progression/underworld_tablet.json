@@ -19,6 +19,7 @@
     "icon": {
       "id": "disenchanted:underworld_tablet"
     },
+    "frame": "goal",
     "title": {
       "translate": "advancements.progression.underworld_tablet.title"
     }
