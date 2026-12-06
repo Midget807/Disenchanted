@@ -1,0 +1,32 @@
+{
+  "parent": "disenchanted:progression/the_underworld",
+  "criteria": {
+    "underworld_tablet": {
+      "conditions": {
+        "items": [
+          {
+            "items": "disenchanted:underworld_tablet"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.progression.underworld_tablet.description"
+    },
+    "icon": {
+      "id": "disenchanted:underworld_tablet"
+    },
+    "title": {
+      "translate": "advancements.progression.underworld_tablet.title"
+    }
+  },
+  "requirements": [
+    [
+      "underworld_tablet"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

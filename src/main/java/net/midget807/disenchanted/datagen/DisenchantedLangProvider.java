@@ -48,6 +48,26 @@ public class DisenchantedLangProvider extends FabricLanguageProvider {
         translationBuilder.add("container.disenchanted.fletching", "Fletching");
         translationBuilder.add("container.disenchanted.fletching.missing_base_tooltip", "Add A Base");
 
+        addProgressionAdvancement(translationBuilder, "root", "Disenchanted", "And so it begins...");
+        addProgressionAdvancement(translationBuilder, "stone_age", "Stone Age", "Mine stone with a wooden pickaxe");
+        addProgressionAdvancement(translationBuilder, "iron_age", "Iron Age", "Smelt your first iron ingot");
+
+        addProgressionAdvancement(translationBuilder, "decent_tools", "Decent Tools", "Obtain an iron pickaxe");
+        addProgressionAdvancement(translationBuilder, "rudimentary_armour", "Rudimentary Armour", "Craft chainmail armour. It should suffice for now");
+
+        addProgressionAdvancement(translationBuilder, "diamonds", "Diamonds!", "Acquire diamonds");
+        addProgressionAdvancement(translationBuilder, "improved_armour", "Improved Armour", "Craft stronger iron armour from reinforced iron plating");
+
+        addProgressionAdvancement(translationBuilder, "volcanic_glass", "Ice Bucket Challenge", "Obtain obsidian (an iron pickaxe now works too!)");
+        addProgressionAdvancement(translationBuilder, "the_underworld", "We Need to Go Deeper", "Build, light, and enter a Nether Portal");
+
+        addProgressionAdvancement(translationBuilder, "overworld_tablet", "Knowledge of the Artisans", "Obtain an Overworld Tablet by combining two tablet fragments");
+        addProgressionAdvancement(translationBuilder, "paladins_armour", "Paladin's Armour", "Smith diamond armour using an Overworld Tablet and a Heavy Crystal");
+        addProgressionAdvancement(translationBuilder, "tools_of_the_heavens", "Tools of the Heavens", "Smith diamond tools using an Overworld Tablet and a Heavy Crystal");
+
+        addProgressionAdvancement(translationBuilder, "underworld_tablet", "Knowledge of the Ancients", "Obtain an Underworld Tablet by combining two tablet fragments");
+        addProgressionAdvancement(translationBuilder, "titans_armour", "Titan's Armour", "Smith netherite armour using an Underworld Tablet and a Netherite Ingot");
+        addProgressionAdvancement(translationBuilder, "tools_of_the_underworld", "Tools of the Underworld", "Smith netherite tools using an Underworld Tablet and a Netherite Ingot");
     }
 
     /** Adds translation for Smithing Template tooltips. Uses the prepended string of <blockquote><pre>"item.disenchanted.smithing_template."</pre></blockquote>. <br>
@@ -62,7 +82,26 @@ public class DisenchantedLangProvider extends FabricLanguageProvider {
         translationBuilder.add("item.disenchanted.smithing_template.".concat(append), translation);
     }
 
+    /** Adds translation for Disenchanted's custom lore.
+     *
+     * @param translationBuilder translationBuilder
+     * @param append The id of the lore translation
+     * @param translation Content of the translation.
+     */
     public static void addLore(TranslationBuilder translationBuilder, String append, String translation) {
         translationBuilder.add("item.disenchanted.lore.".concat(append), translation);
     }
+
+    /** Adds translation for Disenchanted's custom progression advancements. Defines both a title and description for a given advancement under the following translation key: <blockquote><pre>advancements.progression.[append]</pre></blockquote>
+     * @param translationBuilder translationBuilder
+     * @param append The id of the advancement, eg "decent_tools"
+     * @param title The title of the Advancement, eg "Decent Tools"
+     * @param description The description of the Advancement, eg "Obtain an Iron Pickaxe"
+     */
+    public static void addProgressionAdvancement(TranslationBuilder translationBuilder, String append, String title, String description) {
+        translationBuilder.add("advancements.progression.".concat(append).concat(".title"), title);
+        translationBuilder.add("advancements.progression.".concat(append).concat(".description"), description);
+    }
+
+
 }

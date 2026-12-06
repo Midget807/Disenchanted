@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:story/root",
+  "criteria": {
+    "barrier": {
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:barrier"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.nether.all_effects.title"
+    },
+    "icon": {
+      "id": "minecraft:barrier"
+    },
+    "title": {
+      "translate": "advancements.nether.all_effects.title"
+    }
+  },
+  "requirements": [
+    [
+      "barrier"
+    ]
+  ],
+  "sends_telemetry_event": false
+}
