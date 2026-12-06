@@ -13,6 +13,8 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
@@ -104,6 +106,19 @@ public class InfernalShardItem extends Item {
                         1,
                         0.05
                 );
+
+                if (player !=null) {
+                    player.addEffect(new MobEffectInstance(
+                            MobEffects.GLOWING,
+                            60*20,
+                            0,
+                            false,
+                            true,
+                            true
+                            )
+
+                    );
+                }
                 itemStack.shrink((1));
             }
             return InteractionResult.SUCCESS;
