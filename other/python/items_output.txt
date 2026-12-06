@@ -1,0 +1,381 @@
+TO GO IN DefaultItemComponentEvents.MODIFY:
+-------------------------------------------------------
+
+context.modify(Items.BOW, builder -> modifyBow(builder));
+context.modify(Items.BRUSH, builder -> modifyBrush(builder));
+context.modify(Items.CARROT_ON_A_STICK, builder -> modifyCarrotOnAStick(builder));
+context.modify(Items.COPPER_AXE, builder -> modifyCopperAxe(builder));
+context.modify(Items.COPPER_HOE, builder -> modifyCopperHoe(builder));
+context.modify(Items.COPPER_PICKAXE, builder -> modifyCopperPickaxe(builder));
+context.modify(Items.COPPER_SHOVEL, builder -> modifyCopperShovel(builder));
+context.modify(Items.COPPER_SPEAR, builder -> modifyCopperSpear(builder));
+context.modify(Items.COPPER_SWORD, builder -> modifyCopperSword(builder));
+context.modify(Items.CROSSBOW, builder -> modifyCrossbow(builder));
+context.modify(Items.DIAMOND_AXE, builder -> modifyDiamondAxe(builder));
+context.modify(Items.DIAMOND_HOE, builder -> modifyDiamondHoe(builder));
+context.modify(Items.DIAMOND_PICKAXE, builder -> modifyDiamondPickaxe(builder));
+context.modify(Items.DIAMOND_SHOVEL, builder -> modifyDiamondShovel(builder));
+context.modify(Items.DIAMOND_SPEAR, builder -> modifyDiamondSpear(builder));
+context.modify(Items.DIAMOND_SWORD, builder -> modifyDiamondSword(builder));
+context.modify(Items.FISHING_ROD, builder -> modifyFishingRod(builder));
+context.modify(Items.FLINT_AND_STEEL, builder -> modifyFlintAndSteel(builder));
+context.modify(Items.GOLDEN_AXE, builder -> modifyGoldenAxe(builder));
+context.modify(Items.GOLDEN_HOE, builder -> modifyGoldenHoe(builder));
+context.modify(Items.GOLDEN_PICKAXE, builder -> modifyGoldenPickaxe(builder));
+context.modify(Items.GOLDEN_SHOVEL, builder -> modifyGoldenShovel(builder));
+context.modify(Items.GOLDEN_SPEAR, builder -> modifyGoldenSpear(builder));
+context.modify(Items.GOLDEN_SWORD, builder -> modifyGoldenSword(builder));
+context.modify(Items.IRON_AXE, builder -> modifyIronAxe(builder));
+context.modify(Items.IRON_HOE, builder -> modifyIronHoe(builder));
+context.modify(Items.IRON_PICKAXE, builder -> modifyIronPickaxe(builder));
+context.modify(Items.IRON_SHOVEL, builder -> modifyIronShovel(builder));
+context.modify(Items.IRON_SPEAR, builder -> modifyIronSpear(builder));
+context.modify(Items.IRON_SWORD, builder -> modifyIronSword(builder));
+context.modify(Items.MACE, builder -> modifyMace(builder));
+context.modify(Items.NETHERITE_AXE, builder -> modifyNetheriteAxe(builder));
+context.modify(Items.NETHERITE_HOE, builder -> modifyNetheriteHoe(builder));
+context.modify(Items.NETHERITE_PICKAXE, builder -> modifyNetheritePickaxe(builder));
+context.modify(Items.NETHERITE_SHOVEL, builder -> modifyNetheriteShovel(builder));
+context.modify(Items.NETHERITE_SPEAR, builder -> modifyNetheriteSpear(builder));
+context.modify(Items.NETHERITE_SWORD, builder -> modifyNetheriteSword(builder));
+context.modify(Items.SHEARS, builder -> modifyShears(builder));
+context.modify(Items.SHIELD, builder -> modifyShield(builder));
+context.modify(Items.STONE_AXE, builder -> modifyStoneAxe(builder));
+context.modify(Items.STONE_HOE, builder -> modifyStoneHoe(builder));
+context.modify(Items.STONE_PICKAXE, builder -> modifyStonePickaxe(builder));
+context.modify(Items.STONE_SHOVEL, builder -> modifyStoneShovel(builder));
+context.modify(Items.STONE_SPEAR, builder -> modifyStoneSpear(builder));
+context.modify(Items.STONE_SWORD, builder -> modifyStoneSword(builder));
+context.modify(Items.TRIDENT, builder -> modifyTrident(builder));
+context.modify(Items.WARPED_FUNGUS_ON_A_STICK, builder -> modifyWarpedFungusOnAStick(builder));
+context.modify(Items.WOODEN_AXE, builder -> modifyWoodenAxe(builder));
+context.modify(Items.WOODEN_HOE, builder -> modifyWoodenHoe(builder));
+context.modify(Items.WOODEN_PICKAXE, builder -> modifyWoodenPickaxe(builder));
+context.modify(Items.WOODEN_SHOVEL, builder -> modifyWoodenShovel(builder));
+context.modify(Items.WOODEN_SPEAR, builder -> modifyWoodenSpear(builder));
+context.modify(Items.WOODEN_SWORD, builder -> modifyWoodenSword(builder));
+
+-------------------------------------------------------
+
+METHODS TO GO BELOW:
+
+-------------------------------------------------------
+
+
+private static void modifyBow(DataComponentMap.Builder builder) {
+
+
+    builder.set(DataComponents.UNBREAKABLE, Unit.INSTANCE);
+}
+
+private static void modifyBrush(DataComponentMap.Builder builder) {
+
+
+    builder.set(DataComponents.UNBREAKABLE, Unit.INSTANCE);
+}
+
+private static void modifyCarrotOnAStick(DataComponentMap.Builder builder) {
+
+
+    builder.set(DataComponents.UNBREAKABLE, Unit.INSTANCE);
+}
+
+private static void modifyCopperAxe(DataComponentMap.Builder builder) {
+
+
+    builder.set(DataComponents.UNBREAKABLE, Unit.INSTANCE);
+}
+
+private static void modifyCopperHoe(DataComponentMap.Builder builder) {
+
+
+    builder.set(DataComponents.UNBREAKABLE, Unit.INSTANCE);
+}
+
+private static void modifyCopperPickaxe(DataComponentMap.Builder builder) {
+
+
+    builder.set(DataComponents.UNBREAKABLE, Unit.INSTANCE);
+}
+
+private static void modifyCopperShovel(DataComponentMap.Builder builder) {
+
+
+    builder.set(DataComponents.UNBREAKABLE, Unit.INSTANCE);
+}
+
+private static void modifyCopperSpear(DataComponentMap.Builder builder) {
+
+
+    builder.set(DataComponents.UNBREAKABLE, Unit.INSTANCE);
+}
+
+private static void modifyCopperSword(DataComponentMap.Builder builder) {
+
+
+    builder.set(DataComponents.UNBREAKABLE, Unit.INSTANCE);
+}
+
+private static void modifyCrossbow(DataComponentMap.Builder builder) {
+
+
+    builder.set(DataComponents.UNBREAKABLE, Unit.INSTANCE);
+}
+
+private static void modifyDiamondAxe(DataComponentMap.Builder builder) {
+
+
+    builder.set(DataComponents.UNBREAKABLE, Unit.INSTANCE);
+}
+
+private static void modifyDiamondHoe(DataComponentMap.Builder builder) {
+
+
+    builder.set(DataComponents.UNBREAKABLE, Unit.INSTANCE);
+}
+
+private static void modifyDiamondPickaxe(DataComponentMap.Builder builder) {
+
+
+    builder.set(DataComponents.UNBREAKABLE, Unit.INSTANCE);
+}
+
+private static void modifyDiamondShovel(DataComponentMap.Builder builder) {
+
+
+    builder.set(DataComponents.UNBREAKABLE, Unit.INSTANCE);
+}
+
+private static void modifyDiamondSpear(DataComponentMap.Builder builder) {
+
+
+    builder.set(DataComponents.UNBREAKABLE, Unit.INSTANCE);
+}
+
+private static void modifyDiamondSword(DataComponentMap.Builder builder) {
+
+
+    builder.set(DataComponents.UNBREAKABLE, Unit.INSTANCE);
+}
+
+private static void modifyFishingRod(DataComponentMap.Builder builder) {
+
+
+    builder.set(DataComponents.UNBREAKABLE, Unit.INSTANCE);
+}
+
+private static void modifyFlintAndSteel(DataComponentMap.Builder builder) {
+
+
+    builder.set(DataComponents.UNBREAKABLE, Unit.INSTANCE);
+}
+
+private static void modifyGoldenAxe(DataComponentMap.Builder builder) {
+
+
+    builder.set(DataComponents.UNBREAKABLE, Unit.INSTANCE);
+}
+
+private static void modifyGoldenHoe(DataComponentMap.Builder builder) {
+
+
+    builder.set(DataComponents.UNBREAKABLE, Unit.INSTANCE);
+}
+
+private static void modifyGoldenPickaxe(DataComponentMap.Builder builder) {
+
+
+    builder.set(DataComponents.UNBREAKABLE, Unit.INSTANCE);
+}
+
+private static void modifyGoldenShovel(DataComponentMap.Builder builder) {
+
+
+    builder.set(DataComponents.UNBREAKABLE, Unit.INSTANCE);
+}
+
+private static void modifyGoldenSpear(DataComponentMap.Builder builder) {
+
+
+    builder.set(DataComponents.UNBREAKABLE, Unit.INSTANCE);
+}
+
+private static void modifyGoldenSword(DataComponentMap.Builder builder) {
+
+
+    builder.set(DataComponents.UNBREAKABLE, Unit.INSTANCE);
+}
+
+private static void modifyIronAxe(DataComponentMap.Builder builder) {
+
+
+    builder.set(DataComponents.UNBREAKABLE, Unit.INSTANCE);
+}
+
+private static void modifyIronHoe(DataComponentMap.Builder builder) {
+
+
+    builder.set(DataComponents.UNBREAKABLE, Unit.INSTANCE);
+}
+
+private static void modifyIronPickaxe(DataComponentMap.Builder builder) {
+
+
+    builder.set(DataComponents.UNBREAKABLE, Unit.INSTANCE);
+}
+
+private static void modifyIronShovel(DataComponentMap.Builder builder) {
+
+
+    builder.set(DataComponents.UNBREAKABLE, Unit.INSTANCE);
+}
+
+private static void modifyIronSpear(DataComponentMap.Builder builder) {
+
+
+    builder.set(DataComponents.UNBREAKABLE, Unit.INSTANCE);
+}
+
+private static void modifyIronSword(DataComponentMap.Builder builder) {
+
+
+    builder.set(DataComponents.UNBREAKABLE, Unit.INSTANCE);
+}
+
+private static void modifyMace(DataComponentMap.Builder builder) {
+
+
+    builder.set(DataComponents.UNBREAKABLE, Unit.INSTANCE);
+}
+
+private static void modifyNetheriteAxe(DataComponentMap.Builder builder) {
+
+
+    builder.set(DataComponents.UNBREAKABLE, Unit.INSTANCE);
+}
+
+private static void modifyNetheriteHoe(DataComponentMap.Builder builder) {
+
+
+    builder.set(DataComponents.UNBREAKABLE, Unit.INSTANCE);
+}
+
+private static void modifyNetheritePickaxe(DataComponentMap.Builder builder) {
+
+
+    builder.set(DataComponents.UNBREAKABLE, Unit.INSTANCE);
+}
+
+private static void modifyNetheriteShovel(DataComponentMap.Builder builder) {
+
+
+    builder.set(DataComponents.UNBREAKABLE, Unit.INSTANCE);
+}
+
+private static void modifyNetheriteSpear(DataComponentMap.Builder builder) {
+
+
+    builder.set(DataComponents.UNBREAKABLE, Unit.INSTANCE);
+}
+
+private static void modifyNetheriteSword(DataComponentMap.Builder builder) {
+
+
+    builder.set(DataComponents.UNBREAKABLE, Unit.INSTANCE);
+}
+
+private static void modifyShears(DataComponentMap.Builder builder) {
+
+
+    builder.set(DataComponents.UNBREAKABLE, Unit.INSTANCE);
+}
+
+private static void modifyShield(DataComponentMap.Builder builder) {
+
+
+    builder.set(DataComponents.UNBREAKABLE, Unit.INSTANCE);
+}
+
+private static void modifyStoneAxe(DataComponentMap.Builder builder) {
+
+
+    builder.set(DataComponents.UNBREAKABLE, Unit.INSTANCE);
+}
+
+private static void modifyStoneHoe(DataComponentMap.Builder builder) {
+
+
+    builder.set(DataComponents.UNBREAKABLE, Unit.INSTANCE);
+}
+
+private static void modifyStonePickaxe(DataComponentMap.Builder builder) {
+
+
+    builder.set(DataComponents.UNBREAKABLE, Unit.INSTANCE);
+}
+
+private static void modifyStoneShovel(DataComponentMap.Builder builder) {
+
+
+    builder.set(DataComponents.UNBREAKABLE, Unit.INSTANCE);
+}
+
+private static void modifyStoneSpear(DataComponentMap.Builder builder) {
+
+
+    builder.set(DataComponents.UNBREAKABLE, Unit.INSTANCE);
+}
+
+private static void modifyStoneSword(DataComponentMap.Builder builder) {
+
+
+    builder.set(DataComponents.UNBREAKABLE, Unit.INSTANCE);
+}
+
+private static void modifyTrident(DataComponentMap.Builder builder) {
+
+
+    builder.set(DataComponents.UNBREAKABLE, Unit.INSTANCE);
+}
+
+private static void modifyWarpedFungusOnAStick(DataComponentMap.Builder builder) {
+
+
+    builder.set(DataComponents.UNBREAKABLE, Unit.INSTANCE);
+}
+
+private static void modifyWoodenAxe(DataComponentMap.Builder builder) {
+
+
+    builder.set(DataComponents.UNBREAKABLE, Unit.INSTANCE);
+}
+
+private static void modifyWoodenHoe(DataComponentMap.Builder builder) {
+
+
+    builder.set(DataComponents.UNBREAKABLE, Unit.INSTANCE);
+}
+
+private static void modifyWoodenPickaxe(DataComponentMap.Builder builder) {
+
+
+    builder.set(DataComponents.UNBREAKABLE, Unit.INSTANCE);
+}
+
+private static void modifyWoodenShovel(DataComponentMap.Builder builder) {
+
+
+    builder.set(DataComponents.UNBREAKABLE, Unit.INSTANCE);
+}
+
+private static void modifyWoodenSpear(DataComponentMap.Builder builder) {
+
+
+    builder.set(DataComponents.UNBREAKABLE, Unit.INSTANCE);
+}
+
+private static void modifyWoodenSword(DataComponentMap.Builder builder) {
+
+
+    builder.set(DataComponents.UNBREAKABLE, Unit.INSTANCE);
+}
