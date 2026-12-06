@@ -1,7 +1,7 @@
 {
   "parent": "minecraft:story/smelt_iron",
   "criteria": {
-    "crafting_table": {
+    "bullshit": {
       "conditions": {
         "items": [
           {
@@ -13,19 +13,20 @@
     }
   },
   "display": {
-    "description": {
-      "translate": "advancements.story.obtain_armor.description"
-    },
+    "announce_to_chat": false,
+    "description": "Oops! you weren't meant to see this :/",
+    "frame": "challenge",
     "icon": {
-      "id": "minecraft:iron_chestplate"
+      "id": "minecraft:barrier"
     },
+    "show_toast": false,
     "title": {
-      "translate": "advancements.story.obtain_armor.title"
+      "translate": "advancements.nether.all_effects.title"
     }
   },
   "requirements": [
     [
-      "crafting_table"
+      "bullshit"
     ]
   ],
   "sends_telemetry_event": true

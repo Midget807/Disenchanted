@@ -1,11 +1,11 @@
 {
   "parent": "disenchanted:progression/overworld_tablet",
   "criteria": {
-    "diamond_pickaxe": {
+    "get_diamond_tool": {
       "conditions": {
         "items": [
           {
-            "items": "minecraft:diamond_pickaxe"
+            "items": "#disenchanted:diamond_tools"
           }
         ]
       },
@@ -14,18 +14,18 @@
   },
   "display": {
     "description": {
-      "translate": "advancements.progression.tools_of_the_heavens.description"
+      "translate": "advancements.disenchanted.progression.tools_of_the_heavens.description"
     },
     "icon": {
       "id": "minecraft:diamond_pickaxe"
     },
     "title": {
-      "translate": "advancements.progression.tools_of_the_heavens.title"
+      "translate": "advancements.disenchanted.progression.tools_of_the_heavens.title"
     }
   },
   "requirements": [
     [
-      "diamond_pickaxe"
+      "get_diamond_tool"
     ]
   ],
   "sends_telemetry_event": true

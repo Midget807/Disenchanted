@@ -1,11 +1,11 @@
 {
   "parent": "disenchanted:progression/underworld_tablet",
   "criteria": {
-    "netherite_pickaxe": {
+    "get_netherite_tool": {
       "conditions": {
         "items": [
           {
-            "items": "minecraft:netherite_pickaxe"
+            "items": "#disenchanted:netherite_tools"
           }
         ]
       },
@@ -14,18 +14,18 @@
   },
   "display": {
     "description": {
-      "translate": "advancements.progression.tools_of_the_underworld.description"
+      "translate": "advancements.disenchanted.progression.tools_of_the_underworld.description"
     },
     "icon": {
       "id": "minecraft:netherite_pickaxe"
     },
     "title": {
-      "translate": "advancements.progression.tools_of_the_underworld.title"
+      "translate": "advancements.disenchanted.progression.tools_of_the_underworld.title"
     }
   },
   "requirements": [
     [
-      "netherite_pickaxe"
+      "get_netherite_tool"
     ]
   ],
   "sends_telemetry_event": true

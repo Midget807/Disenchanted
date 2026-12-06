@@ -1,7 +1,7 @@
 {
   "parent": "disenchanted:progression/the_underworld",
   "criteria": {
-    "underworld_tablet": {
+    "get_underworld_tablet": {
       "conditions": {
         "items": [
           {
@@ -14,19 +14,19 @@
   },
   "display": {
     "description": {
-      "translate": "advancements.progression.underworld_tablet.description"
+      "translate": "advancements.disenchanted.progression.underworld_tablet.description"
     },
+    "frame": "goal",
     "icon": {
       "id": "disenchanted:underworld_tablet"
     },
-    "frame": "goal",
     "title": {
-      "translate": "advancements.progression.underworld_tablet.title"
+      "translate": "advancements.disenchanted.progression.underworld_tablet.title"
     }
   },
   "requirements": [
     [
-      "underworld_tablet"
+      "get_underworld_tablet"
     ]
   ],
   "sends_telemetry_event": true

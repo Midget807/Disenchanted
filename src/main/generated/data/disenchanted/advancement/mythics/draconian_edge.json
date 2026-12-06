@@ -1,7 +1,7 @@
 {
   "parent": "disenchanted:mythics/root",
   "criteria": {
-    "draconian_edge": {
+    "has_draconian_edge": {
       "conditions": {
         "items": [
           {
@@ -14,19 +14,19 @@
   },
   "display": {
     "description": {
-      "translate": "advancements.mythics.draconian_edge.description"
+      "translate": "advancements.disenchanted.mythics.draconian_edge.description"
     },
+    "frame": "challenge",
     "icon": {
       "id": "disenchanted:draconian_edge"
     },
-    "frame": "challenge",
     "title": {
-      "translate": "advancements.mythics.draconian_edge.title"
+      "translate": "advancements.disenchanted.mythics.draconian_edge.title"
     }
   },
   "requirements": [
     [
-      "draconian_edge"
+      "has_draconian_edge"
     ]
   ],
   "sends_telemetry_event": true

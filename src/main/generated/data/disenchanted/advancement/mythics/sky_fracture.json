@@ -1,11 +1,11 @@
 {
   "parent": "disenchanted:mythics/root",
   "criteria": {
-    "aerolite_mace": {
+    "has_sky_fracture": {
       "conditions": {
         "items": [
           {
-            "items": "disenchanted:aerolite_mace"
+            "items": "disenchanted:sky_fracture"
           }
         ]
       },
@@ -14,19 +14,19 @@
   },
   "display": {
     "description": {
-      "translate": "advancements.mythics.aerolite_mace.description"
-    },
-    "icon": {
-      "id": "disenchanted:aerolite_mace"
+      "translate": "advancements.disenchanted.mythics.sky_fracture.description"
     },
     "frame": "challenge",
+    "icon": {
+      "id": "disenchanted:sky_fracture"
+    },
     "title": {
-      "translate": "advancements.mythics.aerolite_mace.title"
+      "translate": "advancements.disenchanted.mythics.sky_fracture.title"
     }
   },
   "requirements": [
     [
-      "aerolite_mace"
+      "has_sky_fracture"
     ]
   ],
   "sends_telemetry_event": true

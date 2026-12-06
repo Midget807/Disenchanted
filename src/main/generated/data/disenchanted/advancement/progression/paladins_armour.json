@@ -1,0 +1,32 @@
+{
+  "parent": "disenchanted:progression/overworld_tablet",
+  "criteria": {
+    "get_diamond_armour": {
+      "conditions": {
+        "items": [
+          {
+            "items": "#disenchanted:diamond_armor"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.disenchanted.progression.paladins_armour.description"
+    },
+    "icon": {
+      "id": "minecraft:diamond_chestplate"
+    },
+    "title": {
+      "translate": "advancements.disenchanted.progression.paladins_armour.title"
+    }
+  },
+  "requirements": [
+    [
+      "get_diamond_armour"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

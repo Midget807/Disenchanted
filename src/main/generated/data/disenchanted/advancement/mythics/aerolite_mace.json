@@ -1,11 +1,11 @@
 {
   "parent": "disenchanted:mythics/root",
   "criteria": {
-    "scylla": {
+    "has_aerolite_mace": {
       "conditions": {
         "items": [
           {
-            "items": "disenchanted:scylla"
+            "items": "disenchanted:aerolite_mace"
           }
         ]
       },
@@ -14,19 +14,19 @@
   },
   "display": {
     "description": {
-      "translate": "advancements.mythics.scylla.description"
-    },
-    "icon": {
-      "id": "disenchanted:scylla"
+      "translate": "advancements.disenchanted.mythics.aerolite_mace.description"
     },
     "frame": "challenge",
+    "icon": {
+      "id": "disenchanted:aerolite_mace"
+    },
     "title": {
-      "translate": "advancements.mythics.scylla.title"
+      "translate": "advancements.disenchanted.mythics.aerolite_mace.title"
     }
   },
   "requirements": [
     [
-      "scylla"
+      "has_aerolite_mace"
     ]
   ],
   "sends_telemetry_event": true

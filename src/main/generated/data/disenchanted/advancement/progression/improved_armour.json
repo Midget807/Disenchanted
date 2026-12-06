@@ -1,0 +1,32 @@
+{
+  "parent": "disenchanted:progression/diamonds",
+  "criteria": {
+    "get_iron_armour": {
+      "conditions": {
+        "items": [
+          {
+            "items": "#disenchanted:iron_armor"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.disenchanted.progression.improved_armour.description"
+    },
+    "icon": {
+      "id": "minecraft:iron_chestplate"
+    },
+    "title": {
+      "translate": "advancements.disenchanted.progression.improved_armour.title"
+    }
+  },
+  "requirements": [
+    [
+      "get_iron_armour"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

@@ -1,0 +1,32 @@
+{
+  "parent": "disenchanted:progression/iron_age",
+  "criteria": {
+    "get_iron_tool": {
+      "conditions": {
+        "items": [
+          {
+            "items": "#disenchanted:iron_tools"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.disenchanted.progression.decent_tools.description"
+    },
+    "icon": {
+      "id": "minecraft:iron_pickaxe"
+    },
+    "title": {
+      "translate": "advancements.disenchanted.progression.decent_tools.title"
+    }
+  },
+  "requirements": [
+    [
+      "get_iron_tool"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

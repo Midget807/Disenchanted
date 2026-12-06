@@ -1,10 +1,11 @@
 {
+  "parent": "disenchanted:progression/improved_armour",
   "criteria": {
-    "has_amethyst": {
+    "get_overworld_tablet": {
       "conditions": {
         "items": [
           {
-            "items": "minecraft:amethyst_shard"
+            "items": "disenchanted:overworld_tablet"
           }
         ]
       },
@@ -12,22 +13,20 @@
     }
   },
   "display": {
-    "announce_to_chat": false,
-    "background": "disenchanted:gui/advancements/background/mythics",
     "description": {
-      "translate": "advancements.disenchanted.mythics.root.description"
+      "translate": "advancements.disenchanted.progression.overworld_tablet.description"
     },
+    "frame": "goal",
     "icon": {
       "id": "disenchanted:overworld_tablet"
     },
-    "show_toast": false,
     "title": {
-      "translate": "advancements.disenchanted.mythics.root.title"
+      "translate": "advancements.disenchanted.progression.overworld_tablet.title"
     }
   },
   "requirements": [
     [
-      "has_amethyst"
+      "get_overworld_tablet"
     ]
   ],
   "sends_telemetry_event": true

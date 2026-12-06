@@ -1,11 +1,11 @@
 {
-  "parent": "disenchanted:progression/iron_age",
+  "parent": "disenchanted:progression/stone_age",
   "criteria": {
-    "iron_pickaxe": {
+    "get_iron": {
       "conditions": {
         "items": [
           {
-            "items": "minecraft:iron_pickaxe"
+            "items": "minecraft:iron_ingot"
           }
         ]
       },
@@ -14,18 +14,18 @@
   },
   "display": {
     "description": {
-      "translate": "advancements.progression.decent_tools.description"
+      "translate": "advancements.disenchanted.progression.iron_age.description"
     },
     "icon": {
-      "id": "minecraft:iron_pickaxe"
+      "id": "minecraft:iron_ingot"
     },
     "title": {
-      "translate": "advancements.progression.decent_tools.title"
+      "translate": "advancements.disenchanted.progression.iron_age.title"
     }
   },
   "requirements": [
     [
-      "iron_pickaxe"
+      "get_iron"
     ]
   ],
   "sends_telemetry_event": true

@@ -14,13 +14,13 @@
   },
   "display": {
     "description": {
-      "translate": "advancements.progression.stone_age.description"
+      "translate": "advancements.disenchanted.progression.stone_age.description"
     },
     "icon": {
       "id": "minecraft:stone_pickaxe"
     },
     "title": {
-      "translate": "advancements.progression.stone_age.title"
+      "translate": "advancements.disenchanted.progression.stone_age.title"
     }
   },
   "requirements": [
@@ -28,5 +28,5 @@
       "get_stone"
     ]
   ],
-  "sends_telemetry_event": false
+  "sends_telemetry_event": true
 }

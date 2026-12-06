@@ -1,0 +1,32 @@
+{
+  "parent": "disenchanted:progression/iron_age",
+  "criteria": {
+    "get_chainmail_armour": {
+      "conditions": {
+        "items": [
+          {
+            "items": "#disenchanted:chainmail_armor"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.disenchanted.progression.rudimentary_armour.description"
+    },
+    "icon": {
+      "id": "minecraft:chainmail_chestplate"
+    },
+    "title": {
+      "translate": "advancements.disenchanted.progression.rudimentary_armour.title"
+    }
+  },
+  "requirements": [
+    [
+      "get_chainmail_armour"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

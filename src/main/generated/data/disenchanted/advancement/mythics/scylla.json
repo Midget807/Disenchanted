@@ -1,11 +1,11 @@
 {
   "parent": "disenchanted:mythics/root",
   "criteria": {
-    "sky_fracture": {
+    "has_scylla": {
       "conditions": {
         "items": [
           {
-            "items": "disenchanted:sky_fracture"
+            "items": "disenchanted:scylla"
           }
         ]
       },
@@ -14,19 +14,19 @@
   },
   "display": {
     "description": {
-      "translate": "advancements.mythics.sky_fracture.description"
-    },
-    "icon": {
-      "id": "disenchanted:sky_fracture"
+      "translate": "advancements.disenchanted.mythics.scylla.description"
     },
     "frame": "challenge",
+    "icon": {
+      "id": "disenchanted:scylla"
+    },
     "title": {
-      "translate": "advancements.mythics.sky_fracture.title"
+      "translate": "advancements.disenchanted.mythics.scylla.title"
     }
   },
   "requirements": [
     [
-      "sky_fracture"
+      "has_scylla"
     ]
   ],
   "sends_telemetry_event": true

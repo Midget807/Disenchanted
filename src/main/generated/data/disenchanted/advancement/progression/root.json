@@ -1,6 +1,6 @@
 {
   "criteria": {
-    "crafting_table": {
+    "has_crafting_table": {
       "conditions": {
         "items": [
           {
@@ -15,20 +15,20 @@
     "announce_to_chat": false,
     "background": "disenchanted:gui/advancements/background/progression",
     "description": {
-      "translate": "advancements.progression.root.description"
+      "translate": "advancements.disenchanted.progression.root.description"
     },
     "icon": {
       "id": "minecraft:crafting_table"
     },
     "show_toast": false,
     "title": {
-      "translate": "advancements.progression.root.title"
+      "translate": "advancements.disenchanted.progression.root.title"
     }
   },
   "requirements": [
     [
-      "crafting_table"
+      "has_crafting_table"
     ]
   ],
-  "sends_telemetry_event": false
+  "sends_telemetry_event": true
 }

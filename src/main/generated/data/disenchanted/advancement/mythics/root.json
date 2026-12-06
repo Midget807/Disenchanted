@@ -1,6 +1,6 @@
 {
   "criteria": {
-    "amethyst_shard": {
+    "has_amethyst": {
       "conditions": {
         "items": [
           {
@@ -15,20 +15,19 @@
     "announce_to_chat": false,
     "background": "disenchanted:gui/advancements/background/mythics",
     "description": {
-      "translate": "advancements.mythics.root.description"
+      "translate": "advancements.disenchanted.mythics.root.description"
     },
     "icon": {
       "id": "minecraft:amethyst_shard"
     },
-    "show_toast": false,
     "title": {
-      "translate": "advancements.mythics.root.title"
+      "translate": "advancements.disenchanted.mythics.root.title"
     }
   },
   "requirements": [
     [
-      "amethyst_shard"
+      "has_amethyst"
     ]
   ],
-  "sends_telemetry_event": false
+  "sends_telemetry_event": true
 }

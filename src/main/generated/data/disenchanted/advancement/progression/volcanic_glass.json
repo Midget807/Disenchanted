@@ -1,11 +1,11 @@
 {
   "parent": "disenchanted:progression/decent_tools",
   "criteria": {
-    "diamond": {
+    "get_obsidian": {
       "conditions": {
         "items": [
           {
-            "items": "minecraft:diamond"
+            "items": "minecraft:obsidian"
           }
         ]
       },
@@ -14,18 +14,18 @@
   },
   "display": {
     "description": {
-      "translate": "advancements.progression.diamonds.description"
+      "translate": "advancements.disenchanted.progression.volcanic_glass.description"
     },
     "icon": {
-      "id": "minecraft:diamond"
+      "id": "minecraft:obsidian"
     },
     "title": {
-      "translate": "advancements.progression.diamonds.title"
+      "translate": "advancements.disenchanted.progression.volcanic_glass.title"
     }
   },
   "requirements": [
     [
-      "diamond"
+      "get_obsidian"
     ]
   ],
   "sends_telemetry_event": true
