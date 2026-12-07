@@ -66,6 +66,9 @@ public class DisenchantedItemComponentListener { public static void execute() {
         builder.set(DataComponents.RARITY, Rarity.EPIC);
         builder.set(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true);
         builder.set(DataComponents.UNBREAKABLE, Unit.INSTANCE);
+        builder.set(DisenchantedDataComponents.EXPANDABLE_TOOLTIP, new ExpandableTooltip(List.of(
+                Component.translatable("item.disenchanted.lore.draconian_edge").withStyle(Style.EMPTY.withColor(ChatFormatting.WHITE).withItalic(false))
+        )));
 
     }
 
@@ -74,6 +77,9 @@ public class DisenchantedItemComponentListener { public static void execute() {
         builder.set(DataComponents.RARITY, Rarity.EPIC);
         builder.set(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true);
         builder.set(DataComponents.UNBREAKABLE, Unit.INSTANCE);
+        builder.set(DisenchantedDataComponents.EXPANDABLE_TOOLTIP, new ExpandableTooltip(List.of(
+                Component.translatable("item.disenchanted.lore.scylla").withStyle(Style.EMPTY.withColor(ChatFormatting.WHITE).withItalic(false))
+        )));
 
     }
 
@@ -134,4 +140,6 @@ public class DisenchantedItemComponentListener { public static void execute() {
         )));
 
     }
+
+
 }

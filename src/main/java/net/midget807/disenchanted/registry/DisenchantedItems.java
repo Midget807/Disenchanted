@@ -39,8 +39,8 @@ public class DisenchantedItems {
     public static final Item REINFORCED_IRON_PLATING = register("reinforced_iron_plating", Item::new);
 
     public static final Item DRACONIAN_EDGE = register("draconian_edge", properties -> new
-            Item(properties
-                    .sword(ToolMaterial.NETHERITE, 4.0F, -2.4F)
+            DraconianEdgeItem(properties
+                    .attributes(DraconianEdgeItem.addAttributes())
                     .delayedComponent(DataComponents.DAMAGE_RESISTANT, context -> new DamageResistant(context.getOrThrow(DisenchantedDamageTypeTagProvider.MYTHICS_IMMUNE_TO)))
             )
     );

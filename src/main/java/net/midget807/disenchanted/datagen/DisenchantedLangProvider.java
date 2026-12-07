@@ -37,11 +37,14 @@ public class DisenchantedLangProvider extends FabricLanguageProvider {
         addLore(translationBuilder, "villager_invite", "A Villager's request to settle with you. Spawns a Villager. \\n");
         addLore(translationBuilder, "goat_horn", "Upon blowing the horn, all players in a 5 block radius receive strength 1 for 60 seconds. Has a 5 minute cooldown.\\n");
 
-        addLore(translationBuilder, "abyssopalegic_shard", "Holds the enchanted power of Scylla.\\n");
-        addLore(translationBuilder, "infernal_shard", "Holds the enchanted power of the Draconian Edge.\\n");
-        addLore(translationBuilder, "fractured_shard", "Holds the enchanted power of the Sky Fracture.\\n");
-        addLore(translationBuilder, "aerialite_shard", "Holds the enchanted power of the Aerialite Mace.\\n");
-        addLore(translationBuilder, "crystallised_affinity", "Brimming with ancient power of enchantments.\\n");
+        addLore(translationBuilder, "abyssopalegic_shard", "Holds the enchanted power of Scylla.");
+        addLore(translationBuilder, "infernal_shard", "Holds the enchanted power of the Draconian Edge.");
+        addLore(translationBuilder, "fractured_shard", "Holds the enchanted power of the Sky Fracture.");
+        addLore(translationBuilder, "aerialite_shard", "Holds the enchanted power of the Aerialite Mace.");
+        addLore(translationBuilder, "crystallised_affinity", "Brimming with ancient power of enchantments.");
+
+        addLore(translationBuilder, "scylla", "The Fang of a Forgotten Sea Monster.\\n\\nHadal Blight - Applies Poison 1 for 3s.\\n\\nEutrophication - Applies Weakness 2 to Entities in Water within 5 Blocks");
+        addLore(translationBuilder, "draconian_edge", "The Eternal Flame.\\n\\nScorch - Removes 1min of Fire Resistance per hit. Gain Permanent Fire Resistance.\\n\\nVermillion Veil - When Falling Below 3 Hearts, Gain Resistance 2.\\n\\nInfernal Hex - When in the Nether Gain Strength 1.");
         //addLore(translationBuilder, "overworld_tablet_line2", "Contains the artisanal secret of");
         //addLore(translationBuilder, "overworld_tablet_line3", "alloying iron with dense crystal");
 
