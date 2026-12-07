@@ -9,8 +9,8 @@
             "type": "minecraft:set_count",
             "count": {
               "type": "minecraft:uniform",
-              "max": 2,
-              "min": 1
+              "max": 3,
+              "min": 2
             }
           },
           "name": "disenchanted:vault_tablet_fragment",

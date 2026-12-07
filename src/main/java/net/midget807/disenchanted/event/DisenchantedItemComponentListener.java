@@ -22,12 +22,18 @@ import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
 import org.w3c.dom.Attr;
 
+import javax.xml.crypto.Data;
 import java.util.List;
 
 public class DisenchantedItemComponentListener { public static void execute() {
         DefaultItemComponentEvents.MODIFY.register(context -> {
             context.modify(DisenchantedItems.OVERWORLD_TABLET, builder -> modifyOverworldTablet(builder));
             context.modify(DisenchantedItems.UNDERWORLD_TABLET, builder -> modifyUnderworldTablet(builder));
+
+            context.modify(DisenchantedItems.HARVEST_TABLET_FRAGMENT, builder -> modifyHarvestTabletFragment(builder));
+            context.modify(DisenchantedItems.VAULT_TABLET_FRAGMENT, builder -> modifyVaultTabletFragment(builder));
+            context.modify(DisenchantedItems.FORTRESS_TABLET_FRAGMENT, builder -> modifyFortressTabletFragment(builder));
+            context.modify(DisenchantedItems.BASTION_TABLET_FRAGMENT, builder -> modifyBastionTabletFragment(builder));
 
             context.modify(DisenchantedItems.DRACONIAN_EDGE, builder -> modifyFirebirb(builder));
             context.modify(DisenchantedItems.SCYLLA, builder -> modifyDigdag(builder));
@@ -46,6 +52,8 @@ public class DisenchantedItemComponentListener { public static void execute() {
         builder.set(DisenchantedDataComponents.EXPANDABLE_TOOLTIP, new ExpandableTooltip(List.of(
                 Component.translatable("item.disenchanted.lore.underworld_tablet").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY).withItalic(false))
         )));
+
+        builder.set(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true);
         //builder.set(
         //        DisenchantedDataComponents.EXPANDABLE_TOOLTIP,
         //        builder.getOrDefault(DisenchantedDataComponents.EXPANDABLE_TOOLTIP, ExpandableTooltip.DEFAULT)
@@ -59,7 +67,42 @@ public class DisenchantedItemComponentListener { public static void execute() {
         builder.set(DisenchantedDataComponents.EXPANDABLE_TOOLTIP, new ExpandableTooltip(List.of(
                 Component.translatable("item.disenchanted.lore.overworld_tablet").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY).withItalic(false))
         )));
+
+        builder.set(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true);
     }
+
+    private static void modifyHarvestTabletFragment(DataComponentMap.Builder builder) {
+        builder.set(DisenchantedDataComponents.EXPANDABLE_TOOLTIP, new ExpandableTooltip(List.of(
+                Component.translatable("item.disenchanted.lore.harvest_tablet_fragment").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY).withItalic(false))
+        )));
+
+        builder.set(DataComponents.RARITY, Rarity.UNCOMMON);
+    }
+
+    private static void modifyVaultTabletFragment(DataComponentMap.Builder builder) {
+        builder.set(DisenchantedDataComponents.EXPANDABLE_TOOLTIP, new ExpandableTooltip(List.of(
+                Component.translatable("item.disenchanted.lore.vault_tablet_fragment").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY).withItalic(false))
+        )));
+
+        builder.set(DataComponents.RARITY, Rarity.UNCOMMON);
+    }
+
+    private static void modifyFortressTabletFragment(DataComponentMap.Builder builder) {
+        builder.set(DisenchantedDataComponents.EXPANDABLE_TOOLTIP, new ExpandableTooltip(List.of(
+                Component.translatable("item.disenchanted.lore.fortress_tablet_fragment").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY).withItalic(false))
+        )));
+
+        builder.set(DataComponents.RARITY, Rarity.UNCOMMON);
+    }
+
+    private static void modifyBastionTabletFragment(DataComponentMap.Builder builder) {
+        builder.set(DisenchantedDataComponents.EXPANDABLE_TOOLTIP, new ExpandableTooltip(List.of(
+                Component.translatable("item.disenchanted.lore.bastion_tablet_fragment").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY).withItalic(false))
+        )));
+
+        builder.set(DataComponents.RARITY, Rarity.UNCOMMON);
+    }
+
 
     private static void modifyFirebirb(DataComponentMap.Builder builder) {
 

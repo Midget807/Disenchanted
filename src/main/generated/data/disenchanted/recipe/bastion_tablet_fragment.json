@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "disenchanted:vault_tablet_fragment",
+    "minecraft:blaze_powder"
+  ],
+  "result": {
+    "id": "disenchanted:bastion_tablet_fragment"
+  }
+}

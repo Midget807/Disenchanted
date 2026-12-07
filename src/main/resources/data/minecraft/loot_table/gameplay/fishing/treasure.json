@@ -6,6 +6,14 @@
         {
           "type": "minecraft:item",
           "name": "disenchanted:harvest_tablet_fragment",
+          "modifier": {
+            "type": "minecraft:set_count",
+            "count": {
+              "type": "minecraft:uniform",
+              "max": 2,
+              "min": 1
+            }
+          },
           "weight": 8
         },
         {
