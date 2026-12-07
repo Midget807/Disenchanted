@@ -28,6 +28,15 @@ public class DisenchantedTags {
         public static final TagKey<Item> IRON_TOOLS = createTag("iron_tools");
         public static final TagKey<Item> DIAMOND_TOOLS = createTag("diamond_tools");
         public static final TagKey<Item> NETHERITE_TOOLS = createTag("netherite_tools");
+
+        public static final TagKey<Item> WOODEN_WEAPONS = createTag("wooden_weapons");
+        public static final TagKey<Item> STONE_WEAPONS = createTag("stone_weapons");
+        public static final TagKey<Item> COPPER_WEAPONS = createTag("copper_weapons");
+        public static final TagKey<Item> GOLDEN_WEAPONS = createTag("golden_weapons");
+        public static final TagKey<Item> IRON_WEAPONS = createTag("iron_weapons");
+        public static final TagKey<Item> DIAMOND_WEAPONS = createTag("diamond_weapons");
+        public static final TagKey<Item> NETHERITE_WEAPONS = createTag("netherite_weapons");
+
         public static final TagKey<Item> LEATHER_ARMOR = createTag("leather_armor");
         public static final TagKey<Item> CHAINMAIL_ARMOR = createTag("chainmail_armor");
         public static final TagKey<Item> COPPER_ARMOR = createTag("copper_armor");
@@ -35,6 +44,8 @@ public class DisenchantedTags {
         public static final TagKey<Item> IRON_ARMOR = createTag("iron_armor");
         public static final TagKey<Item> DIAMOND_ARMOR = createTag("diamond_armor");
         public static final TagKey<Item> NETHERITE_ARMOR = createTag("netherite_armor");
+
+        public static final TagKey<Item> OTHER_TOOLS = createTag("other_tools");
 
         private static TagKey<Item> createTag(String name) {
             return TagKey.create(Registries.ITEM, DisenchantedMain.id(name));

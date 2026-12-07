@@ -79,17 +79,86 @@ public class DefaultItemComponentListener {
                             .withHidden(DataComponents.UNBREAKABLE, true)));
 
                     // Tool material base modifiers
-                    if (stack.is(DisenchantedTags.Items.DIAMOND_TOOLS) && stack.get(DataComponents.ATTRIBUTE_MODIFIERS) != null) {
+                    if (stack.is(DisenchantedTags.Items.COPPER_TOOLS) && stack.get(DataComponents.ATTRIBUTE_MODIFIERS) != null) {
 
                         ItemAttributeModifiers itemAttributeModifiers = stack.get(DataComponents.ATTRIBUTE_MODIFIERS)
                                 .withModifierAdded(
                                         Attributes.MINING_EFFICIENCY,
-                                        new AttributeModifier(DisenchantedMain.id("tool_efficiency"), 25.0, AttributeModifier.Operation.ADD_VALUE),
+                                        new AttributeModifier(DisenchantedMain.id("tool_efficiency"), 5.0, AttributeModifier.Operation.ADD_VALUE),
                                         EquipmentSlotGroup.MAINHAND
                                 );
 
                         context.modify(item, builder -> builder.set(DataComponents.ATTRIBUTE_MODIFIERS, itemAttributeModifiers));
                     }
+
+                    if (stack.is(DisenchantedTags.Items.IRON_TOOLS) && stack.get(DataComponents.ATTRIBUTE_MODIFIERS) != null) {
+
+                        ItemAttributeModifiers itemAttributeModifiers = stack.get(DataComponents.ATTRIBUTE_MODIFIERS)
+                                .withModifierAdded(
+                                        Attributes.MINING_EFFICIENCY,
+                                        new AttributeModifier(DisenchantedMain.id("tool_efficiency"), 10.0, AttributeModifier.Operation.ADD_VALUE),
+                                        EquipmentSlotGroup.MAINHAND
+                                );
+
+                        context.modify(item, builder -> builder.set(DataComponents.ATTRIBUTE_MODIFIERS, itemAttributeModifiers));
+                    }
+
+                    if (stack.is(DisenchantedTags.Items.GOLDEN_TOOLS) && stack.get(DataComponents.ATTRIBUTE_MODIFIERS) != null) {
+
+                        ItemAttributeModifiers itemAttributeModifiers = stack.get(DataComponents.ATTRIBUTE_MODIFIERS)
+                                .withModifierAdded(
+                                        Attributes.MINING_EFFICIENCY,
+                                        new AttributeModifier(DisenchantedMain.id("tool_efficiency"), 10.0, AttributeModifier.Operation.ADD_VALUE),
+                                        EquipmentSlotGroup.MAINHAND
+                                );
+
+                        context.modify(item, builder -> builder.set(DataComponents.ATTRIBUTE_MODIFIERS, itemAttributeModifiers));
+                    }
+
+                    if (stack.is(DisenchantedTags.Items.DIAMOND_TOOLS) && stack.get(DataComponents.ATTRIBUTE_MODIFIERS) != null) {
+
+                        context.modify(item, builder -> builder.set(DataComponents.ENCHANTMENT_GLINT_OVERRIDE,true));
+                        context.modify(item, builder -> builder.set(DataComponents.RARITY, Rarity.RARE));
+
+                        ItemAttributeModifiers itemAttributeModifiers = stack.get(DataComponents.ATTRIBUTE_MODIFIERS)
+                                .withModifierAdded(
+                                        Attributes.MINING_EFFICIENCY,
+                                        new AttributeModifier(DisenchantedMain.id("tool_efficiency"), 30.0, AttributeModifier.Operation.ADD_VALUE),
+                                        EquipmentSlotGroup.MAINHAND
+                                );
+
+                        context.modify(item, builder -> builder.set(DataComponents.ATTRIBUTE_MODIFIERS, itemAttributeModifiers));
+                    }
+
+                    if (stack.is(DisenchantedTags.Items.NETHERITE_TOOLS) && stack.get(DataComponents.ATTRIBUTE_MODIFIERS) != null) {
+
+                        context.modify(item, builder -> builder.set(DataComponents.ENCHANTMENT_GLINT_OVERRIDE,true));
+                        context.modify(item, builder -> builder.set(DataComponents.RARITY, Rarity.RARE));
+
+                        ItemAttributeModifiers itemAttributeModifiers = stack.get(DataComponents.ATTRIBUTE_MODIFIERS)
+                                .withModifierAdded(
+                                        Attributes.MINING_EFFICIENCY,
+                                        new AttributeModifier(DisenchantedMain.id("tool_efficiency"), 30.0, AttributeModifier.Operation.ADD_VALUE),
+                                        EquipmentSlotGroup.MAINHAND
+                                );
+
+                        context.modify(item, builder -> builder.set(DataComponents.ATTRIBUTE_MODIFIERS, itemAttributeModifiers));
+                    }
+
+                    if (stack.is(DisenchantedTags.Items.DIAMOND_WEAPONS)) {
+
+                        context.modify(item, builder -> builder.set(DataComponents.ENCHANTMENT_GLINT_OVERRIDE,true));
+                        context.modify(item, builder -> builder.set(DataComponents.RARITY, Rarity.RARE));
+
+                    }
+
+                    if (stack.is(DisenchantedTags.Items.NETHERITE_WEAPONS)) {
+
+                        context.modify(item, builder -> builder.set(DataComponents.ENCHANTMENT_GLINT_OVERRIDE,true));
+                        context.modify(item, builder -> builder.set(DataComponents.RARITY, Rarity.RARE));
+
+                    }
+
                 }
             });
 
@@ -918,6 +987,7 @@ public class DefaultItemComponentListener {
         )));
 
         builder.set(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true);
+        builder.set(DataComponents.RARITY, Rarity.RARE);
 
         builder.set(DataComponents.UNBREAKABLE, Unit.INSTANCE);
 
@@ -935,6 +1005,7 @@ public class DefaultItemComponentListener {
         )));
 
         builder.set(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true);
+        builder.set(DataComponents.RARITY, Rarity.RARE);
 
         builder.set(DataComponents.UNBREAKABLE, Unit.INSTANCE);
 
@@ -953,6 +1024,7 @@ public class DefaultItemComponentListener {
         )));
 
         builder.set(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true);
+        builder.set(DataComponents.RARITY, Rarity.RARE);
 
         builder.set(DataComponents.UNBREAKABLE, Unit.INSTANCE);
 
@@ -970,6 +1042,7 @@ public class DefaultItemComponentListener {
         )));
 
         builder.set(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true);
+        builder.set(DataComponents.RARITY, Rarity.RARE);
 
         builder.set(DataComponents.UNBREAKABLE, Unit.INSTANCE);
 
@@ -1034,6 +1107,7 @@ public class DefaultItemComponentListener {
         );
 
         builder.set(DataComponents.ENCHANTMENT_GLINT_OVERRIDE,true);
+        builder.set(DataComponents.RARITY, Rarity.RARE);
 
         builder.set(DataComponents.UNBREAKABLE, Unit.INSTANCE);
 
@@ -1096,6 +1170,7 @@ public class DefaultItemComponentListener {
         );
 
         builder.set(DataComponents.ENCHANTMENT_GLINT_OVERRIDE,true);
+        builder.set(DataComponents.RARITY, Rarity.RARE);
 
         builder.set(DataComponents.UNBREAKABLE, Unit.INSTANCE);
 
@@ -1159,6 +1234,7 @@ public class DefaultItemComponentListener {
         );
 
         builder.set(DataComponents.ENCHANTMENT_GLINT_OVERRIDE,true);
+        builder.set(DataComponents.RARITY, Rarity.RARE);
 
         builder.set(DataComponents.UNBREAKABLE, Unit.INSTANCE);
 
@@ -1222,6 +1298,7 @@ public class DefaultItemComponentListener {
         );
 
         builder.set(DataComponents.ENCHANTMENT_GLINT_OVERRIDE,true);
+        builder.set(DataComponents.RARITY, Rarity.RARE);
 
         builder.set(DataComponents.UNBREAKABLE, Unit.INSTANCE);
 

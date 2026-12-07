@@ -183,7 +183,7 @@ public class DisenchantedAdvancementProvider extends FabricAdvancementProvider {
                         true,
                         false
                 )
-                .addCriterion("get_iron_tool", InventoryChangeTrigger.TriggerInstance.hasItems(ItemPredicate.Builder.item().of(items, DisenchantedTags.Items.IRON_TOOLS)))
+                .addCriterion("get_iron_tool", InventoryChangeTrigger.TriggerInstance.hasItems(ItemPredicate.Builder.item().of(items, Items.IRON_PICKAXE))) //yes this is meant to be a pickaxe and not any iron tool
                 .save(output, DisenchantedMain.id("progression/decent_tools"));
 
         AdvancementHolder diamonds = Advancement.Builder.advancement()

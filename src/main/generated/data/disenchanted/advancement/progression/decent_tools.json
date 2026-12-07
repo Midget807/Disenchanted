@@ -5,7 +5,7 @@
       "conditions": {
         "items": [
           {
-            "items": "#disenchanted:iron_tools"
+            "items": "minecraft:iron_pickaxe"
           }
         ]
       },

@@ -31,61 +31,92 @@ public class DisenchantedItemTagProvider extends FabricTagsProvider.ItemTagsProv
                 .addTag(GOLDEN_TOOLS)
                 .addTag(DIAMOND_TOOLS)
                 .addTag(NETHERITE_TOOLS)
+
+                .addTag(WOODEN_WEAPONS)
+                .addTag(STONE_WEAPONS)
+                .addTag(COPPER_WEAPONS)
+                .addTag(GOLDEN_WEAPONS)
+                .addTag(DIAMOND_WEAPONS)
+                .addTag(NETHERITE_WEAPONS)
+
                 .addTag(LEATHER_ARMOR)
                 .addTag(CHAINMAIL_ARMOR)
                 .addTag(COPPER_ARMOR)
                 .addTag(GOLDEN_ARMOR)
                 .addTag(DIAMOND_ARMOR)
-                .addTag(NETHERITE_ARMOR);
+                .addTag(NETHERITE_ARMOR)
+                .addTag(OTHER_TOOLS);
 
         tag(WOODEN_TOOLS).add(
                 DisenchantedItems.getResourceKey(Items.WOODEN_AXE),
                 DisenchantedItems.getResourceKey(Items.WOODEN_HOE),
                 DisenchantedItems.getResourceKey(Items.WOODEN_PICKAXE),
-                DisenchantedItems.getResourceKey(Items.WOODEN_SHOVEL),
-                DisenchantedItems.getResourceKey(Items.WOODEN_SWORD)
+                DisenchantedItems.getResourceKey(Items.WOODEN_SHOVEL)
         );
         tag(STONE_TOOLS).add(
                 DisenchantedItems.getResourceKey(Items.STONE_AXE),
                 DisenchantedItems.getResourceKey(Items.STONE_HOE),
                 DisenchantedItems.getResourceKey(Items.STONE_PICKAXE),
-                DisenchantedItems.getResourceKey(Items.STONE_SHOVEL),
-                DisenchantedItems.getResourceKey(Items.STONE_SWORD)
+                DisenchantedItems.getResourceKey(Items.STONE_SHOVEL)
         );
         tag(COPPER_TOOLS).add(
                 DisenchantedItems.getResourceKey(Items.COPPER_AXE),
                 DisenchantedItems.getResourceKey(Items.COPPER_HOE),
                 DisenchantedItems.getResourceKey(Items.COPPER_PICKAXE),
-                DisenchantedItems.getResourceKey(Items.COPPER_SHOVEL),
-                DisenchantedItems.getResourceKey(Items.COPPER_SWORD)
+                DisenchantedItems.getResourceKey(Items.COPPER_SHOVEL)
         );
         tag(GOLDEN_TOOLS).add(
                 DisenchantedItems.getResourceKey(Items.GOLDEN_AXE),
                 DisenchantedItems.getResourceKey(Items.GOLDEN_HOE),
                 DisenchantedItems.getResourceKey(Items.GOLDEN_PICKAXE),
-                DisenchantedItems.getResourceKey(Items.GOLDEN_SHOVEL),
-                DisenchantedItems.getResourceKey(Items.GOLDEN_SWORD)
+                DisenchantedItems.getResourceKey(Items.GOLDEN_SHOVEL)
         );
         tag(IRON_TOOLS).add(
                 DisenchantedItems.getResourceKey(Items.IRON_AXE),
                 DisenchantedItems.getResourceKey(Items.IRON_HOE),
                 DisenchantedItems.getResourceKey(Items.IRON_PICKAXE),
-                DisenchantedItems.getResourceKey(Items.IRON_SHOVEL),
-                DisenchantedItems.getResourceKey(Items.IRON_SWORD)
+                DisenchantedItems.getResourceKey(Items.IRON_SHOVEL)
         );
         tag(DIAMOND_TOOLS).add(
                 DisenchantedItems.getResourceKey(Items.DIAMOND_AXE),
                 DisenchantedItems.getResourceKey(Items.DIAMOND_HOE),
                 DisenchantedItems.getResourceKey(Items.DIAMOND_PICKAXE),
-                DisenchantedItems.getResourceKey(Items.DIAMOND_SHOVEL),
-                DisenchantedItems.getResourceKey(Items.DIAMOND_SWORD)
+                DisenchantedItems.getResourceKey(Items.DIAMOND_SHOVEL)
         );
         tag(NETHERITE_TOOLS).add(
                 DisenchantedItems.getResourceKey(Items.NETHERITE_AXE),
                 DisenchantedItems.getResourceKey(Items.NETHERITE_HOE),
                 DisenchantedItems.getResourceKey(Items.NETHERITE_PICKAXE),
-                DisenchantedItems.getResourceKey(Items.NETHERITE_SHOVEL),
-                DisenchantedItems.getResourceKey(Items.NETHERITE_SWORD)
+                DisenchantedItems.getResourceKey(Items.NETHERITE_SHOVEL)
+        );
+
+        tag(WOODEN_WEAPONS).add(
+                DisenchantedItems.getResourceKey(Items.WOODEN_SWORD),
+                DisenchantedItems.getResourceKey(Items.WOODEN_SPEAR)
+        );
+        tag(STONE_WEAPONS).add(
+                DisenchantedItems.getResourceKey(Items.STONE_SWORD),
+                DisenchantedItems.getResourceKey(Items.STONE_SPEAR)
+        );
+        tag(COPPER_WEAPONS).add(
+                DisenchantedItems.getResourceKey(Items.COPPER_SWORD),
+                DisenchantedItems.getResourceKey(Items.COPPER_SPEAR)
+        );
+        tag(GOLDEN_WEAPONS).add(
+                DisenchantedItems.getResourceKey(Items.GOLDEN_SWORD),
+                DisenchantedItems.getResourceKey(Items.GOLDEN_SPEAR)
+        );
+        tag(IRON_WEAPONS).add(
+                DisenchantedItems.getResourceKey(Items.IRON_SWORD),
+                DisenchantedItems.getResourceKey(Items.IRON_SPEAR)
+        );
+        tag(DIAMOND_WEAPONS).add(
+                DisenchantedItems.getResourceKey(Items.DIAMOND_SWORD),
+                DisenchantedItems.getResourceKey(Items.DIAMOND_SPEAR)
+        );
+        tag(NETHERITE_WEAPONS).add(
+                DisenchantedItems.getResourceKey(Items.NETHERITE_SWORD),
+                DisenchantedItems.getResourceKey(Items.NETHERITE_SPEAR)
         );
 
         tag(LEATHER_ARMOR).add(
@@ -130,6 +161,20 @@ public class DisenchantedItemTagProvider extends FabricTagsProvider.ItemTagsProv
                 DisenchantedItems.getResourceKey(Items.NETHERITE_CHESTPLATE),
                 DisenchantedItems.getResourceKey(Items.NETHERITE_HELMET)
         );
+        tag(OTHER_TOOLS).add(
+                DisenchantedItems.getResourceKey(Items.BOW),
+                DisenchantedItems.getResourceKey(Items.BRUSH),
+                DisenchantedItems.getResourceKey(Items.CARROT_ON_A_STICK),
+                DisenchantedItems.getResourceKey(Items.CROSSBOW),
+                DisenchantedItems.getResourceKey(Items.FISHING_ROD),
+                DisenchantedItems.getResourceKey(Items.FLINT_AND_STEEL),
+                DisenchantedItems.getResourceKey(Items.MACE),
+                DisenchantedItems.getResourceKey(Items.SHEARS),
+                DisenchantedItems.getResourceKey(Items.SHIELD),
+                DisenchantedItems.getResourceKey(Items.TRIDENT),
+                DisenchantedItems.getResourceKey(Items.WARPED_FUNGUS_ON_A_STICK)
+        );
+
     }
 
 }
