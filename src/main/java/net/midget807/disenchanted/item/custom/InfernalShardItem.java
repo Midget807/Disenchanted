@@ -110,7 +110,7 @@ public class InfernalShardItem extends Item {
                 if (player !=null) {
                     player.addEffect(new MobEffectInstance(
                             MobEffects.GLOWING,
-                            60*20,
+                            20*600,
                             0,
                             false,
                             true,
