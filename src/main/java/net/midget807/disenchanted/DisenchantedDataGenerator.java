@@ -2,13 +2,7 @@ package net.midget807.disenchanted;
 
 import net.fabricmc.fabric.api.datagen.v1.DataGeneratorEntrypoint;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataGenerator;
-import net.midget807.disenchanted.datagen.DisenchantedAdvancementProvider;
-import net.midget807.disenchanted.datagen.DisenchantedBlockLootTableProvider;
-import net.midget807.disenchanted.datagen.DisenchantedBlockTagProvider;
-import net.midget807.disenchanted.datagen.DisenchantedItemTagProvider;
-import net.midget807.disenchanted.datagen.DisenchantedLangProvider;
-import net.midget807.disenchanted.datagen.DisenchantedModelProvider;
-import net.midget807.disenchanted.datagen.DisenchantedRecipeProvider;
+import net.midget807.disenchanted.datagen.*;
 
 public class DisenchantedDataGenerator implements DataGeneratorEntrypoint {
 	@Override
@@ -18,6 +12,7 @@ public class DisenchantedDataGenerator implements DataGeneratorEntrypoint {
 		pack.addProvider(DisenchantedModelProvider::new);
 		pack.addProvider(DisenchantedItemTagProvider::new);
 		pack.addProvider(DisenchantedBlockTagProvider::new);
+		pack.addProvider(DisenchantedDamageTypeTagProvider::new);
 		pack.addProvider(DisenchantedRecipeProvider::new);
 		pack.addProvider(DisenchantedLangProvider::new);
 		pack.addProvider(DisenchantedBlockLootTableProvider::new);
