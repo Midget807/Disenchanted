@@ -56,6 +56,16 @@ public class DisenchantedRecipeProvider extends FabricRecipeProvider {
 
                 this.shapeless(RecipeCategory.MISC, Items.LEATHER, 1).requires(Items.RABBIT_HIDE, 2).unlockedBy("has_rabbit_hide", this.has(Items.RABBIT_HIDE)).save(this.output);
                 this.shapeless(RecipeCategory.MISC, Items.STRING, 4).requires(ItemTags.WOOL).unlockedBy("has_wool", this.has(ItemTags.WOOL)).save(this.output);
+
+                this.shapeless(RecipeCategory.MISC, DisenchantedItems.OVERWORLD_TABLET, 1).requires(DisenchantedItems.HARVEST_TABLET_FRAGMENT).requires(DisenchantedItems.VAULT_TABLET_FRAGMENT).unlockedBy("has_fragment", this.has(DisenchantedTags.Items.TABLET_FRAGMENTS)).save(this.output);
+                this.shapeless(RecipeCategory.MISC, DisenchantedItems.UNDERWORLD_TABLET, 1).requires(DisenchantedItems.FORTRESS_TABLET_FRAGMENT).requires(DisenchantedItems.BASTION_TABLET_FRAGMENT).unlockedBy("has_fragment", this.has(DisenchantedTags.Items.TABLET_FRAGMENTS)).save(this.output);
+
+                this.shapeless(RecipeCategory.MISC, DisenchantedItems.HARVEST_TABLET_FRAGMENT, 1).requires(DisenchantedItems.FORTRESS_TABLET_FRAGMENT).requires(DisenchantedTags.Items.SAPLINGS).unlockedBy("has_fragment", this.has(DisenchantedTags.Items.TABLET_FRAGMENTS)).save(this.output);
+                this.shapeless(RecipeCategory.MISC, DisenchantedItems.VAULT_TABLET_FRAGMENT, 1).requires(DisenchantedItems.BASTION_TABLET_FRAGMENT).requires(DisenchantedTags.Items.SAPLINGS).unlockedBy("has_fragment", this.has(DisenchantedTags.Items.TABLET_FRAGMENTS)).save(this.output);
+                this.shapeless(RecipeCategory.MISC, DisenchantedItems.FORTRESS_TABLET_FRAGMENT, 1).requires(DisenchantedItems.HARVEST_TABLET_FRAGMENT).requires(Items.BLAZE_POWDER).unlockedBy("has_fragment", this.has(DisenchantedTags.Items.TABLET_FRAGMENTS)).save(this.output);
+                this.shapeless(RecipeCategory.MISC, DisenchantedItems.BASTION_TABLET_FRAGMENT, 1).requires(DisenchantedItems.VAULT_TABLET_FRAGMENT).requires(Items.BLAZE_POWDER).unlockedBy("has_fragment", this.has(DisenchantedTags.Items.TABLET_FRAGMENTS)).save(this.output);
+
+
             }
 
             public void diamondSmithing(final Item base, final RecipeCategory category, final Item result) {

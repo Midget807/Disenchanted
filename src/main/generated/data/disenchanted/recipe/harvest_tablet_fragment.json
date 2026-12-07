@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "disenchanted:fortress_tablet_fragment",
+    "#disenchanted:saplings"
+  ],
+  "result": {
+    "id": "disenchanted:harvest_tablet_fragment"
+  }
+}

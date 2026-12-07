@@ -31,8 +31,15 @@ public class DisenchantedLangProvider extends FabricLanguageProvider {
         addSmithingTooltips(translationBuilder, "netherite_upgrade.additional_description", "Add Netherite Ingot");
 
 
-        addLore(translationBuilder, "overworld_tablet", "Holds the artisanal secret of alloying iron with dense crystal.\\n\\nUpgrades Iron gear to Diamond.\\n");
-        addLore(translationBuilder, "underworld_tablet", "Holds the ancient secret of smithing with the Forbidden Alloy.\\n\\nUpgrades Iron gear to Netherite.\\n");
+        addLore(translationBuilder, "overworld_tablet", "Holds the artisanal secret of alloying iron with dense crystal.\\n\\nUpgrades Iron gear to Diamond.\\n\\n");
+        addLore(translationBuilder, "underworld_tablet", "Holds the ancient secret of smithing with the Forbidden Alloy.\\n\\nUpgrades Iron gear to Netherite.\\n\\n");
+
+        addLore(translationBuilder, "harvest_tablet_fragment", "A fragment of knowledge which manifests in bountiful harvests.\\n\\nHas a small chance of dropping when harvesting crops or fishing in open waters.\\n\\nOne half of an Overworld Tablet.\\n\\n");
+        addLore(translationBuilder, "vault_tablet_fragment", "A fragment of knowledge, long lost deep underground.\\n\\nFound primarily in trial chambers, or elsewhere in underground chests.\\n\\nOne half of an Overworld Tablet.\\n\\n");
+        addLore(translationBuilder, "fortress_tablet_fragment", "A fragment of knowledge, stolen and stashed in nether fortresses.\\n\\nFound in fortress chests or dropped by Wither Skeletons.\\n\\nOne half of an Underworld Tablet.\\n\\n");
+        addLore(translationBuilder, "bastion_tablet_fragment", "A fragment of knowledge, entrusted upon the Piglins.\\n\\nBarter with Piglins or raid bastion chests to find this fragment.\\n\\nOne half of an Underworld Tablet.\\n\\n");
+
+
 
         addLore(translationBuilder, "villager_invite", "A Villager's request to settle with you. Spawns a Villager. \\n");
         addLore(translationBuilder, "goat_horn", "Upon blowing the horn, all players in a 5 block radius receive strength 1 for 60 seconds. Has a 5 minute cooldown.\\n");
@@ -61,7 +68,7 @@ public class DisenchantedLangProvider extends FabricLanguageProvider {
         addProgressionAdvancement(translationBuilder, "diamonds", "Diamonds", "Acquire diamonds");
         addProgressionAdvancement(translationBuilder, "improved_armour", "Improved Armour", "Craft stronger iron armour from reinforced iron plating");
 
-        addProgressionAdvancement(translationBuilder, "volcanic_glass", "Ice Bucket Challenge", "Obtain obsidian (an iron pickaxe now works too!)");
+        addProgressionAdvancement(translationBuilder, "volcanic_glass", "Volcanic Glass", "Obtain obsidian (an iron pickaxe now works too!)");
         addProgressionAdvancement(translationBuilder, "the_underworld", "We Need to Go Deeper", "Build, light, and enter a Nether Portal");
 
         addProgressionAdvancement(translationBuilder, "overworld_tablet", "Knowledge of the Artisans", "Obtain an Overworld Tablet by combining two tablet fragments");

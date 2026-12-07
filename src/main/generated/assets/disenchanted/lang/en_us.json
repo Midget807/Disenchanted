@@ -79,6 +79,6 @@
   "item.disenchanted.smithing_template.netherite_upgrade.ingredients": "Netherite Ingot",
   "item.disenchanted.underworld_tablet": "Underworld Tablet",
   "item.disenchanted.lore.scylla": "The Fang of a Forgotten Sea Monster.\\n\\nHadal Blight - Applies Poison 1 for 3s.\\n\\nEutrophication - Applies Weakness 2 to Entities in Water within 5 Blocks",
-  "item.disenchanted.lore.draconian_edge": "The Eternal Flame.\\n\\nScorch - Removes 1min of Fire Resistance per hit.\\nGain Permanent Fire Resistance.\\n\\nVermillion Veil - When Falling Below 3 Hearts, Gain Resistance 2.",
+  "item.disenchanted.lore.draconian_edge": "The Eternal Flame.\\n\\nScorch - Removes 1min of Fire Resistance per hit. Gain Permanent Fire Resistance.\\n\\nVermillion Veil - When Falling Below 3 Hearts, Gain Resistance 2.\\n\\Infernal Hex - When in the Nether Gain Strength 1.",
   "item.disenchanted.vault_tablet_fragment": "Vault Tablet Fragment"
 }

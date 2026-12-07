@@ -24,6 +24,26 @@ public class DisenchantedItemTagProvider extends FabricTagsProvider.ItemTagsProv
                 DisenchantedItems.getResourceKey(DisenchantedItems.OVERWORLD_TABLET)
         );
 
+        tag(TABLET_FRAGMENTS).add(
+                DisenchantedItems.getResourceKey(DisenchantedItems.HARVEST_TABLET_FRAGMENT),
+                DisenchantedItems.getResourceKey(DisenchantedItems.VAULT_TABLET_FRAGMENT),
+                DisenchantedItems.getResourceKey(DisenchantedItems.FORTRESS_TABLET_FRAGMENT),
+                DisenchantedItems.getResourceKey(DisenchantedItems.BASTION_TABLET_FRAGMENT)
+        );
+
+        tag(SAPLINGS).add(
+                DisenchantedItems.getResourceKey(Items.OAK_SAPLING),
+                DisenchantedItems.getResourceKey(Items.SPRUCE_SAPLING),
+                DisenchantedItems.getResourceKey(Items.BIRCH_SAPLING),
+                DisenchantedItems.getResourceKey(Items.JUNGLE_SAPLING),
+                DisenchantedItems.getResourceKey(Items.ACACIA_SAPLING),
+                DisenchantedItems.getResourceKey(Items.DARK_OAK_SAPLING),
+                DisenchantedItems.getResourceKey(Items.CHERRY_SAPLING),
+                DisenchantedItems.getResourceKey(Items.PALE_OAK_SAPLING),
+                DisenchantedItems.getResourceKey(Items.POPLAR_SAPLING),
+                DisenchantedItems.getResourceKey(Items.MANGROVE_PROPAGULE)
+        );
+
         tag(UNBREAKABLE)
                 .addTag(WOODEN_TOOLS)
                 .addTag(STONE_TOOLS)

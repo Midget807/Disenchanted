@@ -22,20 +22,10 @@ public class LootTableListener {
 
     private static void modifyLootTables(ResourceKey<LootTable> key, LootTable.Builder builder, LootTableSource source, HolderLookup.Provider provider) {
 
-        // Example
-        addLoot("blocks/tnt", key, pool -> {
-             pool
-                     .setRolls(ContextIntProviders.exactly(1))
-                     .when(LootItemRandomChanceCondition.randomChance(0.25f))
-                     .add(LootItem.lootTableItem(DisenchantedItems.ABYSSOPALEGIC_SHARD))
-                     .apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 2)).build());
-             builder.pool(pool.build());
-        });
-
         addLoot("blocks/wheat", key, pool -> {
             pool
                     .setRolls(ContextIntProviders.exactly(1))
-                    .when(LootItemRandomChanceCondition.randomChance(0.01f))
+                    .when(LootItemRandomChanceCondition.randomChance(0.02f))
                     .add(LootItem.lootTableItem(DisenchantedItems.HARVEST_TABLET_FRAGMENT))
                     .apply(SetItemCountFunction.setCount(ContextIntProviders.exactly(1)).build());
             builder.pool(pool.build());
@@ -44,7 +34,7 @@ public class LootTableListener {
         addLoot("blocks/carrots", key, pool -> {
             pool
                     .setRolls(ContextIntProviders.exactly(1))
-                    .when(LootItemRandomChanceCondition.randomChance(0.01f))
+                    .when(LootItemRandomChanceCondition.randomChance(0.02f))
                     .add(LootItem.lootTableItem(DisenchantedItems.HARVEST_TABLET_FRAGMENT))
                     .apply(SetItemCountFunction.setCount(ContextIntProviders.exactly(1)).build());
             builder.pool(pool.build());
@@ -53,7 +43,7 @@ public class LootTableListener {
         addLoot("blocks/potatoes", key, pool -> {
             pool
                     .setRolls(ContextIntProviders.exactly(1))
-                    .when(LootItemRandomChanceCondition.randomChance(0.01f))
+                    .when(LootItemRandomChanceCondition.randomChance(0.02f))
                     .add(LootItem.lootTableItem(DisenchantedItems.HARVEST_TABLET_FRAGMENT))
                     .apply(SetItemCountFunction.setCount(ContextIntProviders.exactly(1)).build());
             builder.pool(pool.build());
@@ -62,7 +52,7 @@ public class LootTableListener {
         addLoot("blocks/beetroots", key, pool -> {
             pool
                     .setRolls(ContextIntProviders.exactly(1))
-                    .when(LootItemRandomChanceCondition.randomChance(0.01f))
+                    .when(LootItemRandomChanceCondition.randomChance(0.02f))
                     .add(LootItem.lootTableItem(DisenchantedItems.HARVEST_TABLET_FRAGMENT))
                     .apply(SetItemCountFunction.setCount(ContextIntProviders.exactly(1)).build());
             builder.pool(pool.build());
