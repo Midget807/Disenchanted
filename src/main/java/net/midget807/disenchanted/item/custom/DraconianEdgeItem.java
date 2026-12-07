@@ -75,19 +75,6 @@ public class DraconianEdgeItem extends Item {
                         )
                 );
             }
-            if (owner.level().dimension() == level.NETHER) {
-                ((LivingEntity) owner).addEffect(
-                        new MobEffectInstance(
-                                MobEffects.STRENGTH,
-                                20,
-                                0,
-                                false,
-                                true,
-                                true
-                        )
-                );
-
-            }
         }
 
         Holder<Enchantment> fire_aspect = level.registryAccess().lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(Enchantments.FIRE_ASPECT);

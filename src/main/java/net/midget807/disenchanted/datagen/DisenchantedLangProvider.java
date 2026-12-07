@@ -44,7 +44,7 @@ public class DisenchantedLangProvider extends FabricLanguageProvider {
         addLore(translationBuilder, "crystallised_affinity", "Brimming with ancient power of enchantments.");
 
         addLore(translationBuilder, "scylla", "The Fang of a Forgotten Sea Monster.\\n\\nHadal Blight - Applies Poison 1 for 3s.\\n\\nEutrophication - Applies Weakness 2 to Entities in Water within 5 Blocks");
-        addLore(translationBuilder, "draconian_edge", "The Eternal Flame.\\n\\nScorch - Removes 1min of Fire Resistance per hit. Gain Permanent Fire Resistance.\\n\\nVermillion Veil - When Falling Below 3 Hearts, Gain Resistance 2.\\n\\nInfernal Hex - When in the Nether Gain Strength 1.");
+        addLore(translationBuilder, "draconian_edge", "The Eternal Flame.\\n\\nScorch - Removes 1min of Fire Resistance per hit.\\nGain Permanent Fire Resistance.\\n\\nVermillion Veil - When Falling Below 3 Hearts, Gain Resistance 2.");
         //addLore(translationBuilder, "overworld_tablet_line2", "Contains the artisanal secret of");
         //addLore(translationBuilder, "overworld_tablet_line3", "alloying iron with dense crystal");
 

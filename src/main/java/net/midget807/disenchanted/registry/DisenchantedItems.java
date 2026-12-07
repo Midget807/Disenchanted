@@ -46,8 +46,8 @@ public class DisenchantedItems {
     );
 
     public static final Item SKY_FRACTURE = register("sky_fracture", properties -> new
-            Item(properties
-                    .spear(ToolMaterial.NETHERITE, 1.15F, 1.2F, 0.4F, 2.5F, 9.0F, 5.5F, 5.1F, 8.75F, 4.6F)
+            SkyFractureItem(properties
+                    .spear(ToolMaterial.NETHERITE, 1.15F, 1.2F, 0.4F, 2.5F, 9.0F, 5.5F, 5.1F, 8.75F, 4.6F).attributes(SkyFractureItem.addAttributes())
                     .delayedComponent(DataComponents.DAMAGE_RESISTANT, context -> new DamageResistant(context.getOrThrow(DisenchantedDamageTypeTagProvider.MYTHICS_IMMUNE_TO)))
             )
     );
