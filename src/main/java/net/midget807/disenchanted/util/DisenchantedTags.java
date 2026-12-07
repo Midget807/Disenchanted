@@ -17,6 +17,8 @@ public class DisenchantedTags {
 
     public static class Items {
         public static final TagKey<Item> EMPTY_TAG = createTag("advancement_disabler");
+
+        public static final TagKey<Item> TABLET_FRAGMENTS = createTag("tablet_fragments");
         public static final TagKey<Item> DIAMOND_SMITHING_UPGRADE_TEMPLATES = createTag("diamond_smithing_upgrade_templates");
         public static final TagKey<Item> POTIONS = createTag("potions");
         public static final TagKey<Item> UNBREAKABLE = createTag("unbreakable");

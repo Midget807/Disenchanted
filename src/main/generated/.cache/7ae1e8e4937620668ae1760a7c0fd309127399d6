@@ -1,7 +1,11 @@
 // 26.3	-999999999-01-01T00:00:00	Disenchanted/Disenchanted Recipes
 abbc13ce25367d8a1410cb871e5a14bd93831008 data/disenchanted/advancement/recipes/combat/arrow_fletching.json
 9746ded32733fb1ff7ff04636e2e78b22ae453d2 data/disenchanted/advancement/recipes/misc/leather.json
+8572120f1e163a65f576ee23b0e178ead5405b00 data/disenchanted/advancement/recipes/misc/overworld_tablet.json
 86ffa9ce0f01c9a832d09bb1a01eefe8359c89dd data/disenchanted/advancement/recipes/misc/string.json
+f6ed20db608e9f9da1f4eb9443d0c93a34a18514 data/disenchanted/advancement/recipes/misc/underworld_tablet.json
 dd1347718a27ee79d588c04e2ed58b4e3a684d11 data/disenchanted/recipe/arrow_fletching.json
 5264a742e19d99998ff19b6e9bacde16761e7407 data/disenchanted/recipe/leather.json
+312a7712c3e6c696d04c6ba2ac4ac7b3bc13f192 data/disenchanted/recipe/overworld_tablet.json
 4979517ce1fafb0d85ef5db58ac8f0d2742a54b9 data/disenchanted/recipe/string.json
+609cb144131858ffd217bc1acce139dd2c10204b data/disenchanted/recipe/underworld_tablet.json
