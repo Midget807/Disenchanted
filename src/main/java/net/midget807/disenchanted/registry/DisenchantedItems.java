@@ -3,10 +3,7 @@ package net.midget807.disenchanted.registry;
 import net.midget807.disenchanted.DisenchantedMain;
 import net.midget807.disenchanted.datagen.DisenchantedDamageTypeTagProvider;
 import net.midget807.disenchanted.item.CustomSmithingTemplates;
-import net.midget807.disenchanted.item.custom.AbyssopalegicShardItem;
-import net.midget807.disenchanted.item.custom.AerialiteShardItem;
-import net.midget807.disenchanted.item.custom.FracturedShardItem;
-import net.midget807.disenchanted.item.custom.InfernalShardItem;
+import net.midget807.disenchanted.item.custom.*;
 import net.minecraft.core.Registry;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -56,8 +53,8 @@ public class DisenchantedItems {
     );
 
     public static final Item SCYLLA = register("scylla", properties -> new
-            Item(properties
-                    .sword(ToolMaterial.NETHERITE, 2.0F, -2F)
+            ScyllaItem(properties
+                    .attributes(ScyllaItem.addAttributes())
                     .delayedComponent(DataComponents.DAMAGE_RESISTANT, context -> new DamageResistant(context.getOrThrow(DisenchantedDamageTypeTagProvider.MYTHICS_IMMUNE_TO)))
             )
     );
