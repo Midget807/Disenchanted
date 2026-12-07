@@ -4,15 +4,18 @@ import net.fabricmc.fabric.api.item.v1.DefaultItemComponentEvents;
 import net.midget807.disenchanted.DisenchantedMain;
 import net.midget807.disenchanted.component.ExpandableTooltip;
 import net.midget807.disenchanted.registry.DisenchantedDataComponents;
+import net.midget807.disenchanted.util.DisenchantedTags;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.Style;
 import net.minecraft.util.Unit;
 import net.minecraft.world.entity.EquipmentSlotGroup;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
@@ -64,7 +67,35 @@ public class DefaultItemComponentListener {
             context.modify(Items.NETHERITE_LEGGINGS, builder -> modifyNetheriteLeggings(builder));
             context.modify(Items.NETHERITE_CHESTPLATE, builder -> modifyNetheriteChestplate(builder));
             context.modify(Items.NETHERITE_HELMET, builder -> modifyNetheriteHelmet(builder));
+
+            BuiltInRegistries.ITEM.forEach(item -> {
+                ItemStack stack = new ItemStack(item);
+                if (stack.get(DataComponents.TOOL) != null || stack.get(DataComponents.WEAPON) != null || stack.is(DisenchantedTags.Items.UNBREAKABLE)) {
+
+                    // Makes all tools and weapons, and items in the Unbreakable tag unbreakable and hide the tooltip
+                    context.modify(item, builder -> builder.set(DataComponents.UNBREAKABLE, Unit.INSTANCE));
+                    context.modify(item, builder -> builder.set(DataComponents.TOOLTIP_DISPLAY,
+                            builder.getOrDefault(DataComponents.TOOLTIP_DISPLAY, TooltipDisplay.DEFAULT)
+                            .withHidden(DataComponents.UNBREAKABLE, true)));
+
+                    // Tool material base modifiers
+                    if (stack.is(DisenchantedTags.Items.DIAMOND_TOOLS) && stack.get(DataComponents.ATTRIBUTE_MODIFIERS) != null) {
+
+                        ItemAttributeModifiers itemAttributeModifiers = stack.get(DataComponents.ATTRIBUTE_MODIFIERS)
+                                .withModifierAdded(
+                                        Attributes.MINING_EFFICIENCY,
+                                        new AttributeModifier(DisenchantedMain.id("tool_efficiency"), 25.0, AttributeModifier.Operation.ADD_VALUE),
+                                        EquipmentSlotGroup.MAINHAND
+                                );
+
+                        context.modify(item, builder -> builder.set(DataComponents.ATTRIBUTE_MODIFIERS, itemAttributeModifiers));
+                    }
+                }
+            });
+
+
         });
+
     }
 
     //Misc
@@ -636,7 +667,7 @@ public class DefaultItemComponentListener {
                                 4,
                                 AttributeModifier.Operation.ADD_VALUE
                         ),
-                        EquipmentSlotGroup.FEET
+                        EquipmentSlotGroup.LEGS
                 ).add(
                         Attributes.ARMOR_TOUGHNESS,
                         new AttributeModifier(
@@ -644,7 +675,7 @@ public class DefaultItemComponentListener {
                                 1,
                                 AttributeModifier.Operation.ADD_VALUE
                         ),
-                        EquipmentSlotGroup.FEET
+                        EquipmentSlotGroup.LEGS
                 )
                 .build()
         );
@@ -675,7 +706,7 @@ public class DefaultItemComponentListener {
                                 5,
                                 AttributeModifier.Operation.ADD_VALUE
                         ),
-                        EquipmentSlotGroup.FEET
+                        EquipmentSlotGroup.CHEST
                 ).add(
                         Attributes.ARMOR_TOUGHNESS,
                         new AttributeModifier(
@@ -683,7 +714,7 @@ public class DefaultItemComponentListener {
                                 1,
                                 AttributeModifier.Operation.ADD_VALUE
                         ),
-                        EquipmentSlotGroup.FEET
+                        EquipmentSlotGroup.CHEST
                 )
                 .build()
         );
@@ -736,7 +767,7 @@ public class DefaultItemComponentListener {
                         Attributes.ARMOR_TOUGHNESS,
                         new AttributeModifier(
                                 DisenchantedMain.id("toughness_boots"),
-                                2,
+                                1,
                                 AttributeModifier.Operation.ADD_VALUE
                         ),
                         EquipmentSlotGroup.FEET
@@ -764,7 +795,7 @@ public class DefaultItemComponentListener {
                         Attributes.ARMOR,
                         new AttributeModifier(
                                 DisenchantedMain.id("armour_leggings"),
-                                5,
+                                6,
                                 AttributeModifier.Operation.ADD_VALUE
                         ),
                         EquipmentSlotGroup.LEGS
@@ -801,7 +832,7 @@ public class DefaultItemComponentListener {
                         Attributes.ARMOR,
                         new AttributeModifier(
                                 DisenchantedMain.id("armour_chestplate"),
-                                6,
+                                7,
                                 AttributeModifier.Operation.ADD_VALUE
                         ),
                         EquipmentSlotGroup.CHEST

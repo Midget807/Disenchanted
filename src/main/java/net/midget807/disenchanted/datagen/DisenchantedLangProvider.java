@@ -63,11 +63,11 @@ public class DisenchantedLangProvider extends FabricLanguageProvider {
 
         addProgressionAdvancement(translationBuilder, "overworld_tablet", "Knowledge of the Artisans", "Obtain an Overworld Tablet by combining two tablet fragments");
         addProgressionAdvancement(translationBuilder, "paladins_armour", "Paladin's Armour", "Smith diamond armour using an Overworld Tablet and a Heavy Crystal");
-        addProgressionAdvancement(translationBuilder, "tools_of_the_heavens", "Tools of the Heavens", "Smith diamond tools using an Overworld Tablet and a Heavy Crystal");
+        addProgressionAdvancement(translationBuilder, "tools_of_the_heavens", "Tools of the Heavens", "Smith diamond tools, which have innate silk touch");
 
         addProgressionAdvancement(translationBuilder, "underworld_tablet", "Knowledge of the Ancients", "Obtain an Underworld Tablet by combining two tablet fragments");
         addProgressionAdvancement(translationBuilder, "titans_armour", "Titan's Armour", "Smith netherite armour using an Underworld Tablet and a Netherite Ingot");
-        addProgressionAdvancement(translationBuilder, "tools_of_the_underworld", "Tools of the Underworld", "Smith netherite tools using an Underworld Tablet and a Netherite Ingot");
+        addProgressionAdvancement(translationBuilder, "tools_of_the_underworld", "Tools of the Underworld", "Smith netherite tools, the best tools of them all");
 
         addMythicsAdvancement(translationBuilder, "root", "Mythics", "The most powerful weapons await you");
         addMythicsAdvancement(translationBuilder, "sky_fracture", "Spear of the Cosmos", "Wield the Sky Fracture");

@@ -38,30 +38,13 @@ public class DisenchantedItemComponentListener { public static void execute() {
             context.modify(DisenchantedItems.AERIALITE_SHARD, builder -> modifyAerialiteShard(builder));
             context.modify(DisenchantedItems.CRYSTALLISED_AFFINITY, builder -> modifyCrystallisedAffinity(builder));
 
-            BuiltInRegistries.ITEM.forEach(item -> {
-                ItemStack stack = new ItemStack(item);
-                if (stack.get(DataComponents.TOOL) != null || stack.get(DataComponents.WEAPON) != null || stack.is(DisenchantedTags.Items.UNBREAKABLE)) {
-                    // Makes all tools and weapons, and items in the Unbreakable tag unbreakable
-                    context.modify(item, builder -> builder.set(DataComponents.UNBREAKABLE, Unit.INSTANCE));
 
-                    // Tool material base modifiers
-                    if (stack.is(DisenchantedTags.Items.DIAMOND_TOOLS) && stack.get(DataComponents.ATTRIBUTE_MODIFIERS) != null) {
-                        ItemAttributeModifiers itemAttributeModifiers = stack.get(DataComponents.ATTRIBUTE_MODIFIERS)
-                                .withModifierAdded(
-                                        Attributes.MINING_EFFICIENCY,
-                                        new AttributeModifier(DisenchantedMain.id("tool_efficiency"), 26.0, AttributeModifier.Operation.ADD_VALUE),
-                                        EquipmentSlotGroup.MAINHAND
-                                );
-                        context.modify(item, builder -> builder.set(DataComponents.ATTRIBUTE_MODIFIERS, itemAttributeModifiers));
-                    }
-                }
-            });
         });
     }
 
     private static void modifyUnderworldTablet(DataComponentMap.Builder builder) {
         builder.set(DisenchantedDataComponents.EXPANDABLE_TOOLTIP, new ExpandableTooltip(List.of(
-                Component.translatable("item.disenchanted.lore.underworld_tablet").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY).withItalic(true))
+                Component.translatable("item.disenchanted.lore.underworld_tablet").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY).withItalic(false))
         )));
         //builder.set(
         //        DisenchantedDataComponents.EXPANDABLE_TOOLTIP,
@@ -74,7 +57,7 @@ public class DisenchantedItemComponentListener { public static void execute() {
 
     private static void modifyOverworldTablet(DataComponentMap.Builder builder) {
         builder.set(DisenchantedDataComponents.EXPANDABLE_TOOLTIP, new ExpandableTooltip(List.of(
-                Component.translatable("item.disenchanted.lore.overworld_tablet").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY).withItalic(true))
+                Component.translatable("item.disenchanted.lore.overworld_tablet").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY).withItalic(false))
         )));
     }
 

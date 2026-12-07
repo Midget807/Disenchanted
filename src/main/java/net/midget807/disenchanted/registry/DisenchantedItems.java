@@ -1,18 +1,22 @@
 package net.midget807.disenchanted.registry;
 
 import net.midget807.disenchanted.DisenchantedMain;
+import net.midget807.disenchanted.datagen.DisenchantedDamageTypeTagProvider;
 import net.midget807.disenchanted.item.CustomSmithingTemplates;
 import net.midget807.disenchanted.item.custom.AbyssopalegicShardItem;
 import net.midget807.disenchanted.item.custom.AerialiteShardItem;
 import net.midget807.disenchanted.item.custom.FracturedShardItem;
 import net.midget807.disenchanted.item.custom.InfernalShardItem;
 import net.minecraft.core.Registry;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ToolMaterial;
+import net.minecraft.world.item.component.DamageResistant;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -37,10 +41,33 @@ public class DisenchantedItems {
     public static final Item CHAIN_MAIL = register("chain_mail", Item::new);
     public static final Item REINFORCED_IRON_PLATING = register("reinforced_iron_plating", Item::new);
 
-    public static final Item DRACONIAN_EDGE = register("draconian_edge", properties -> new Item(properties.sword(ToolMaterial.NETHERITE, 4.0F, -2.4F)));
-    public static final Item SKY_FRACTURE = register("sky_fracture", properties -> new Item(properties.spear(ToolMaterial.NETHERITE, 1.15F, 1.2F, 0.4F, 2.5F, 9.0F, 5.5F, 5.1F, 8.75F, 4.6F)));
-    public static final Item SCYLLA = register("scylla", properties -> new Item(properties.sword(ToolMaterial.NETHERITE, 2.0F, -2F)));
-    public static final Item AEROLITE_MACE = register("aerolite_mace", properties -> new Item(properties.sword(ToolMaterial.NETHERITE, 2.0F, -2F)));
+    public static final Item DRACONIAN_EDGE = register("draconian_edge", properties -> new
+            Item(properties
+                    .sword(ToolMaterial.NETHERITE, 4.0F, -2.4F)
+                    .delayedComponent(DataComponents.DAMAGE_RESISTANT, context -> new DamageResistant(context.getOrThrow(DisenchantedDamageTypeTagProvider.MYTHICS_IMMUNE_TO)))
+            )
+    );
+
+    public static final Item SKY_FRACTURE = register("sky_fracture", properties -> new
+            Item(properties
+                    .spear(ToolMaterial.NETHERITE, 1.15F, 1.2F, 0.4F, 2.5F, 9.0F, 5.5F, 5.1F, 8.75F, 4.6F)
+                    .delayedComponent(DataComponents.DAMAGE_RESISTANT, context -> new DamageResistant(context.getOrThrow(DisenchantedDamageTypeTagProvider.MYTHICS_IMMUNE_TO)))
+            )
+    );
+
+    public static final Item SCYLLA = register("scylla", properties -> new
+            Item(properties
+                    .sword(ToolMaterial.NETHERITE, 2.0F, -2F)
+                    .delayedComponent(DataComponents.DAMAGE_RESISTANT, context -> new DamageResistant(context.getOrThrow(DisenchantedDamageTypeTagProvider.MYTHICS_IMMUNE_TO)))
+            )
+    );
+
+    public static final Item AEROLITE_MACE = register("aerolite_mace", properties -> new
+            Item(properties
+                    .sword(ToolMaterial.NETHERITE, 2.0F, -2F)
+                    .delayedComponent(DataComponents.DAMAGE_RESISTANT, context -> new DamageResistant(context.getOrThrow(DisenchantedDamageTypeTagProvider.MYTHICS_IMMUNE_TO)))
+            )
+    );
 
     public static final Item ABYSSOPALEGIC_SHARD = register("abyssopalegic_shard", properties -> new AbyssopalegicShardItem(properties));
     public static final Item INFERNAL_SHARD = register("infernal_shard", properties -> new InfernalShardItem(properties));
