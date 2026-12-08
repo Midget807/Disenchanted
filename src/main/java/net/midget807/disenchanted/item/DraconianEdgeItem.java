@@ -1,10 +1,9 @@
 package net.midget807.disenchanted.item;
 
-import net.minecraft.core.Holder;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.Mth;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.*;
@@ -13,8 +12,6 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
-import net.minecraft.world.item.enchantment.Enchantment;
-import net.minecraft.world.item.enchantment.Enchantments;
 import org.jspecify.annotations.Nullable;
 
 import java.util.HashMap;
@@ -28,27 +25,28 @@ public class DraconianEdgeItem extends Item {
     public void hurtEnemy(ItemStack itemStack, LivingEntity mob, LivingEntity attacker) {
         super.hurtEnemy(itemStack, mob, attacker);
 
-            MobEffectInstance existingeffect = mob.getEffect(MobEffects.FIRE_RESISTANCE);
+        MobEffectInstance existingEffect = mob.getEffect(MobEffects.FIRE_RESISTANCE);
 
-            if (existingeffect != null && !existingeffect.isInfiniteDuration()) {
-                int neweffectduration = existingeffect.getDuration() - 20*60;
+        if (existingEffect != null && !existingEffect.isInfiniteDuration()) {
+            int newEffectDuration = existingEffect.getDuration() - Mth.floor(20 * 60 * attacker.getSwingAnimation(0.0f));
 
-                mob.removeEffect(MobEffects.FIRE_RESISTANCE);
+            mob.removeEffect(MobEffects.FIRE_RESISTANCE);
 
-                if (neweffectduration > 0) {
-                    mob.addEffect(
-                            new MobEffectInstance(
-                                    MobEffects.FIRE_RESISTANCE,
-                                    neweffectduration,
-                                    existingeffect.getAmplifier(),
-                                    existingeffect.isAmbient(),
-                                    existingeffect.isVisible(),
-                                    existingeffect.showIcon()
-                            )
-                    );
-                }
+            if (newEffectDuration > 0) {
+                mob.addEffect(
+                        new MobEffectInstance(
+                                MobEffects.FIRE_RESISTANCE,
+                                newEffectDuration,
+                                existingEffect.getAmplifier(),
+                                existingEffect.isAmbient(),
+                                existingEffect.isVisible(),
+                                existingEffect.showIcon()
+                        )
+                );
             }
+        }
 
+        mob.igniteForSeconds(2);
     }
 
     private final Map<UUID, Long> last_Triggered = new HashMap<>();
@@ -70,6 +68,7 @@ public class DraconianEdgeItem extends Item {
                     )
             );
 
+            // Could probs use the itemCooldown like pearls rather than gametime since thats buggy. If anything lags, the gametime will lag too.
             long trigger = level.getGameTime();
             long last_trigger= last_Triggered.getOrDefault(owner.getUUID(), -1L);
             boolean ability_ready = last_trigger == -1L || trigger - last_trigger >= 20 * 150;
@@ -97,12 +96,6 @@ public class DraconianEdgeItem extends Item {
                         1.0F
                 );
             }
-        }
-
-        Holder<Enchantment> fire_aspect = level.registryAccess().lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(Enchantments.FIRE_ASPECT);
-
-        if (itemStack.getEnchantments().getLevel(fire_aspect) != 2) {
-            itemStack.enchant(fire_aspect, 2);
         }
     }
 
