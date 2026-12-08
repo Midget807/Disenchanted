@@ -46,7 +46,7 @@ public class SkyFractureItem extends Item {
 
         int mark_count = fracture_marks.getOrDefault(mob_id, 0) + 1;
 
-        if (mark_count >= 7) {
+        if (mark_count >= 5) {
             mark_count = 0;
 
             if (mob instanceof ServerPlayer serverPlayer) {
@@ -56,8 +56,6 @@ public class SkyFractureItem extends Item {
                         serverPlayer.getCooldowns().addCooldown(stack, 20*5);
                     }
                 }
-
-
         }
             }
         fracture_marks.put(mob_id, mark_count);
