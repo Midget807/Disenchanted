@@ -1,31 +1,21 @@
 package net.midget807.disenchanted.event;
 
 import net.fabricmc.fabric.api.item.v1.DefaultItemComponentEvents;
-import net.midget807.disenchanted.DisenchantedMain;
 import net.midget807.disenchanted.component.ExpandableTooltip;
 import net.midget807.disenchanted.registry.DisenchantedDataComponents;
 import net.midget807.disenchanted.registry.DisenchantedItems;
-import net.midget807.disenchanted.util.DisenchantedTags;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.core.component.DataComponents;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.Style;
 import net.minecraft.util.Unit;
-import net.minecraft.world.entity.EquipmentSlotGroup;
-import net.minecraft.world.entity.ai.attributes.AttributeModifier;
-import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.item.Rarity;
-import net.minecraft.world.item.component.ItemAttributeModifiers;
-import org.w3c.dom.Attr;
 
-import javax.xml.crypto.Data;
 import java.util.List;
 
-public class DisenchantedItemComponentListener { public static void execute() {
+public class DisenchantedItemComponentListener {
+    public static void execute() {
         DefaultItemComponentEvents.MODIFY.register(context -> {
             context.modify(DisenchantedItems.OVERWORLD_TABLET, builder -> modifyOverworldTablet(builder));
             context.modify(DisenchantedItems.UNDERWORLD_TABLET, builder -> modifyUnderworldTablet(builder));
@@ -49,7 +39,7 @@ public class DisenchantedItemComponentListener { public static void execute() {
     }
 
     private static void modifyUnderworldTablet(DataComponentMap.Builder builder) {
-        builder.set(DisenchantedDataComponents.EXPANDABLE_TOOLTIP, new ExpandableTooltip(List.of(
+        builder.set(DisenchantedDataComponents.EXPANDABLE_TOOLTIP, ExpandableTooltip.create(List.of(
                 Component.translatable("item.disenchanted.lore.underworld_tablet").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY).withItalic(false))
         )));
 
@@ -64,7 +54,7 @@ public class DisenchantedItemComponentListener { public static void execute() {
     }
 
     private static void modifyOverworldTablet(DataComponentMap.Builder builder) {
-        builder.set(DisenchantedDataComponents.EXPANDABLE_TOOLTIP, new ExpandableTooltip(List.of(
+        builder.set(DisenchantedDataComponents.EXPANDABLE_TOOLTIP, ExpandableTooltip.create(List.of(
                 Component.translatable("item.disenchanted.lore.overworld_tablet").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY).withItalic(false))
         )));
 
@@ -72,7 +62,7 @@ public class DisenchantedItemComponentListener { public static void execute() {
     }
 
     private static void modifyHarvestTabletFragment(DataComponentMap.Builder builder) {
-        builder.set(DisenchantedDataComponents.EXPANDABLE_TOOLTIP, new ExpandableTooltip(List.of(
+        builder.set(DisenchantedDataComponents.EXPANDABLE_TOOLTIP, ExpandableTooltip.create(List.of(
                 Component.translatable("item.disenchanted.lore.harvest_tablet_fragment").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY).withItalic(false))
         )));
 
@@ -80,7 +70,7 @@ public class DisenchantedItemComponentListener { public static void execute() {
     }
 
     private static void modifyVaultTabletFragment(DataComponentMap.Builder builder) {
-        builder.set(DisenchantedDataComponents.EXPANDABLE_TOOLTIP, new ExpandableTooltip(List.of(
+        builder.set(DisenchantedDataComponents.EXPANDABLE_TOOLTIP, ExpandableTooltip.create(List.of(
                 Component.translatable("item.disenchanted.lore.vault_tablet_fragment").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY).withItalic(false))
         )));
 
@@ -88,7 +78,7 @@ public class DisenchantedItemComponentListener { public static void execute() {
     }
 
     private static void modifyFortressTabletFragment(DataComponentMap.Builder builder) {
-        builder.set(DisenchantedDataComponents.EXPANDABLE_TOOLTIP, new ExpandableTooltip(List.of(
+        builder.set(DisenchantedDataComponents.EXPANDABLE_TOOLTIP, ExpandableTooltip.create(List.of(
                 Component.translatable("item.disenchanted.lore.fortress_tablet_fragment").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY).withItalic(false))
         )));
 
@@ -96,7 +86,7 @@ public class DisenchantedItemComponentListener { public static void execute() {
     }
 
     private static void modifyBastionTabletFragment(DataComponentMap.Builder builder) {
-        builder.set(DisenchantedDataComponents.EXPANDABLE_TOOLTIP, new ExpandableTooltip(List.of(
+        builder.set(DisenchantedDataComponents.EXPANDABLE_TOOLTIP, ExpandableTooltip.create(List.of(
                 Component.translatable("item.disenchanted.lore.bastion_tablet_fragment").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY).withItalic(false))
         )));
 
@@ -109,7 +99,7 @@ public class DisenchantedItemComponentListener { public static void execute() {
         builder.set(DataComponents.RARITY, Rarity.EPIC);
         builder.set(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true);
         builder.set(DataComponents.UNBREAKABLE, Unit.INSTANCE);
-        builder.set(DisenchantedDataComponents.EXPANDABLE_TOOLTIP, new ExpandableTooltip(List.of(
+        builder.set(DisenchantedDataComponents.EXPANDABLE_TOOLTIP, ExpandableTooltip.create(List.of(
                 Component.translatable("item.disenchanted.lore.draconian_edge").withStyle(Style.EMPTY.withColor(ChatFormatting.WHITE).withItalic(false))
         )));
 
@@ -120,7 +110,7 @@ public class DisenchantedItemComponentListener { public static void execute() {
         builder.set(DataComponents.RARITY, Rarity.EPIC);
         builder.set(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true);
         builder.set(DataComponents.UNBREAKABLE, Unit.INSTANCE);
-        builder.set(DisenchantedDataComponents.EXPANDABLE_TOOLTIP, new ExpandableTooltip(List.of(
+        builder.set(DisenchantedDataComponents.EXPANDABLE_TOOLTIP, ExpandableTooltip.create(List.of(
                 Component.translatable("item.disenchanted.lore.scylla").withStyle(Style.EMPTY.withColor(ChatFormatting.WHITE).withItalic(false))
         )));
 
@@ -138,7 +128,7 @@ public class DisenchantedItemComponentListener { public static void execute() {
 
         builder.set(DataComponents.RARITY, Rarity.RARE);
         builder.set(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true);
-        builder.set(DisenchantedDataComponents.EXPANDABLE_TOOLTIP, new ExpandableTooltip(List.of(
+        builder.set(DisenchantedDataComponents.EXPANDABLE_TOOLTIP, ExpandableTooltip.create(List.of(
                 Component.translatable("item.disenchanted.lore.abyssopalegic_shard").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY).withItalic(true))
         )));
 
@@ -148,7 +138,7 @@ public class DisenchantedItemComponentListener { public static void execute() {
 
         builder.set(DataComponents.RARITY, Rarity.RARE);
         builder.set(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true);
-        builder.set(DisenchantedDataComponents.EXPANDABLE_TOOLTIP, new ExpandableTooltip(List.of(
+        builder.set(DisenchantedDataComponents.EXPANDABLE_TOOLTIP, ExpandableTooltip.create(List.of(
                 Component.translatable("item.disenchanted.lore.infernal_shard").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY).withItalic(true))
         )));
 
@@ -158,7 +148,7 @@ public class DisenchantedItemComponentListener { public static void execute() {
 
         builder.set(DataComponents.RARITY, Rarity.RARE);
         builder.set(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true);
-        builder.set(DisenchantedDataComponents.EXPANDABLE_TOOLTIP, new ExpandableTooltip(List.of(
+        builder.set(DisenchantedDataComponents.EXPANDABLE_TOOLTIP, ExpandableTooltip.create(List.of(
                 Component.translatable("item.disenchanted.lore.fractured_shard").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY).withItalic(true))
         )));
 
@@ -168,7 +158,7 @@ public class DisenchantedItemComponentListener { public static void execute() {
 
         builder.set(DataComponents.RARITY, Rarity.RARE);
         builder.set(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true);
-        builder.set(DisenchantedDataComponents.EXPANDABLE_TOOLTIP, new ExpandableTooltip(List.of(
+        builder.set(DisenchantedDataComponents.EXPANDABLE_TOOLTIP, ExpandableTooltip.create(List.of(
                 Component.translatable("item.disenchanted.lore.aerialite_shard").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY).withItalic(true))
         )));
 
@@ -178,7 +168,14 @@ public class DisenchantedItemComponentListener { public static void execute() {
 
         builder.set(DataComponents.RARITY, Rarity.RARE);
         builder.set(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true);
-        builder.set(DisenchantedDataComponents.EXPANDABLE_TOOLTIP, new ExpandableTooltip(List.of(
+        builder.set(DisenchantedDataComponents.EXPANDABLE_TOOLTIP, ExpandableTooltip.create(List.of(
+                /*Component.literal("Y").withColor(0x54DAF4),
+                Component.literal("i").withColor(0x54C5EA),
+                Component.literal("p").withColor(0x54B1DF),
+                Component.literal("p").withColor(0x549CD5),
+                Component.literal("i").withColor(0x5487CB),
+                Component.literal("e").withColor(0x5473C0),
+                Component.literal("e \\n").withColor(0x545EB6),*/
                 Component.translatable("item.disenchanted.lore.crystallised_affinity").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY).withItalic(true))
         )));
 

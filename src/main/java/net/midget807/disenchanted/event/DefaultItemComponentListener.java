@@ -173,7 +173,7 @@ public class DefaultItemComponentListener {
     //Misc
     private static void modifyVillagerSpawnEgg(DataComponentMap.Builder builder) {
         builder.set(DataComponents.ITEM_NAME, Component.literal("Villager's Request"));
-        builder.set(DisenchantedDataComponents.EXPANDABLE_TOOLTIP, new ExpandableTooltip(List.of(
+        builder.set(DisenchantedDataComponents.EXPANDABLE_TOOLTIP, ExpandableTooltip.create(List.of(
                 Component.translatable("item.disenchanted.lore.villager_invite").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY).withItalic(true))
         )));
 
@@ -182,7 +182,7 @@ public class DefaultItemComponentListener {
 
     private static void modifyGoatHorn(DataComponentMap.Builder builder) {
         builder.set(DataComponents.ITEM_NAME, Component.literal("Battle Horn"));
-        builder.set(DisenchantedDataComponents.EXPANDABLE_TOOLTIP, new ExpandableTooltip(List.of(
+        builder.set(DisenchantedDataComponents.EXPANDABLE_TOOLTIP, ExpandableTooltip.create(List.of(
                 Component.translatable("item.disenchanted.lore.goat_horn").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY).withItalic(true))
         )));
     }

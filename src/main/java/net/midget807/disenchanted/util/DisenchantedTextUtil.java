@@ -6,9 +6,9 @@ import net.minecraft.network.chat.Style;
 
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 public class DisenchantedTextUtil {
     /** Converts the path of an identifier to capitalized words. <br>
@@ -27,10 +27,12 @@ public class DisenchantedTextUtil {
         return String.join(" ", upperCaseParts);
     }
 
-
     public static final int MAX_WRAPPED_TOOLTIP_CHAR_LENGTH = 40;
+
     /** Wraps a single line of text to {@link DisenchantedTextUtil#MAX_WRAPPED_TOOLTIP_CHAR_LENGTH} characters long.
-     * Also includes a way to line break using '\\n' to indicate a line break. <br>
+     * Also includes a way to line break using {@code \\n} to indicate a line break. <br>
+     * Note: {@code \\n} needs to be its own word.<br>
+     * This method specifically allows wrapped {@link Component} with multiple styles within.<br>
      * Example: <br>
      * <blockquote><pre>
      *     "Dummy text with line breaks. \\n This is awesome! \\n \\n It even allows empty lines!!"
@@ -45,34 +47,44 @@ public class DisenchantedTextUtil {
      *
      * @see #getWrappedText(List text)
      * */
-    public static List<Component> getWrappedText(Component text) {
-        List<Component> lines = new ArrayList<>(List.of());
-        String fullText = text.getString();
-        Style style = text.getStyle();
-        String[] paragraphs = fullText.split("\\\\n");
-        for (String paragraph : paragraphs) {
-            paragraph = paragraph.trim();
-            String[] wordsPerParagraph = paragraph.split(" ");
-            if (wordsPerParagraph.length == 0) {
-                lines.add(Component.literal(" "));
-            } else {
-                int characterCount = 0;
-                String line = "";
-                for (String word : wordsPerParagraph) {
-                    characterCount += word.length();
-                    characterCount++;
-                    if (characterCount > MAX_WRAPPED_TOOLTIP_CHAR_LENGTH) {
-                        lines.add(Component.literal(line).setStyle(style));
-                        line = "";
-                        characterCount = 0;
-                    }
-                    line = line.concat(word).concat(" ");
-                }
-                if (!line.isEmpty()) {
-                    lines.add(Component.literal(line).setStyle(style));
-                }
+    public static List<MutableComponent> getWrappedText(MutableComponent text) {
+        List<MutableComponent> lines = new ArrayList<>();
+        List<MutableComponent> words = new ArrayList<>();
+
+        List<Component> siblings = text.getSiblings();
+        for (Component sibling : siblings) {
+            Style style = sibling.getStyle();
+            String siblingText = sibling.getString();
+            List<String> siblingWords = new ArrayList<>();
+            Matcher matcher = Pattern.compile("\\S+\\s*").matcher(siblingText);
+            while (matcher.find()) {
+                siblingWords.add(matcher.group());
+            }
+            for (String word : siblingWords) {
+                words.add(Component.literal(word).withStyle(style));
             }
         }
+        MutableComponent line = Component.empty();
+        for (MutableComponent word : words) {
+            if (word.getString().trim().matches("\\\\n")) {
+                if (line.getString().isEmpty()) {
+                    lines.add(Component.literal(" "));
+                } else {
+                    lines.add(line);
+                }
+                line = Component.empty();
+            } else {
+                if (line.getString().length() + word.getString().length() > MAX_WRAPPED_TOOLTIP_CHAR_LENGTH) {
+                    lines.add(line);
+                    line = Component.empty();
+                }
+                line.append(word);
+            }
+        }
+        if (!line.getString().isEmpty()) {
+            lines.add(line);
+        }
+
         return lines;
     }
 
@@ -90,13 +102,11 @@ public class DisenchantedTextUtil {
      *     "It even allows empty lines!!"
      * </pre></blockquote>
      *
-     * @see #getWrappedText(Component text)
+     * @see #getWrappedText(MutableComponent text)
      * */
-    public static List<Component> getWrappedText(List<Component> text) {
-        Map<Component, Style> styles = new HashMap<>();
-        text.forEach(component -> styles.put(component, component.getStyle()));
+    public static List<MutableComponent> getWrappedText(List<MutableComponent> text) {
         MutableComponent fullText = Component.empty();
-        text.forEach(component -> fullText.append(component).setStyle(component.getStyle()));
+        text.forEach(fullText::append);
         return getWrappedText(fullText);
     }
 }

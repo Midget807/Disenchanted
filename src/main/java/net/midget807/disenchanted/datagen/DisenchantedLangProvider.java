@@ -31,13 +31,13 @@ public class DisenchantedLangProvider extends FabricLanguageProvider {
         addSmithingTooltips(translationBuilder, "netherite_upgrade.additional_description", "Add Netherite Ingot");
 
 
-        addLore(translationBuilder, "overworld_tablet", "Holds the artisanal secret of alloying iron with dense crystal.\\n\\nUpgrades Iron gear to Diamond.\\n\\n");
-        addLore(translationBuilder, "underworld_tablet", "Holds the ancient secret of smithing with the Forbidden Alloy.\\n\\nUpgrades Iron gear to Netherite.\\n\\n");
+        addLore(translationBuilder, "overworld_tablet", "Holds the artisanal secret of alloying iron with dense crystal. \\n \\n Upgrades Iron gear to Diamond. \\n \\n");
+        addLore(translationBuilder, "underworld_tablet", "Holds the ancient secret of smithing with the Forbidden Alloy. \\ n\\n Upgrades Iron gear to Netherite. \\n \\n");
 
-        addLore(translationBuilder, "harvest_tablet_fragment", "A fragment of knowledge which manifests in bountiful harvests.\\n\\nHas a small chance of dropping when harvesting crops or fishing in open waters.\\n\\nOne half of an Overworld Tablet.\\n\\n");
-        addLore(translationBuilder, "vault_tablet_fragment", "A fragment of knowledge, long lost deep underground.\\n\\nFound primarily in trial chambers, or elsewhere in underground chests.\\n\\nOne half of an Overworld Tablet.\\n\\n");
-        addLore(translationBuilder, "fortress_tablet_fragment", "A fragment of knowledge, stolen and stashed in nether fortresses.\\n\\nFound in fortress chests or dropped by Wither Skeletons.\\n\\nOne half of an Underworld Tablet.\\n\\n");
-        addLore(translationBuilder, "bastion_tablet_fragment", "A fragment of knowledge, entrusted upon the Piglins.\\n\\nBarter with Piglins or raid bastion chests to find this fragment.\\n\\nOne half of an Underworld Tablet.\\n\\n");
+        addLore(translationBuilder, "harvest_tablet_fragment", "A fragment of knowledge which manifests in bountiful harvests. \\n \\n Has a small chance of dropping when harvesting crops or fishing in open waters. \\n \\n One half of an Overworld Tablet. \\n \\n");
+        addLore(translationBuilder, "vault_tablet_fragment", "A fragment of knowledge, long lost deep underground. \\n \\n Found primarily in trial chambers, or elsewhere in underground chests. \\n \\n One half of an Overworld Tablet. \\n \\n");
+        addLore(translationBuilder, "fortress_tablet_fragment", "A fragment of knowledge, stolen and stashed in nether fortresses. \\n \\n Found in fortress chests or dropped by Wither Skeletons. \\n \\n One half of an Underworld Tablet. \\n \\n");
+        addLore(translationBuilder, "bastion_tablet_fragment", "A fragment of knowledge, entrusted upon the Piglins. \\n \\n Barter with Piglins or raid bastion chests to find this fragment. \\n \\n One half of an Underworld Tablet. \\n \\n");
 
 
 
@@ -50,10 +50,8 @@ public class DisenchantedLangProvider extends FabricLanguageProvider {
         addLore(translationBuilder, "aerialite_shard", "Holds the enchanted power of the Aerialite Mace.");
         addLore(translationBuilder, "crystallised_affinity", "Brimming with ancient power of enchantments.");
 
-        addLore(translationBuilder, "scylla", "The Fang of an Ancient Sea Creature.\\n\\nHadal Blight\\nApplies Poison for 3s.\\nAbyssal Mark\\On Every 5th Consecutive Hit, Deals Double Damage and Pulls Victim Towards You.\\nEutrophication\\nApplies Weakness to Entities in Water Within a 5 Block Radius.");
-        addLore(translationBuilder, "draconian_edge", "The Eternal Flame.\\n\\nScorch - Removes 1min of Fire Resistance per hit.\\nGain Permanent Fire Resistance.\\n\\nVermillion Veil - When Falling Below 3 Hearts, Gain Resistance 2.");
-        //addLore(translationBuilder, "overworld_tablet_line2", "Contains the artisanal secret of");
-        //addLore(translationBuilder, "overworld_tablet_line3", "alloying iron with dense crystal");
+        addLore(translationBuilder, "scylla", "The Fang of an Ancient Sea Creature. \\n \\n Hadal Blight \\n Applies Poison for 3s. \\n Abyssal Mark \\n On Every 5th Consecutive Hit, Deals Double Damage and Pulls Victim Towards You. \\n Eutrophication \\n Applies Weakness to Entities in Water Within a 5 Block Radius.");
+        addLore(translationBuilder, "draconian_edge", "The Eternal Flame. \\n \\n Scorch - Removes 1min of Fire Resistance per hit. \\n Gain Permanent Fire Resistance. \\n \\n Vermilion Veil - When Falling Below 3 Hearts, Gain Resistance 2.");
 
         translationBuilder.add("container.disenchanted.fletching", "Fletching");
         translationBuilder.add("container.disenchanted.fletching.missing_base_tooltip", "Add A Base");
