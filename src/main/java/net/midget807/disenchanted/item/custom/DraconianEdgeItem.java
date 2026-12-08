@@ -73,7 +73,7 @@ public class DraconianEdgeItem extends Item {
                             20,
                             0,
                             false,
-                            true,
+                            false,
                             true
                     )
             );
