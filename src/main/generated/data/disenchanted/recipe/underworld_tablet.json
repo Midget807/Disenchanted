@@ -1,5 +1,6 @@
 {
   "type": "minecraft:crafting_shapeless",
+  "group": "equipment",
   "ingredients": [
     "disenchanted:fortress_tablet_fragment",
     "disenchanted:bastion_tablet_fragment"

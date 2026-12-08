@@ -1,8 +1,9 @@
 {
   "type": "minecraft:crafting_shaped",
+  "group": "equipment",
   "key": {
     "T": "disenchanted:bastion_tablet_fragment",
-    "X": "minecraft:blaze_powder"
+    "X": "#disenchanted:saplings"
   },
   "pattern": [
     " X ",
