@@ -4,6 +4,8 @@ import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.*;
@@ -15,6 +17,10 @@ import net.minecraft.world.item.component.ItemAttributeModifiers;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.Enchantments;
 import org.jspecify.annotations.Nullable;
+
+import java.util.HashMap;
+import java.util.Map;
+import java.util.UUID;
 
 public class DraconianEdgeItem extends Item {
     public DraconianEdgeItem(Properties properties){super(properties.stacksTo(1));}
@@ -46,6 +52,8 @@ public class DraconianEdgeItem extends Item {
 
     }
 
+    private final Map<UUID, Long> last_Triggered = new HashMap<>();
+
     @Override
     public void inventoryTick(ItemStack itemStack, ServerLevel level, Entity owner, @Nullable EquipmentSlot slot) {
         super.inventoryTick(itemStack, level, owner, slot);
@@ -63,16 +71,31 @@ public class DraconianEdgeItem extends Item {
                     )
             );
 
-            if (((LivingEntity) owner).getHealth() < 6) {
+            long trigger = level.getGameTime();
+            long last_trigger= last_Triggered.getOrDefault(owner.getUUID(), -1L);
+            boolean ability_ready = last_trigger == -1L || trigger - last_trigger >= 20 * 150;
+
+            if (((LivingEntity) owner).getHealth() < 6 && ability_ready) {
                 ((LivingEntity) owner).addEffect(
                         new MobEffectInstance(
                                 MobEffects.RESISTANCE,
-                                20,
-                                1,
+                                20*10,
+                                2,
                                 false,
                                 true,
                                 true
                         )
+                );
+                last_Triggered.put(owner.getUUID(), trigger);
+                owner.level().playSound(
+                        null,
+                        owner.getX(),
+                        owner.getY(),
+                        owner.getZ(),
+                        SoundEvents.TRIAL_SPAWNER_OMINOUS_ACTIVATE,
+                        SoundSource.MASTER,
+                        1.0F,
+                        1.0F
                 );
             }
         }
