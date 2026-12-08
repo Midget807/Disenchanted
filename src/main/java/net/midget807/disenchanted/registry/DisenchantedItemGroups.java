@@ -27,7 +27,7 @@ public class DisenchantedItemGroups {
             output.insertBefore(STICK,
                     CUT_LEATHER,
                     COPPER_PLATING,
-                    GOLDEN_PLATING,
+                    GILDED_PLATING,
                     CHAIN_MAIL,
                     REINFORCED_IRON_PLATING,
                     ABYSSOPALEGIC_SHARD,

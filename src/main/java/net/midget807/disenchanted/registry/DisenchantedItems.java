@@ -10,7 +10,6 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ToolMaterial;
 import net.minecraft.world.item.component.DamageResistant;
@@ -34,7 +33,7 @@ public class DisenchantedItems {
 
     public static final Item CUT_LEATHER = register("cut_leather", Item::new);
     public static final Item COPPER_PLATING = register("copper_plating", Item::new);
-    public static final Item GOLDEN_PLATING = register("golden_plating", Item::new);
+    public static final Item GILDED_PLATING = register("gilded_plating", Item::new);
     public static final Item CHAIN_MAIL = register("chain_mail", Item::new);
     public static final Item REINFORCED_IRON_PLATING = register("reinforced_iron_plating", Item::new);
 

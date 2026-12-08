@@ -2,7 +2,7 @@
   "type": "minecraft:crafting_shaped",
   "category": "equipment",
   "key": {
-    "X": "disenchanted:golden_plating"
+    "X": "disenchanted:gilded_plating"
   },
   "pattern": [
     "   ",

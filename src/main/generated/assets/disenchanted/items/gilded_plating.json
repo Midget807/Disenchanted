@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "disenchanted:item/golden_plating"
+    "model": "disenchanted:item/gilded_plating"
   }
 }
