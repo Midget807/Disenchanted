@@ -1,14 +1,11 @@
-package net.midget807.disenchanted.item.custom;
+package net.midget807.disenchanted.item;
 
 import net.midget807.disenchanted.registry.DisenchantedItems;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
@@ -16,13 +13,12 @@ import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 
-public class FracturedShardItem extends Item {
-    public FracturedShardItem(Properties properties) {
+public class InfernalShardItem extends Item {
+    public InfernalShardItem(Properties properties) {
         super(properties.stacksTo(1));
     }
 
@@ -37,7 +33,7 @@ public class FracturedShardItem extends Item {
         if (level.getBlockState(pos).is(Blocks.REINFORCED_DEEPSLATE)) {
             if (level instanceof ServerLevel serverLevel) {
 
-                ItemStack dropStack = new ItemStack(DisenchantedItems.SKY_FRACTURE);
+                ItemStack dropStack = new ItemStack(DisenchantedItems.DRACONIAN_EDGE);
 
                 ItemEntity itemEntity = new ItemEntity(
                         serverLevel,
@@ -105,12 +101,12 @@ public class FracturedShardItem extends Item {
 
                 if (player !=null) {
                     player.addEffect(new MobEffectInstance(
-                                    MobEffects.GLOWING,
-                                    20*600,
-                                    0,
-                                    false,
-                                    true,
-                                    true
+                            MobEffects.GLOWING,
+                            20*600,
+                            0,
+                            false,
+                            true,
+                            true
                             )
 
                     );

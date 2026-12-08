@@ -2,8 +2,14 @@ package net.midget807.disenchanted.registry;
 
 import net.midget807.disenchanted.DisenchantedMain;
 import net.midget807.disenchanted.datagen.DisenchantedDamageTypeTagProvider;
+import net.midget807.disenchanted.item.AbyssopalegicShardItem;
+import net.midget807.disenchanted.item.AerialiteShardItem;
 import net.midget807.disenchanted.item.CustomSmithingTemplates;
-import net.midget807.disenchanted.item.custom.*;
+import net.midget807.disenchanted.item.DraconianEdgeItem;
+import net.midget807.disenchanted.item.FracturedShardItem;
+import net.midget807.disenchanted.item.InfernalShardItem;
+import net.midget807.disenchanted.item.ScyllaItem;
+import net.midget807.disenchanted.item.SkyFractureItem;
 import net.minecraft.core.Registry;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;

@@ -1,4 +1,4 @@
-package net.midget807.disenchanted.item.custom;
+package net.midget807.disenchanted.item;
 
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
@@ -12,13 +12,11 @@ import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.entity.LightningBolt;
 import org.jspecify.annotations.Nullable;
-import org.w3c.dom.Attr;
 
 import java.util.HashMap;
 import java.util.Map;
