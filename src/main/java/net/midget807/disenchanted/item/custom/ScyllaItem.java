@@ -56,7 +56,7 @@ public class ScyllaItem extends TridentItem {
         UUID mob_id = mob.getUUID();
         long present_mark_time = mob.level().getGameTime();
 
-        if (present_mark_time - marking_time.getOrDefault(mob_id, 0L) > 100) {
+        if (present_mark_time - marking_time.getOrDefault(mob_id, 0L) > 20*10) {
             abyssal_marks.put(mob_id, 0);
         }
         marking_time.put(mob_id, present_mark_time);
@@ -76,7 +76,7 @@ public class ScyllaItem extends TridentItem {
             if (mob.level() instanceof ServerLevel serverLevel) {
                 DamageSource source = serverLevel.damageSources().mobAttack(attacker);
                 mob.setInvulnerableTime(0);
-                mob.hurtServer(serverLevel, source, 7);
+                mob.hurtServer(serverLevel, source, 7F);
                 mob.addEffect(
                         new MobEffectInstance(
                                 MobEffects.GLOWING,
