@@ -1,15 +1,14 @@
 {
   "type": "minecraft:crafting_shaped",
-  "category": "equipment",
+  "group": "equipment",
   "key": {
     "X": "disenchanted:chain_mail"
   },
   "pattern": [
     "X X",
-    "XXX",
-    "XXX"
+    "X X"
   ],
   "result": {
-    "id": "minecraft:chainmail_chestplate"
+    "id": "minecraft:chainmail_boots"
   }
 }

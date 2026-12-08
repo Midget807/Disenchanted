@@ -1,10 +1,10 @@
 {
   "type": "minecraft:crafting_shaped",
-  "category": "equipment",
+  "group": "equipment",
   "key": {
+    "C": "disenchanted:crystallised_affinity",
     "H": "minecraft:wither_skeleton_skull",
-    "N": "minecraft:netherite_scrap",
-    "C": "disenchanted:crystallised_affinity"
+    "N": "minecraft:netherite_scrap"
   },
   "pattern": [
     " NC",
@@ -12,7 +12,6 @@
     "CN "
   ],
   "result": {
-    "id": "disenchanted:infernal_shard",
-    "count": 1
+    "id": "disenchanted:infernal_shard"
   }
 }

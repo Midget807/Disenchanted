@@ -13,12 +13,14 @@ import net.minecraft.data.recipes.RecipeProvider;
 import net.minecraft.data.recipes.ShapelessRecipeBuilder;
 import net.minecraft.data.recipes.SmithingTransformRecipeBuilder;
 import net.minecraft.data.worldgen.BootstrapContext;
+import net.minecraft.references.BlockItemIds;
 import net.minecraft.resources.Identifier;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.Recipe;
+import net.minecraft.world.level.block.Blocks;
 
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
@@ -58,6 +60,118 @@ public class DisenchantedRecipeProvider extends FabricRecipeProvider {
                 this.shapeless(RecipeCategory.MISC, Items.STRING, 4).requires(ItemTags.WOOL).unlockedBy("has_wool", this.has(ItemTags.WOOL)).save(this.output);
                 this.shapeless(RecipeCategory.MISC, Items.AMETHYST_SHARD, 4).requires(Items.AMETHYST_BLOCK).unlockedBy("has_amethyst_block", this.has(Items.AMETHYST_BLOCK)).save(this.output);
 
+                this.shaped(RecipeCategory.MISC, Items.COBWEB, 1)
+                        .group("equipment")
+                        .pattern("X X")
+                        .pattern(" X ")
+                        .pattern("X X")
+                        .define('X',Ingredient.of(Items.STRING))
+                        .unlockedBy("has_string", this.has(Items.STRING))
+                        .save(this.output);
+
+                this.shaped(RecipeCategory.MISC, Items.SHULKER_SHELL, 1)
+                        .group("equipment")
+                        .pattern(" S ")
+                        .pattern("SAS")
+                        .pattern(" S ")
+                        .define('A',Ingredient.of(Items.AMETHYST_SHARD))
+                        .define('S',this.tag(DisenchantedTags.Items.SHELLS))
+                        .unlockedBy("has_shard", this.has(Items.AMETHYST_SHARD))
+                        .save(this.output);
+
+                //plating
+                this.shaped(RecipeCategory.MISC, DisenchantedItems.CUT_LEATHER, 6)
+                        .group("equipment")
+                        .pattern("LS ")
+                        .pattern("SLS")
+                        .pattern(" SL")
+                        .define('L',Ingredient.of(Items.LEATHER))
+                        .define('S',Ingredient.of(Items.STRING))
+                        .unlockedBy("has_leather", this.has(Items.LEATHER))
+                        .save(this.output);
+
+                this.shaped(RecipeCategory.MISC, DisenchantedItems.COPPER_PLATING, 6)
+                        .group("equipment")
+                        .pattern("CC ")
+                        .pattern("CBC")
+                        .pattern(" CC")
+                        .define('C',Ingredient.of(Items.COPPER_INGOT))
+                        .define('B',Ingredient.of(Blocks.COPPER_BLOCK.weathering().unaffected()))
+                        .unlockedBy("has_copper", this.has(Items.COPPER_INGOT))
+                        .save(this.output);
+
+                this.shaped(RecipeCategory.MISC, DisenchantedItems.CHAIN_MAIL, 6)
+                        .group("equipment")
+                        .pattern("IN ")
+                        .pattern("NIN")
+                        .pattern(" NI")
+                        .define('I',Ingredient.of(Items.IRON_INGOT))
+                        .define('N',Ingredient.of(Items.IRON_NUGGET))
+                        .unlockedBy("has_iron", this.has(Items.IRON_INGOT))
+                        .save(this.output);
+
+                this.shaped(RecipeCategory.MISC, DisenchantedItems.REINFORCED_IRON_PLATING, 6)
+                        .group("equipment")
+                        .pattern("II ")
+                        .pattern("IDI")
+                        .pattern(" II")
+                        .define('I',Ingredient.of(Items.IRON_INGOT))
+                        .define('D',Ingredient.of(Items.DIAMOND))
+                        .unlockedBy("has_diamond", this.has(Items.DIAMOND))
+                        .save(this.output);
+
+                this.shaped(RecipeCategory.MISC, DisenchantedItems.GILDED_PLATING, 6)
+                        .group("equipment")
+                        .pattern("GG ")
+                        .pattern("GAG")
+                        .pattern(" GG")
+                        .define('A',Ingredient.of(Items.AMETHYST_SHARD))
+                        .define('G',Ingredient.of(Items.GOLD_INGOT))
+                        .unlockedBy("has_iron", this.has(Items.GOLD_INGOT))
+                        .save(this.output);
+
+                //armor amour
+
+                this.shaped(RecipeCategory.MISC, Items.CHAINMAIL_BOOTS, 1)
+                        .group("equipment")
+                        .pattern("X X")
+                        .pattern("X X")
+                        .define('X',Ingredient.of(DisenchantedItems.CHAIN_MAIL))
+                        .unlockedBy("has_iron", this.has(Items.IRON_INGOT))
+                        .save(this.output);
+
+                this.shaped(RecipeCategory.MISC, Items.CHAINMAIL_LEGGINGS, 1)
+                        .group("equipment")
+                        .pattern("XXX")
+                        .pattern("X X")
+                        .pattern("X X")
+                        .define('X',Ingredient.of(DisenchantedItems.CHAIN_MAIL))
+                        .unlockedBy("has_iron", this.has(Items.IRON_INGOT))
+                        .save(this.output);
+
+                this.shaped(RecipeCategory.MISC, Items.CHAINMAIL_CHESTPLATE, 1)
+                        .group("equipment")
+                        .pattern("X X")
+                        .pattern("XXX")
+                        .pattern("XXX")
+                        .define('X',Ingredient.of(DisenchantedItems.CHAIN_MAIL))
+                        .unlockedBy("has_iron", this.has(Items.IRON_INGOT))
+                        .save(this.output);
+
+                this.shaped(RecipeCategory.MISC, Items.CHAINMAIL_HELMET, 1)
+                        .group("equipment")
+                        .pattern("XXX")
+                        .pattern("X X")
+                        .define('X',Ingredient.of(DisenchantedItems.CHAIN_MAIL))
+                        .unlockedBy("has_iron", this.has(Items.IRON_INGOT))
+                        .save(this.output);
+
+
+
+
+
+
+                //tablets
                 this.shapeless(RecipeCategory.MISC, DisenchantedItems.OVERWORLD_TABLET, 1).group("equipment").requires(DisenchantedItems.HARVEST_TABLET_FRAGMENT).requires(DisenchantedItems.VAULT_TABLET_FRAGMENT).unlockedBy("has_fragment", this.has(DisenchantedTags.Items.TABLET_FRAGMENTS)).save(this.output);
                 this.shapeless(RecipeCategory.MISC, DisenchantedItems.UNDERWORLD_TABLET, 1).group("equipment").requires(DisenchantedItems.FORTRESS_TABLET_FRAGMENT).requires(DisenchantedItems.BASTION_TABLET_FRAGMENT).unlockedBy("has_fragment", this.has(DisenchantedTags.Items.TABLET_FRAGMENTS)).save(this.output);
 
@@ -99,6 +213,52 @@ public class DisenchantedRecipeProvider extends FabricRecipeProvider {
                         .define('X',Ingredient.of(Items.BLAZE_POWDER))
                         .define('T',Ingredient.of(DisenchantedItems.VAULT_TABLET_FRAGMENT))
                         .unlockedBy("has_fragment", this.has(DisenchantedTags.Items.TABLET_FRAGMENTS))
+                        .save(this.output);
+
+
+                //mythics
+                this.shaped(RecipeCategory.MISC, DisenchantedItems.ABYSSOPALEGIC_SHARD, 1)
+                        .group("equipment")
+                        .pattern(" NC")
+                        .pattern("NHN")
+                        .pattern("CN ")
+                        .define('H',Ingredient.of(Items.HEART_OF_THE_SEA))
+                        .define('N',Ingredient.of(Items.NAUTILUS_SHELL))
+                        .define('C',Ingredient.of(DisenchantedItems.CRYSTALLISED_AFFINITY))
+                        .unlockedBy("has_affinity", this.has(DisenchantedItems.CRYSTALLISED_AFFINITY))
+                        .save(this.output);
+
+                this.shaped(RecipeCategory.MISC, DisenchantedItems.AERIALITE_SHARD, 1)
+                        .group("equipment")
+                        .pattern(" NC")
+                        .pattern("NHN")
+                        .pattern("CN ")
+                        .define('H',Ingredient.of(Items.HEAVY_CORE))
+                        .define('N',Ingredient.of(Items.GHAST_TEAR))
+                        .define('C',Ingredient.of(DisenchantedItems.CRYSTALLISED_AFFINITY))
+                        .unlockedBy("has_affinity", this.has(DisenchantedItems.CRYSTALLISED_AFFINITY))
+                        .save(this.output);
+
+                this.shaped(RecipeCategory.MISC, DisenchantedItems.FRACTURED_SHARD, 1)
+                        .group("equipment")
+                        .pattern(" NC")
+                        .pattern("NHN")
+                        .pattern("CN ")
+                        .define('H',Ingredient.of(Items.NETHER_STAR))
+                        .define('N',Ingredient.of(Items.ECHO_SHARD))
+                        .define('C',Ingredient.of(DisenchantedItems.CRYSTALLISED_AFFINITY))
+                        .unlockedBy("has_affinity", this.has(DisenchantedItems.CRYSTALLISED_AFFINITY))
+                        .save(this.output);
+
+                this.shaped(RecipeCategory.MISC, DisenchantedItems.INFERNAL_SHARD, 1)
+                        .group("equipment")
+                        .pattern(" NC")
+                        .pattern("NHN")
+                        .pattern("CN ")
+                        .define('H',Ingredient.of(Items.WITHER_SKELETON_SKULL))
+                        .define('N',Ingredient.of(Items.NETHERITE_SCRAP))
+                        .define('C',Ingredient.of(DisenchantedItems.CRYSTALLISED_AFFINITY))
+                        .unlockedBy("has_affinity", this.has(DisenchantedItems.CRYSTALLISED_AFFINITY))
                         .save(this.output);
 
             }

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "group": "equipment",
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "N": "minecraft:iron_nugget"
+  },
+  "pattern": [
+    "IN ",
+    "NIN",
+    " NI"
+  ],
+  "result": {
+    "count": 6,
+    "id": "disenchanted:chain_mail"
+  }
+}

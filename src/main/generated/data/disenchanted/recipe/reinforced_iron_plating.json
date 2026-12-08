@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "group": "equipment",
+  "key": {
+    "D": "minecraft:diamond",
+    "I": "minecraft:iron_ingot"
+  },
+  "pattern": [
+    "II ",
+    "IDI",
+    " II"
+  ],
+  "result": {
+    "count": 6,
+    "id": "disenchanted:reinforced_iron_plating"
+  }
+}

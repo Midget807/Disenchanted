@@ -45,7 +45,7 @@ public class DisenchantedAdvancementProvider extends FabricAdvancementProvider {
     private void generateMythicsAdvancements(HolderLookup.RegistryLookup<Item> items, HolderLookup.RegistryLookup<Block> blocks, Consumer<AdvancementHolder> output) {
         AdvancementHolder root = Advancement.Builder.advancement()
                 .rootDisplay(
-                        Items.AMETHYST_SHARD,
+                        DisenchantedItems.CRYSTALLISED_AFFINITY,
                         Component.translatable("advancements.disenchanted.mythics.root.title"),
                         Component.translatable("advancements.disenchanted.mythics.root.description"),
                         DisenchantedMain.id("gui/advancements/background/mythics"),
@@ -54,7 +54,7 @@ public class DisenchantedAdvancementProvider extends FabricAdvancementProvider {
                         false,
                         false
                 )
-                .addCriterion("has_amethyst", InventoryChangeTrigger.TriggerInstance.hasItems(ItemPredicate.Builder.item().of(items, Items.AMETHYST_SHARD)))
+                .addCriterion("has_affinity", InventoryChangeTrigger.TriggerInstance.hasItems(ItemPredicate.Builder.item().of(items, DisenchantedItems.CRYSTALLISED_AFFINITY)))
                 .save(output, DisenchantedMain.id("mythics/root"));
 
         AdvancementHolder draconian_edge = Advancement.Builder.advancement()

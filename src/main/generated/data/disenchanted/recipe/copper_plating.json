@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "group": "equipment",
+  "key": {
+    "B": "minecraft:copper_block",
+    "C": "minecraft:copper_ingot"
+  },
+  "pattern": [
+    "CC ",
+    "CBC",
+    " CC"
+  ],
+  "result": {
+    "count": 6,
+    "id": "disenchanted:copper_plating"
+  }
+}

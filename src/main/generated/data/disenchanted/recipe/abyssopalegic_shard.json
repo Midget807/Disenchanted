@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "group": "equipment",
+  "key": {
+    "C": "disenchanted:crystallised_affinity",
+    "H": "minecraft:heart_of_the_sea",
+    "N": "minecraft:nautilus_shell"
+  },
+  "pattern": [
+    " NC",
+    "NHN",
+    "CN "
+  ],
+  "result": {
+    "id": "disenchanted:abyssopalegic_shard"
+  }
+}

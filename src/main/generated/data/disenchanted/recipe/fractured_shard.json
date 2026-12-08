@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "group": "equipment",
+  "key": {
+    "C": "disenchanted:crystallised_affinity",
+    "H": "minecraft:nether_star",
+    "N": "minecraft:echo_shard"
+  },
+  "pattern": [
+    " NC",
+    "NHN",
+    "CN "
+  ],
+  "result": {
+    "id": "disenchanted:fractured_shard"
+  }
+}
