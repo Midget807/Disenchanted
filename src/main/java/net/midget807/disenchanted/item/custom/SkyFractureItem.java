@@ -56,8 +56,8 @@ public class SkyFractureItem extends Item {
                         serverPlayer.getCooldowns().addCooldown(stack, 20*5);
                     }
                 }
-        }
             }
+        }
         fracture_marks.put(mob_id, mark_count);
 
         if (attacker.fallDistance >= 10.0F && mob.level() instanceof ServerLevel serverLevel) {

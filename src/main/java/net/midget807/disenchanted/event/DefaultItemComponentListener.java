@@ -21,6 +21,7 @@ import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
 import net.minecraft.world.item.component.ItemLore;
 import net.minecraft.world.item.component.TooltipDisplay;
+import net.minecraft.world.item.component.UseCooldown;
 
 import java.util.List;
 
@@ -32,6 +33,8 @@ public class DefaultItemComponentListener {
             context.modify(Items.VILLAGER_SPAWN_EGG, builder -> modifyVillagerSpawnEgg(builder));
             context.modify(Items.GOAT_HORN, builder -> modifyGoatHorn(builder));
             context.modify(Items.NETHERITE_HORSE_ARMOR, builder -> modifyNetheriteHorseArmor(builder));
+
+            context.modify(Items.WIND_CHARGE, builder -> modifyWindCharge(builder));
 
             context.modify(Items.LEATHER_BOOTS, builder -> modifyLeatherBoots(builder));
             context.modify(Items.LEATHER_LEGGINGS, builder -> modifyLeatherLeggings(builder));
@@ -96,7 +99,7 @@ public class DefaultItemComponentListener {
                         ItemAttributeModifiers itemAttributeModifiers = stack.get(DataComponents.ATTRIBUTE_MODIFIERS)
                                 .withModifierAdded(
                                         Attributes.MINING_EFFICIENCY,
-                                        new AttributeModifier(DisenchantedMain.id("tool_efficiency"), 10.0, AttributeModifier.Operation.ADD_VALUE),
+                                        new AttributeModifier(DisenchantedMain.id("tool_efficiency"), 5.0, AttributeModifier.Operation.ADD_VALUE),
                                         EquipmentSlotGroup.MAINHAND
                                 );
 
@@ -108,7 +111,7 @@ public class DefaultItemComponentListener {
                         ItemAttributeModifiers itemAttributeModifiers = stack.get(DataComponents.ATTRIBUTE_MODIFIERS)
                                 .withModifierAdded(
                                         Attributes.MINING_EFFICIENCY,
-                                        new AttributeModifier(DisenchantedMain.id("tool_efficiency"), 10.0, AttributeModifier.Operation.ADD_VALUE),
+                                        new AttributeModifier(DisenchantedMain.id("tool_efficiency"), 5.0, AttributeModifier.Operation.ADD_VALUE),
                                         EquipmentSlotGroup.MAINHAND
                                 );
 
@@ -182,6 +185,10 @@ public class DefaultItemComponentListener {
         builder.set(DisenchantedDataComponents.EXPANDABLE_TOOLTIP, new ExpandableTooltip(List.of(
                 Component.translatable("item.disenchanted.lore.goat_horn").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY).withItalic(true))
         )));
+    }
+
+    private static void modifyWindCharge(DataComponentMap.Builder builder) {
+        builder.set(DataComponents.USE_COOLDOWN, new UseCooldown(2F));
     }
 
     private static void modifyNetheriteHorseArmor(DataComponentMap.Builder builder) {
