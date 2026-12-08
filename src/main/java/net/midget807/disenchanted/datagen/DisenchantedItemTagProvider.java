@@ -44,6 +44,20 @@ public class DisenchantedItemTagProvider extends FabricTagsProvider.ItemTagsProv
                 DisenchantedItems.getResourceKey(Items.MANGROVE_PROPAGULE)
         );
 
+        tag(SHELLS).add(
+                DisenchantedItems.getResourceKey(Items.ARMADILLO_SCUTE),
+                DisenchantedItems.getResourceKey(Items.TURTLE_SCUTE),
+                DisenchantedItems.getResourceKey(Items.NAUTILUS_SHELL)
+        );
+
+        tag(ARMOR_PLATING).add(
+                DisenchantedItems.getResourceKey(DisenchantedItems.CUT_LEATHER),
+                DisenchantedItems.getResourceKey(DisenchantedItems.CHAIN_MAIL),
+                DisenchantedItems.getResourceKey(DisenchantedItems.COPPER_PLATING),
+                DisenchantedItems.getResourceKey(DisenchantedItems.GILDED_PLATING),
+                DisenchantedItems.getResourceKey(DisenchantedItems.REINFORCED_IRON_PLATING)
+        );
+
         tag(UNBREAKABLE)
                 .addTag(WOODEN_TOOLS)
                 .addTag(STONE_TOOLS)

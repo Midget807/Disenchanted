@@ -1,8 +1,13 @@
 {
-  "type": "minecraft:crafting_shapeless",
-  "ingredients": [
-    "disenchanted:vault_tablet_fragment",
-    "minecraft:blaze_powder"
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "T": "disenchanted:vault_tablet_fragment",
+    "X": "#disenchanted:saplings"
+  },
+  "pattern": [
+    " X ",
+    "XTX",
+    " X "
   ],
   "result": {
     "id": "disenchanted:bastion_tablet_fragment"

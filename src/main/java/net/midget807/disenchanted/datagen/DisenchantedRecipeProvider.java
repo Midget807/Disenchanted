@@ -56,15 +56,50 @@ public class DisenchantedRecipeProvider extends FabricRecipeProvider {
 
                 this.shapeless(RecipeCategory.MISC, Items.LEATHER, 1).requires(Items.RABBIT_HIDE, 2).unlockedBy("has_rabbit_hide", this.has(Items.RABBIT_HIDE)).save(this.output);
                 this.shapeless(RecipeCategory.MISC, Items.STRING, 4).requires(ItemTags.WOOL).unlockedBy("has_wool", this.has(ItemTags.WOOL)).save(this.output);
+                this.shapeless(RecipeCategory.MISC, Items.AMETHYST_SHARD, 4).requires(Items.AMETHYST_BLOCK).unlockedBy("has_amethyst_block", this.has(Items.AMETHYST_BLOCK)).save(this.output);
 
-                this.shapeless(RecipeCategory.MISC, DisenchantedItems.OVERWORLD_TABLET, 1).requires(DisenchantedItems.HARVEST_TABLET_FRAGMENT).requires(DisenchantedItems.VAULT_TABLET_FRAGMENT).unlockedBy("has_fragment", this.has(DisenchantedTags.Items.TABLET_FRAGMENTS)).save(this.output);
-                this.shapeless(RecipeCategory.MISC, DisenchantedItems.UNDERWORLD_TABLET, 1).requires(DisenchantedItems.FORTRESS_TABLET_FRAGMENT).requires(DisenchantedItems.BASTION_TABLET_FRAGMENT).unlockedBy("has_fragment", this.has(DisenchantedTags.Items.TABLET_FRAGMENTS)).save(this.output);
+                this.shapeless(RecipeCategory.MISC, DisenchantedItems.OVERWORLD_TABLET, 1).group("equipment").requires(DisenchantedItems.HARVEST_TABLET_FRAGMENT).requires(DisenchantedItems.VAULT_TABLET_FRAGMENT).unlockedBy("has_fragment", this.has(DisenchantedTags.Items.TABLET_FRAGMENTS)).save(this.output);
+                this.shapeless(RecipeCategory.MISC, DisenchantedItems.UNDERWORLD_TABLET, 1).group("equipment").requires(DisenchantedItems.FORTRESS_TABLET_FRAGMENT).requires(DisenchantedItems.BASTION_TABLET_FRAGMENT).unlockedBy("has_fragment", this.has(DisenchantedTags.Items.TABLET_FRAGMENTS)).save(this.output);
 
-                this.shapeless(RecipeCategory.MISC, DisenchantedItems.HARVEST_TABLET_FRAGMENT, 1).requires(DisenchantedItems.FORTRESS_TABLET_FRAGMENT).requires(DisenchantedTags.Items.SAPLINGS).unlockedBy("has_fragment", this.has(DisenchantedTags.Items.TABLET_FRAGMENTS)).save(this.output);
-                this.shapeless(RecipeCategory.MISC, DisenchantedItems.VAULT_TABLET_FRAGMENT, 1).requires(DisenchantedItems.BASTION_TABLET_FRAGMENT).requires(DisenchantedTags.Items.SAPLINGS).unlockedBy("has_fragment", this.has(DisenchantedTags.Items.TABLET_FRAGMENTS)).save(this.output);
-                this.shapeless(RecipeCategory.MISC, DisenchantedItems.FORTRESS_TABLET_FRAGMENT, 1).requires(DisenchantedItems.HARVEST_TABLET_FRAGMENT).requires(Items.BLAZE_POWDER).unlockedBy("has_fragment", this.has(DisenchantedTags.Items.TABLET_FRAGMENTS)).save(this.output);
-                this.shapeless(RecipeCategory.MISC, DisenchantedItems.BASTION_TABLET_FRAGMENT, 1).requires(DisenchantedItems.VAULT_TABLET_FRAGMENT).requires(Items.BLAZE_POWDER).unlockedBy("has_fragment", this.has(DisenchantedTags.Items.TABLET_FRAGMENTS)).save(this.output);
+                this.shaped(RecipeCategory.MISC, DisenchantedItems.HARVEST_TABLET_FRAGMENT, 1)
+                        .group("equipment")
+                        .pattern(" X ")
+                        .pattern("XTX")
+                        .pattern(" X ")
+                        .define('X',this.tag(DisenchantedTags.Items.SAPLINGS))
+                        .define('T',Ingredient.of(DisenchantedItems.FORTRESS_TABLET_FRAGMENT))
+                        .unlockedBy("has_fragment", this.has(DisenchantedTags.Items.TABLET_FRAGMENTS))
+                        .save(this.output);
 
+                this.shaped(RecipeCategory.MISC, DisenchantedItems.VAULT_TABLET_FRAGMENT, 1)
+                        .group("equipment")
+                        .pattern(" X ")
+                        .pattern("XTX")
+                        .pattern(" X ")
+                        .define('X',this.tag(DisenchantedTags.Items.SAPLINGS))
+                        .define('T',Ingredient.of(DisenchantedItems.BASTION_TABLET_FRAGMENT))
+                        .unlockedBy("has_fragment", this.has(DisenchantedTags.Items.TABLET_FRAGMENTS))
+                        .save(this.output);
+
+                this.shaped(RecipeCategory.MISC, DisenchantedItems.FORTRESS_TABLET_FRAGMENT, 1)
+                        .group("equipment")
+                        .pattern(" X ")
+                        .pattern("XTX")
+                        .pattern(" X ")
+                        .define('X',Ingredient.of(Items.BLAZE_POWDER))
+                        .define('T',Ingredient.of(DisenchantedItems.HARVEST_TABLET_FRAGMENT))
+                        .unlockedBy("has_fragment", this.has(DisenchantedTags.Items.TABLET_FRAGMENTS))
+                        .save(this.output);
+
+                this.shaped(RecipeCategory.MISC, DisenchantedItems.BASTION_TABLET_FRAGMENT, 1)
+                        .group("equipment")
+                        .pattern(" X ")
+                        .pattern("XTX")
+                        .pattern(" X ")
+                        .define('X',Ingredient.of(Items.BLAZE_POWDER))
+                        .define('T',Ingredient.of(DisenchantedItems.VAULT_TABLET_FRAGMENT))
+                        .unlockedBy("has_fragment", this.has(DisenchantedTags.Items.TABLET_FRAGMENTS))
+                        .save(this.output);
 
             }
 
