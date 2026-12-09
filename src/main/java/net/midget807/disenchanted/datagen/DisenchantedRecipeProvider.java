@@ -166,8 +166,16 @@ public class DisenchantedRecipeProvider extends FabricRecipeProvider {
                         .unlockedBy("has_iron", this.has(Items.IRON_INGOT))
                         .save(this.output);
 
-
-
+                //heavy crystal
+                this.shaped(RecipeCategory.MISC, DisenchantedItems.HEAVY_CRYSTAL, 1)
+                        .group("equipment")
+                        .pattern(" D ")
+                        .pattern("DAD")
+                        .pattern(" D ")
+                        .define('D',Ingredient.of(Items.DIAMOND))
+                        .define('A',Ingredient.of(Items.AMETHYST_SHARD))
+                        .unlockedBy("has_diamond", this.has(Items.DIAMOND))
+                        .save(this.output);
 
 
 
