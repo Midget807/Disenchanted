@@ -72,7 +72,7 @@ public class ScyllaItem extends TridentItem {
 
                 double dx = mob.getX() - attacker.getX();
                 double dz = mob.getZ() - attacker.getZ();
-                mob.knockback(1.2, dx, dz, source, 0.0F);
+                mob.knockback(0.4, dx, dz, source, 0.0F);
 
                 mob.addEffect(
                         new MobEffectInstance(

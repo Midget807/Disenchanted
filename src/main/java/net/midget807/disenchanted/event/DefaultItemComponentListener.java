@@ -198,7 +198,7 @@ public class DefaultItemComponentListener {
     }
 
     private static void modifyWindCharge(DataComponentMap.Builder builder) {
-        builder.set(DataComponents.USE_COOLDOWN, new UseCooldown(2F));
+        builder.set(DataComponents.USE_COOLDOWN, new UseCooldown(1.5F));
     }
 
     private static void modifyNetheriteHorseArmor(DataComponentMap.Builder builder) {
