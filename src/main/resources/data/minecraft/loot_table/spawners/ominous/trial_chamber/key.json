@@ -9,6 +9,23 @@
         }
       ],
       "rolls": 1
+    },
+    {
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "modifier": {
+            "type": "minecraft:set_count",
+            "count": {
+              "type": "minecraft:uniform",
+              "max": 3,
+              "min": 2
+            }
+          },
+          "name": "disenchanted:vault_tablet_fragment"
+        }
+      ],
+      "rolls": 1
     }
   ],
   "random_sequence": "minecraft:spawners/ominous/trial_chamber/key"

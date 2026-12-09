@@ -40,7 +40,8 @@ public class DisenchantedItemComponentListener {
 
     private static void modifyUnderworldTablet(DataComponentMap.Builder builder) {
         builder.set(DisenchantedDataComponents.EXPANDABLE_TOOLTIP, ExpandableTooltip.create(List.of(
-                Component.translatable("item.disenchanted.lore.underworld_tablet").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY).withItalic(false))
+                Component.literal("Contains the Ancient secret of smithing with the forbidden alloy. \\n \\n").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY)),
+                Component.literal("Upgrades Iron gear to Netherite. \\n \\n").withStyle(Style.EMPTY.withColor(ChatFormatting.WHITE))
         )));
 
         builder.set(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true);
@@ -55,7 +56,8 @@ public class DisenchantedItemComponentListener {
 
     private static void modifyOverworldTablet(DataComponentMap.Builder builder) {
         builder.set(DisenchantedDataComponents.EXPANDABLE_TOOLTIP, ExpandableTooltip.create(List.of(
-                Component.translatable("item.disenchanted.lore.overworld_tablet").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY).withItalic(false))
+                Component.literal("Contains the Artisanal secret of alloying iron with dense crystal. \\n \\n").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY)),
+                Component.literal("Upgrades Iron gear to Diamond. \\n \\n").withStyle(Style.EMPTY.withColor(ChatFormatting.WHITE))
         )));
 
         builder.set(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true);
@@ -63,7 +65,13 @@ public class DisenchantedItemComponentListener {
 
     private static void modifyHarvestTabletFragment(DataComponentMap.Builder builder) {
         builder.set(DisenchantedDataComponents.EXPANDABLE_TOOLTIP, ExpandableTooltip.create(List.of(
-                Component.translatable("item.disenchanted.lore.harvest_tablet_fragment").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY).withItalic(false))
+                Component.literal("A fragment of knowledge which manifests in bountiful harvests. \\n \\n May drop when ").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY)),
+                Component.literal("harvesting crops ").withStyle(Style.EMPTY.withColor(ChatFormatting.WHITE)),
+                Component.literal("or ").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY)),
+                Component.literal("fishing ").withStyle(Style.EMPTY.withColor(ChatFormatting.WHITE)),
+                Component.literal("in open waters. \\n \\n One half of an ").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY)),
+                Component.literal("Overworld Tablet").withStyle(Style.EMPTY.withColor(ChatFormatting.WHITE)),
+                Component.literal(".").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY))
         )));
 
         builder.set(DataComponents.RARITY, Rarity.UNCOMMON);
@@ -71,7 +79,13 @@ public class DisenchantedItemComponentListener {
 
     private static void modifyVaultTabletFragment(DataComponentMap.Builder builder) {
         builder.set(DisenchantedDataComponents.EXPANDABLE_TOOLTIP, ExpandableTooltip.create(List.of(
-                Component.translatable("item.disenchanted.lore.vault_tablet_fragment").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY).withItalic(false))
+                Component.literal("A fragment of knowledge, lost deep underground. \\n \\n Found primarily in ").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY)),
+                Component.literal("Trial Chambers").withStyle(Style.EMPTY.withColor(ChatFormatting.WHITE)),
+                Component.literal(", or elsewhere in ").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY)),
+                Component.literal("underground chests").withStyle(Style.EMPTY.withColor(ChatFormatting.WHITE)),
+                Component.literal(". \\n \\n One half of an ").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY)),
+                Component.literal("Overworld Tablet").withStyle(Style.EMPTY.withColor(ChatFormatting.WHITE)),
+                Component.literal(".").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY))
         )));
 
         builder.set(DataComponents.RARITY, Rarity.UNCOMMON);
@@ -79,7 +93,13 @@ public class DisenchantedItemComponentListener {
 
     private static void modifyFortressTabletFragment(DataComponentMap.Builder builder) {
         builder.set(DisenchantedDataComponents.EXPANDABLE_TOOLTIP, ExpandableTooltip.create(List.of(
-                Component.translatable("item.disenchanted.lore.fortress_tablet_fragment").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY).withItalic(false))
+                Component.literal("A fragment of knowledge, stolen and hoarded in nether fortresses. \\n \\n Found in ").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY)),
+                Component.literal("Fortress ").withStyle(Style.EMPTY.withColor(ChatFormatting.WHITE)),
+                Component.literal("chests or dropped by ").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY)),
+                Component.literal("Wither Skeletons").withStyle(Style.EMPTY.withColor(ChatFormatting.WHITE)),
+                Component.literal(". \\n \\n One half of an ").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY)),
+                Component.literal("Underworld Tablet").withStyle(Style.EMPTY.withColor(ChatFormatting.WHITE)),
+                Component.literal(".").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY))
         )));
 
         builder.set(DataComponents.RARITY, Rarity.UNCOMMON);
@@ -87,7 +107,13 @@ public class DisenchantedItemComponentListener {
 
     private static void modifyBastionTabletFragment(DataComponentMap.Builder builder) {
         builder.set(DisenchantedDataComponents.EXPANDABLE_TOOLTIP, ExpandableTooltip.create(List.of(
-                Component.translatable("item.disenchanted.lore.bastion_tablet_fragment").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY).withItalic(false))
+                Component.literal("A fragment of knowledge entrusted upon the Piglins. \\n \\n ").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY)),
+                Component.literal("Barter with Piglins ").withStyle(Style.EMPTY.withColor(ChatFormatting.WHITE)),
+                Component.literal("or raid ").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY)),
+                Component.literal("Bastion ").withStyle(Style.EMPTY.withColor(ChatFormatting.WHITE)),
+                Component.literal("chests to find this fragment. \\n \\n One half of an ").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY)),
+                Component.literal("Underworld Tablet").withStyle(Style.EMPTY.withColor(ChatFormatting.WHITE)),
+                Component.literal(".").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY))
         )));
 
         builder.set(DataComponents.RARITY, Rarity.UNCOMMON);

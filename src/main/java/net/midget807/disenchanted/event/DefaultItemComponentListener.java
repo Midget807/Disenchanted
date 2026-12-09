@@ -174,7 +174,9 @@ public class DefaultItemComponentListener {
     private static void modifyVillagerSpawnEgg(DataComponentMap.Builder builder) {
         builder.set(DataComponents.ITEM_NAME, Component.literal("Villager's Request"));
         builder.set(DisenchantedDataComponents.EXPANDABLE_TOOLTIP, ExpandableTooltip.create(List.of(
-                Component.translatable("item.disenchanted.lore.villager_invite").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY).withItalic(true))
+                Component.literal("A Villager's request to settle with you.").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY)),
+                Component.literal("Spawns a Villager ").withStyle(Style.EMPTY.withColor(ChatFormatting.WHITE)),
+                Component.literal("on use.").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY))
         )));
 
         builder.set(DataComponents.MAX_STACK_SIZE, 1);
@@ -183,7 +185,15 @@ public class DefaultItemComponentListener {
     private static void modifyGoatHorn(DataComponentMap.Builder builder) {
         builder.set(DataComponents.ITEM_NAME, Component.literal("Battle Horn"));
         builder.set(DisenchantedDataComponents.EXPANDABLE_TOOLTIP, ExpandableTooltip.create(List.of(
-                Component.translatable("item.disenchanted.lore.goat_horn").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY).withItalic(true))
+                Component.literal("Upon blowing the horn, all players in a ").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY)),
+                Component.literal("5-block radius ").withStyle(Style.EMPTY.withColor(ChatFormatting.WHITE)),
+                Component.literal("receive ").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY)),
+                Component.literal("Strength I ").withStyle(Style.EMPTY.withColor(ChatFormatting.GOLD)),
+                Component.literal("for ").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY)),
+                Component.literal("60 seconds").withStyle(Style.EMPTY.withColor(ChatFormatting.WHITE)),
+                Component.literal(". \\n \\n Has a ").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY)),
+                Component.literal("5 minute ").withStyle(Style.EMPTY.withColor(ChatFormatting.WHITE)),
+                Component.literal("cooldown.").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY))
         )));
     }
 

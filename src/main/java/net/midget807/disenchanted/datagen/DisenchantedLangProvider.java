@@ -31,18 +31,16 @@ public class DisenchantedLangProvider extends FabricLanguageProvider {
         addSmithingTooltips(translationBuilder, "netherite_upgrade.additional_description", "Add Netherite Ingot");
 
 
-        addLore(translationBuilder, "overworld_tablet", "Holds the artisanal secret of alloying iron with dense crystal. \\n \\n Upgrades Iron gear to Diamond. \\n \\n");
-        addLore(translationBuilder, "underworld_tablet", "Holds the ancient secret of smithing with the Forbidden Alloy. \\ n\\n Upgrades Iron gear to Netherite. \\n \\n");
+        //addLore(translationBuilder, "overworld_tablet", "Holds the artisanal secret of alloying iron with dense crystal. \\n \\n Upgrades Iron gear to Diamond. \\n \\n");
+        //addLore(translationBuilder, "underworld_tablet", "Holds the ancient secret of smithing with the Forbidden Alloy. \\ n\\n Upgrades Iron gear to Netherite. \\n \\n");
 
-        addLore(translationBuilder, "harvest_tablet_fragment", "A fragment of knowledge which manifests in bountiful harvests. \\n \\n Has a small chance of dropping when harvesting crops or fishing in open waters. \\n \\n One half of an Overworld Tablet. \\n \\n");
-        addLore(translationBuilder, "vault_tablet_fragment", "A fragment of knowledge, long lost deep underground. \\n \\n Found primarily in trial chambers, or elsewhere in underground chests. \\n \\n One half of an Overworld Tablet. \\n \\n");
-        addLore(translationBuilder, "fortress_tablet_fragment", "A fragment of knowledge, stolen and stashed in nether fortresses. \\n \\n Found in fortress chests or dropped by Wither Skeletons. \\n \\n One half of an Underworld Tablet. \\n \\n");
-        addLore(translationBuilder, "bastion_tablet_fragment", "A fragment of knowledge, entrusted upon the Piglins. \\n \\n Barter with Piglins or raid bastion chests to find this fragment. \\n \\n One half of an Underworld Tablet. \\n \\n");
+        //addLore(translationBuilder, "harvest_tablet_fragment", "A fragment of knowledge which manifests in bountiful harvests. \\n \\n Has a small chance of dropping when harvesting crops or fishing in open waters. \\n \\n One half of an Overworld Tablet. \\n \\n");
+        //addLore(translationBuilder, "vault_tablet_fragment", "A fragment of knowledge, long lost deep underground. \\n \\n Found primarily in trial chambers, or elsewhere in underground chests. \\n \\n One half of an Overworld Tablet. \\n \\n");
+        //addLore(translationBuilder, "fortress_tablet_fragment", "A fragment of knowledge, stolen and stashed in nether fortresses. \\n \\n Found in fortress chests or dropped by Wither Skeletons. \\n \\n One half of an Underworld Tablet. \\n \\n");
+        //addLore(translationBuilder, "bastion_tablet_fragment", "A fragment of knowledge, entrusted upon the Piglins. \\n \\n Barter with Piglins or raid bastion chests to find this fragment. \\n \\n One half of an Underworld Tablet. \\n \\n");
 
-
-
-        addLore(translationBuilder, "villager_invite", "A Villager's request to settle with you. Spawns a Villager. \\n");
-        addLore(translationBuilder, "goat_horn", "Upon blowing the horn, all players in a 5 block radius receive strength 1 for 60 seconds. Has a 5 minute cooldown.\\n");
+        //addLore(translationBuilder, "villager_invite", "A Villager's request to settle with you. Spawns a Villager. \\n");
+        //addLore(translationBuilder, "goat_horn", "Upon blowing the horn, all players in a 5 block radius receive strength 1 for 60 seconds. Has a 5 minute cooldown.\\n");
 
         addLore(translationBuilder, "abyssopalegic_shard", "Holds the enchanted power of Scylla.");
         addLore(translationBuilder, "infernal_shard", "Holds the enchanted power of the Draconian Edge.");
