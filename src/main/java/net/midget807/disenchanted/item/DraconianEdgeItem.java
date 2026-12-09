@@ -1,20 +1,29 @@
 package net.midget807.disenchanted.item;
 
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.AABB;
 import org.jspecify.annotations.Nullable;
 
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
@@ -97,7 +106,89 @@ public class DraconianEdgeItem extends Item {
                 );
             }
         }
+
+    if (owner instanceof ServerPlayer player && slot == EquipmentSlot.MAINHAND && !player.getCooldowns().isOnCooldown(itemStack)) {
+        level.sendParticles(
+                ParticleTypes.FLAME,
+                player.getX(),
+                player.getY() + 3,
+                player.getZ(),
+                5,
+                0.1,
+                0.1,
+                0.1,
+                0.01
+        );
     }
+}
+
+@Override
+public InteractionResult use(Level level, Player player, InteractionHand hand) {
+    if (!player.isShiftKeyDown()) {
+        return InteractionResult.PASS;
+    }
+
+    if (level instanceof ServerLevel serverLevel) {
+        ItemStack stack = player.getItemInHand(hand);
+
+        AABB area = player.getBoundingBox().inflate(5.0);
+        List<LivingEntity> targets = serverLevel.getEntitiesOfClass(
+                LivingEntity.class,
+                area,
+                e -> e != player && e.distanceTo(player) <= 5.0
+        );
+
+        DamageSource source = player.createDamageSource();
+
+        for (LivingEntity target : targets) {
+            target.damageCooldownTime = 0;
+            target.hurtServer(serverLevel, source, 20.0F);
+
+            target.addEffect(
+                    new MobEffectInstance(
+                            MobEffects.WEAKNESS,
+                            20*10,
+                            0,
+                            false,
+                            true,
+                            true
+                    )
+            );
+
+            target.addEffect(
+                    new MobEffectInstance(
+                            MobEffects.SLOWNESS,
+                            20,
+                            5,
+                            false,
+                            true,
+                            true
+                    )
+            );
+
+            target.igniteForTicks(80);
+
+            double dx = player.getX() - target.getX();
+            double dz = player.getZ() - target.getZ();
+            target.knockback(1.2, dx, dz, source, 0.0F);
+        }
+
+        serverLevel.playSound(
+                null,
+                player.getX(),
+                player.getY(),
+                player.getZ(),
+                SoundEvents.ENDER_DRAGON_GROWL,
+                SoundSource.MASTER,
+                1.0F,
+                1.0F
+        );
+
+        player.getCooldowns().addCooldown(stack, 20*90);
+    }
+
+    return InteractionResult.SUCCESS;
+}
 
     public static ItemAttributeModifiers addAttributes() {
         return ItemAttributeModifiers.builder()

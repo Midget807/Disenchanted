@@ -64,14 +64,14 @@ public class SkyFractureItem extends Item {
             bolt.setPos(mob.getX(), mob.getY(), mob.getZ());
             bolt.setVisualOnly(true);
             serverLevel.addFreshEntity(bolt);
-            DamageSource source = serverLevel.damageSources().mobAttack(attacker);
+            DamageSource source = attacker.createDamageSource();
             mob.setInvulnerableTime(0);
             mob.hurtServer(serverLevel, source, 10F);
             mob.addEffect(
                     new MobEffectInstance(
                             MobEffects.SLOWNESS,
                             20,
-                            6,
+                            5,
                             false,
                             true,
                             true

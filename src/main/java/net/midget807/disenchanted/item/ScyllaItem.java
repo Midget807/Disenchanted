@@ -65,17 +65,15 @@ public class ScyllaItem extends TridentItem {
         if (mark_count >= 5) {
             mark_count = 0;
 
-            Vec3 towardAttacker = attacker.position().subtract(mob.position());
-            Vec3 direction = new Vec3(towardAttacker.x, 0, towardAttacker.z).normalize();
-            double pull_strength = 0.4;
-
-            mob.push(direction.x * pull_strength, 0.25, direction.z * pull_strength);
-
-
             if (mob.level() instanceof ServerLevel serverLevel) {
-                DamageSource source = serverLevel.damageSources().mobAttack(attacker);
+                DamageSource source = attacker.createDamageSource();
                 mob.setInvulnerableTime(0);
                 mob.hurtServer(serverLevel, source, 7F);
+
+                double dx = mob.getX() - attacker.getX();
+                double dz = mob.getZ() - attacker.getZ();
+                mob.knockback(1.2, dx, dz, source, 0.0F);
+
                 mob.addEffect(
                         new MobEffectInstance(
                                 MobEffects.GLOWING,
