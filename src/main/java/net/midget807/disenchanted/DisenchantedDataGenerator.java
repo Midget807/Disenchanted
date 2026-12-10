@@ -17,5 +17,6 @@ public class DisenchantedDataGenerator implements DataGeneratorEntrypoint {
 		pack.addProvider(DisenchantedLangProvider::new);
 		pack.addProvider(DisenchantedBlockLootTableProvider::new);
 		pack.addProvider(DisenchantedAdvancementProvider::new);
+		pack.addProvider(DisenchantedSimpleLootTableProvider::new);
 	}
 }
