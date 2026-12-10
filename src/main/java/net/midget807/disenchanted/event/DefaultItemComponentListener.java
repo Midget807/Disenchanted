@@ -30,6 +30,7 @@ public class DefaultItemComponentListener {
     public static void execute() {
         DefaultItemComponentEvents.MODIFY.register(context -> {
 
+            context.modify(Items.ENCHANTING_TABLE, builder -> modifyEnchantingTable(builder));
             context.modify(Items.VILLAGER_SPAWN_EGG, builder -> modifyVillagerSpawnEgg(builder));
             context.modify(Items.GOAT_HORN, builder -> modifyGoatHorn(builder));
             context.modify(Items.NETHERITE_HORSE_ARMOR, builder -> modifyNetheriteHorseArmor(builder));
@@ -171,6 +172,31 @@ public class DefaultItemComponentListener {
     }
 
     //Misc
+    private static void modifyEnchantingTable(DataComponentMap.Builder builder) {
+        builder.set(DataComponents.ITEM_NAME, Component.literal("Conjuring Table"));
+        builder.set(DataComponents.LORE, new ItemLore(List.of(
+                Component.translatable("block.minecraft.enchanting_table").withStyle(Style.EMPTY.withColor(ChatFormatting.DARK_GRAY).withItalic(false))
+        )));
+
+        builder.set(DisenchantedDataComponents.EXPANDABLE_TOOLTIP, ExpandableTooltip.create(List.of(
+                Component.literal("Allows you to manifest your ").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY)),
+                Component.literal("experience levels ").withStyle(Style.EMPTY.withColor(ChatFormatting.WHITE)),
+                Component.literal("in physical form. \\n \\n Right-click the table to convert experience levels into a ").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY)),
+                Component.literal("random armour trim").withStyle(Style.EMPTY.withColor(ChatFormatting.WHITE)),
+                Component.literal(". \\n \\n Using the table with ").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY)),
+                Component.literal("40 levels ").withStyle(Style.EMPTY.withColor(ChatFormatting.GREEN)),
+                Component.literal("or more consumes ").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY)),
+                Component.literal("extra experience").withStyle(Style.EMPTY.withColor(ChatFormatting.WHITE)),
+                Component.literal(", but guarantees a ").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY)),
+                Component.literal("silence ").withStyle(Style.EMPTY.withColor(ChatFormatting.WHITE)),
+                Component.literal("armour trim. \\n \\n Using an ").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY)),
+                Component.literal("amethyst shard ").withStyle(Style.EMPTY.withColor(ChatFormatting.LIGHT_PURPLE)),
+                Component.literal("at the conjuring table may yield interesting results...").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY))
+        )));
+
+        builder.set(DataComponents.MAX_STACK_SIZE, 1);
+    }
+
     private static void modifyVillagerSpawnEgg(DataComponentMap.Builder builder) {
         builder.set(DataComponents.ITEM_NAME, Component.literal("Villager's Request"));
         builder.set(DisenchantedDataComponents.EXPANDABLE_TOOLTIP, ExpandableTooltip.create(List.of(

@@ -5,13 +5,13 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:diamond"
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:diamond_sword"
+          "name": "minecraft:silence_armor_trim_smithing_template"
         }
       ],
+      "modifier": {
+        "type": "minecraft:set_count",
+        "count": 2
+      },
       "rolls": 1
     }
   ]
