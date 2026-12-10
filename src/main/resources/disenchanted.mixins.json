@@ -4,6 +4,7 @@
   "compatibilityLevel": "JAVA_25",
   "mixins": [
     "EnchantingTableBlockMixin",
+    "GrindstoneBlockMixin",
     "ItemStackMixin",
     "RecipeManagerAccessor",
     "SpawnEggItemMixin"
