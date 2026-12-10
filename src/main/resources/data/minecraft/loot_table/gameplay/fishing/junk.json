@@ -41,18 +41,10 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:lily_pad",
-          "weight": 17
+          "weight": 20
         },
         {
           "type": "minecraft:item",
-          "modifier": {
-            "type": "minecraft:set_damage",
-            "damage": {
-              "type": "minecraft:uniform",
-              "max": 0.9,
-              "min": 0.0
-            }
-          },
           "name": "minecraft:leather_boots",
           "weight": 10
         },
@@ -83,29 +75,6 @@
         {
           "type": "minecraft:item",
           "modifier": {
-            "type": "minecraft:set_damage",
-            "damage": {
-              "type": "minecraft:uniform",
-              "max": 0.9,
-              "min": 0.0
-            }
-          },
-          "name": "minecraft:fishing_rod",
-          "weight": 2
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:bowl",
-          "weight": 10
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:stick",
-          "weight": 5
-        },
-        {
-          "type": "minecraft:item",
-          "modifier": {
             "type": "minecraft:set_count",
             "count": 10
           },
@@ -118,8 +87,29 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:rotten_flesh",
-          "weight": 10
+          "name": "minecraft:prismarine_shard",
+          "modifier": {
+            "type": "minecraft:set_count",
+            "count": {
+              "type": "minecraft:uniform",
+              "max": 18,
+              "min": 6
+            }
+          },
+          "weight": 5
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:prismarine_crystals",
+          "modifier": {
+            "type": "minecraft:set_count",
+            "count": {
+              "type": "minecraft:uniform",
+              "max": 18,
+              "min": 6
+            }
+          },
+          "weight": 5
         }
       ],
       "rolls": 1
