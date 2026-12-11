@@ -6,6 +6,7 @@
     "EnchantingTableBlockMixin",
     "GrindstoneBlockMixin",
     "ItemStackMixin",
+    "MobEffectsMixin",
     "RecipeManagerAccessor",
     "SpawnEggItemMixin"
   ],
