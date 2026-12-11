@@ -74,6 +74,7 @@ public class DefaultItemComponentListener {
 
             BuiltInRegistries.ITEM.forEach(item -> {
                 ItemStack stack = new ItemStack(item);
+
                 if (stack.get(DataComponents.TOOL) != null || stack.get(DataComponents.WEAPON) != null || stack.is(DisenchantedTags.Items.UNBREAKABLE)) {
 
                     // Makes all tools and weapons, and items in the Unbreakable tag unbreakable and hide the tooltip
@@ -162,13 +163,18 @@ public class DefaultItemComponentListener {
                         context.modify(item, builder -> builder.set(DataComponents.RARITY, Rarity.RARE));
 
                     }
+                }
+
+                if (stack.is(DisenchantedTags.Items.OBTAINABLE_SPAWN_EGGS)) {
+
+                    //makes (survival-obtainable) spawn eggs stack to one
+                    context.modify(item, builder -> builder.set(DataComponents.MAX_STACK_SIZE, 1));
 
                 }
+
+
             });
-
-
         });
-
     }
 
     //Misc
@@ -195,7 +201,7 @@ public class DefaultItemComponentListener {
         )));
 
         builder.set(DataComponents.RARITY, Rarity.RARE);
-        builder.set(DataComponents.MAX_STACK_SIZE, 1);
+
     }
 
     private static void modifyVillagerSpawnEgg(DataComponentMap.Builder builder) {
@@ -206,7 +212,8 @@ public class DefaultItemComponentListener {
                 Component.literal("on use.").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY))
         )));
 
-        builder.set(DataComponents.MAX_STACK_SIZE, 1);
+        builder.set(DataComponents.RARITY, Rarity.UNCOMMON);
+
     }
 
     private static void modifyGoatHorn(DataComponentMap.Builder builder) {

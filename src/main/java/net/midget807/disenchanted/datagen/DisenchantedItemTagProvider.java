@@ -50,6 +50,16 @@ public class DisenchantedItemTagProvider extends FabricTagsProvider.ItemTagsProv
                 DisenchantedItems.getResourceKey(Items.NAUTILUS_SHELL)
         );
 
+        tag(OBTAINABLE_SPAWN_EGGS).add(
+                DisenchantedItems.getResourceKey(Items.PIG_SPAWN_EGG),
+                DisenchantedItems.getResourceKey(Items.CHICKEN_SPAWN_EGG),
+                DisenchantedItems.getResourceKey(Items.COW_SPAWN_EGG),
+                DisenchantedItems.getResourceKey(Items.SHEEP_SPAWN_EGG),
+                DisenchantedItems.getResourceKey(Items.HORSE_SPAWN_EGG),
+                DisenchantedItems.getResourceKey(Items.VILLAGER_SPAWN_EGG)
+
+        );
+
         tag(ARMOR_PLATING).add(
                 DisenchantedItems.getResourceKey(DisenchantedItems.CUT_LEATHER),
                 DisenchantedItems.getResourceKey(DisenchantedItems.CHAIN_MAIL),

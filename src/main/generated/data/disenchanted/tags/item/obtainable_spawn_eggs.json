@@ -1,0 +1,10 @@
+{
+  "values": [
+    "minecraft:pig_spawn_egg",
+    "minecraft:chicken_spawn_egg",
+    "minecraft:cow_spawn_egg",
+    "minecraft:sheep_spawn_egg",
+    "minecraft:horse_spawn_egg",
+    "minecraft:villager_spawn_egg"
+  ]
+}

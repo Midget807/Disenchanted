@@ -27,7 +27,9 @@ public class DisenchantedTags {
 
         public static final TagKey<Item> POTIONS = createTag("potions");
         public static final TagKey<Item> UNBREAKABLE = createTag("unbreakable");
-        
+
+        public static final TagKey<Item> OBTAINABLE_SPAWN_EGGS = createTag("obtainable_spawn_eggs");
+
         public static final TagKey<Item> WOODEN_TOOLS = createTag("wooden_tools");
         public static final TagKey<Item> STONE_TOOLS = createTag("stone_tools");
         public static final TagKey<Item> COPPER_TOOLS = createTag("copper_tools");
