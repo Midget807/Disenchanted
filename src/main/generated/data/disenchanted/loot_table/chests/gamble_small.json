@@ -56,7 +56,7 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:tide_armor_trim_smithing_template",
-          "weight": 3
+          "weight": 2
         },
         {
           "type": "minecraft:item",
@@ -85,12 +85,12 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:eye_armor_trim_smithing_template",
-          "weight": 5
+          "weight": 2
         },
         {
           "type": "minecraft:item",
           "name": "minecraft:spire_armor_trim_smithing_template",
-          "weight": 5
+          "weight": 2
         }
       ],
       "modifier": [

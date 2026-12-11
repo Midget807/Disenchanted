@@ -173,7 +173,7 @@ public class DefaultItemComponentListener {
 
     //Misc
     private static void modifyEnchantingTable(DataComponentMap.Builder builder) {
-        builder.set(DataComponents.ITEM_NAME, Component.literal("Conjuring Table"));
+        builder.set(DataComponents.ITEM_NAME, Component.literal("Table of Inspiration"));
         builder.set(DataComponents.LORE, new ItemLore(List.of(
                 Component.translatable("block.minecraft.enchanting_table").withStyle(Style.EMPTY.withColor(ChatFormatting.DARK_GRAY).withItalic(false))
         )));
@@ -188,12 +188,13 @@ public class DefaultItemComponentListener {
                 Component.literal("or more consumes ").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY)),
                 Component.literal("extra experience").withStyle(Style.EMPTY.withColor(ChatFormatting.WHITE)),
                 Component.literal(", but guarantees a ").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY)),
-                Component.literal("silence ").withStyle(Style.EMPTY.withColor(ChatFormatting.WHITE)),
+                Component.literal("rare ").withStyle(Style.EMPTY.withColor(ChatFormatting.WHITE)),
                 Component.literal("armour trim. \\n \\n Using an ").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY)),
                 Component.literal("amethyst shard ").withStyle(Style.EMPTY.withColor(ChatFormatting.LIGHT_PURPLE)),
-                Component.literal("at the conjuring table may yield interesting results...").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY))
+                Component.literal("at the table may yield interesting results...").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY))
         )));
 
+        builder.set(DataComponents.RARITY, Rarity.RARE);
         builder.set(DataComponents.MAX_STACK_SIZE, 1);
     }
 

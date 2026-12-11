@@ -47,7 +47,7 @@ public abstract class EnchantingTableBlockMixin {
 
             if (player.isHolding(Items.AMETHYST_SHARD)) {
                     //evil dark magicery for echo shard
-                if (player.experienceLevel > 14) {
+                if (player.experienceLevel > 10) {
 
                     ItemStack heldItem = player.getItemHeldByArm(player.DEFAULT_MAIN_HAND);
 

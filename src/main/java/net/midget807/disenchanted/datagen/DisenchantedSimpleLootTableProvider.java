@@ -36,20 +36,23 @@ public class DisenchantedSimpleLootTableProvider extends SimpleFabricLootTableSu
                         .add(LootItem.lootTableItem(Items.SHAPER_ARMOR_TRIM_SMITHING_TEMPLATE).setWeight(3)).apply(SetItemCountFunction.setCount(ContextIntProviders.exactly(2)))
                         .add(LootItem.lootTableItem(Items.HOST_ARMOR_TRIM_SMITHING_TEMPLATE).setWeight(3)).apply(SetItemCountFunction.setCount(ContextIntProviders.exactly(2)))
                         .add(LootItem.lootTableItem(Items.WARD_ARMOR_TRIM_SMITHING_TEMPLATE).setWeight(3)).apply(SetItemCountFunction.setCount(ContextIntProviders.exactly(2)))
-                        .add(LootItem.lootTableItem(Items.TIDE_ARMOR_TRIM_SMITHING_TEMPLATE).setWeight(3)).apply(SetItemCountFunction.setCount(ContextIntProviders.exactly(2)))
+                        .add(LootItem.lootTableItem(Items.TIDE_ARMOR_TRIM_SMITHING_TEMPLATE).setWeight(2)).apply(SetItemCountFunction.setCount(ContextIntProviders.exactly(2)))
                         .add(LootItem.lootTableItem(Items.SNOUT_ARMOR_TRIM_SMITHING_TEMPLATE).setWeight(3)).apply(SetItemCountFunction.setCount(ContextIntProviders.exactly(2)))
                         .add(LootItem.lootTableItem(Items.RIB_ARMOR_TRIM_SMITHING_TEMPLATE).setWeight(3)).apply(SetItemCountFunction.setCount(ContextIntProviders.exactly(2)))
                         .add(LootItem.lootTableItem(Items.FLOW_ARMOR_TRIM_SMITHING_TEMPLATE).setWeight(5)).apply(SetItemCountFunction.setCount(ContextIntProviders.exactly(2)))
                         .add(LootItem.lootTableItem(Items.BOLT_ARMOR_TRIM_SMITHING_TEMPLATE).setWeight(5)).apply(SetItemCountFunction.setCount(ContextIntProviders.exactly(2)))
                         .add(LootItem.lootTableItem(Items.SILENCE_ARMOR_TRIM_SMITHING_TEMPLATE)).apply(SetItemCountFunction.setCount(ContextIntProviders.exactly(2))) //get rekt
-                        .add(LootItem.lootTableItem(Items.EYE_ARMOR_TRIM_SMITHING_TEMPLATE).setWeight(5)).apply(SetItemCountFunction.setCount(ContextIntProviders.exactly(2)))
-                        .add(LootItem.lootTableItem(Items.SPIRE_ARMOR_TRIM_SMITHING_TEMPLATE).setWeight(5)).apply(SetItemCountFunction.setCount(ContextIntProviders.exactly(2)))
+                        .add(LootItem.lootTableItem(Items.EYE_ARMOR_TRIM_SMITHING_TEMPLATE).setWeight(2)).apply(SetItemCountFunction.setCount(ContextIntProviders.exactly(2)))
+                        .add(LootItem.lootTableItem(Items.SPIRE_ARMOR_TRIM_SMITHING_TEMPLATE).setWeight(2)).apply(SetItemCountFunction.setCount(ContextIntProviders.exactly(2)))
                 ));
 
         lootTableBiConsumer.accept(DisenchantedLootTables.GAMBLE_LARGE, LootTable.lootTable()
                 .withPool(LootPool.lootPool()
                         .setRolls(ContextIntProviders.exactly(1))
-                        .add(LootItem.lootTableItem(Items.SILENCE_ARMOR_TRIM_SMITHING_TEMPLATE)).apply(SetItemCountFunction.setCount(ContextIntProviders.exactly(2)))
+                        .add(LootItem.lootTableItem(Items.SILENCE_ARMOR_TRIM_SMITHING_TEMPLATE).setWeight(1)).apply(SetItemCountFunction.setCount(ContextIntProviders.exactly(2)))
+                        .add(LootItem.lootTableItem(Items.EYE_ARMOR_TRIM_SMITHING_TEMPLATE).setWeight(1)).apply(SetItemCountFunction.setCount(ContextIntProviders.exactly(2)))
+                        .add(LootItem.lootTableItem(Items.SPIRE_ARMOR_TRIM_SMITHING_TEMPLATE).setWeight(1)).apply(SetItemCountFunction.setCount(ContextIntProviders.exactly(2)))
+                        .add(LootItem.lootTableItem(Items.TIDE_ARMOR_TRIM_SMITHING_TEMPLATE).setWeight(1)).apply(SetItemCountFunction.setCount(ContextIntProviders.exactly(2)))
                 ));
     }
 

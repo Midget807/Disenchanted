@@ -79,6 +79,17 @@ public class DisenchantedRecipeProvider extends FabricRecipeProvider {
                         .unlockedBy("has_shard", this.has(Items.AMETHYST_SHARD))
                         .save(this.output);
 
+                this.shaped(RecipeCategory.MISC, Items.SCULK_CATALYST, 1)
+                        .group("equipment")
+                        .pattern(" E ")
+                        .pattern("EHE")
+                        .pattern(" E ")
+                        .define('E',Ingredient.of(Items.ECHO_SHARD))
+                        .define('H',Ingredient.of(Items.BONE_BLOCK))
+                        .unlockedBy("has_bone_block", this.has(Items.BONE_BLOCK))
+                        .save(this.output);
+
+
                 //plating
                 this.shaped(RecipeCategory.MISC, DisenchantedItems.CUT_LEATHER, 6)
                         .group("equipment")
@@ -182,6 +193,7 @@ public class DisenchantedRecipeProvider extends FabricRecipeProvider {
                 //tablets
                 this.shapeless(RecipeCategory.MISC, DisenchantedItems.OVERWORLD_TABLET, 1).group("equipment").requires(DisenchantedItems.HARVEST_TABLET_FRAGMENT).requires(DisenchantedItems.VAULT_TABLET_FRAGMENT).unlockedBy("has_fragment", this.has(DisenchantedTags.Items.TABLET_FRAGMENTS)).save(this.output);
                 this.shapeless(RecipeCategory.MISC, DisenchantedItems.UNDERWORLD_TABLET, 1).group("equipment").requires(DisenchantedItems.FORTRESS_TABLET_FRAGMENT).requires(DisenchantedItems.BASTION_TABLET_FRAGMENT).unlockedBy("has_fragment", this.has(DisenchantedTags.Items.TABLET_FRAGMENTS)).save(this.output);
+
 
                 this.shaped(RecipeCategory.MISC, DisenchantedItems.HARVEST_TABLET_FRAGMENT, 1)
                         .group("equipment")

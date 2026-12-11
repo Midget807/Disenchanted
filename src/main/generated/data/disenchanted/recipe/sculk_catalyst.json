@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "group": "equipment",
+  "key": {
+    "E": "minecraft:echo_shard",
+    "H": "minecraft:bone_block"
+  },
+  "pattern": [
+    " E ",
+    "EHE",
+    " E "
+  ],
+  "result": {
+    "id": "minecraft:sculk_catalyst"
+  }
+}
