@@ -31,6 +31,8 @@ public class DefaultItemComponentListener {
         DefaultItemComponentEvents.MODIFY.register(context -> {
 
             context.modify(Items.ENCHANTING_TABLE, builder -> modifyEnchantingTable(builder));
+            context.modify(Items.GRINDSTONE, builder -> modifyGrindstone(builder));
+            
             context.modify(Items.VILLAGER_SPAWN_EGG, builder -> modifyVillagerSpawnEgg(builder));
             context.modify(Items.GOAT_HORN, builder -> modifyGoatHorn(builder));
             context.modify(Items.NETHERITE_HORSE_ARMOR, builder -> modifyNetheriteHorseArmor(builder));
@@ -128,7 +130,7 @@ public class DefaultItemComponentListener {
                         ItemAttributeModifiers itemAttributeModifiers = stack.get(DataComponents.ATTRIBUTE_MODIFIERS)
                                 .withModifierAdded(
                                         Attributes.MINING_EFFICIENCY,
-                                        new AttributeModifier(DisenchantedMain.id("tool_efficiency"), 30.0, AttributeModifier.Operation.ADD_VALUE),
+                                        new AttributeModifier(DisenchantedMain.id("tool_efficiency"), 25.0, AttributeModifier.Operation.ADD_VALUE),
                                         EquipmentSlotGroup.MAINHAND
                                 );
 
@@ -143,7 +145,7 @@ public class DefaultItemComponentListener {
                         ItemAttributeModifiers itemAttributeModifiers = stack.get(DataComponents.ATTRIBUTE_MODIFIERS)
                                 .withModifierAdded(
                                         Attributes.MINING_EFFICIENCY,
-                                        new AttributeModifier(DisenchantedMain.id("tool_efficiency"), 30.0, AttributeModifier.Operation.ADD_VALUE),
+                                        new AttributeModifier(DisenchantedMain.id("tool_efficiency"), 25.0, AttributeModifier.Operation.ADD_VALUE),
                                         EquipmentSlotGroup.MAINHAND
                                 );
 
@@ -201,6 +203,16 @@ public class DefaultItemComponentListener {
         )));
 
         builder.set(DataComponents.RARITY, Rarity.RARE);
+
+    }
+
+    private static void modifyGrindstone(DataComponentMap.Builder builder) {
+
+        builder.set(DisenchantedDataComponents.EXPANDABLE_TOOLTIP, ExpandableTooltip.create(List.of(
+                Component.literal("Ready your tools! \\n \\n Right-click the grindstone with any tool to receive ").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY)),
+                Component.literal("Haste I ").withStyle(Style.EMPTY.withColor(ChatFormatting.GOLD)),
+                Component.literal("for 20 minutes.").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY))
+        )));
 
     }
 

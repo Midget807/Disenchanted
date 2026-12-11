@@ -85,6 +85,7 @@ public class DisenchantedItemTagProvider extends FabricTagsProvider.ItemTagsProv
 
                 .addTag(LEATHER_ARMOR)
                 .addTag(CHAINMAIL_ARMOR)
+                .addTag(IRON_ARMOR)
                 .addTag(COPPER_ARMOR)
                 .addTag(GOLDEN_ARMOR)
                 .addTag(DIAMOND_ARMOR)
@@ -218,6 +219,31 @@ public class DisenchantedItemTagProvider extends FabricTagsProvider.ItemTagsProv
                 DisenchantedItems.getResourceKey(Items.TRIDENT),
                 DisenchantedItems.getResourceKey(Items.WARPED_FUNGUS_ON_A_STICK)
         );
+
+        tag(MYTHICS).add(
+                DisenchantedItems.getResourceKey(DisenchantedItems.SCYLLA),
+                DisenchantedItems.getResourceKey(DisenchantedItems.DRACONIAN_EDGE),
+                DisenchantedItems.getResourceKey(DisenchantedItems.SKY_FRACTURE)
+        );
+
+        tag(ALL_TOOLS_AND_WEAPONS)
+                .addTag(WOODEN_TOOLS)
+                .addTag(WOODEN_WEAPONS)
+                .addTag(STONE_TOOLS)
+                .addTag(STONE_WEAPONS)
+                .addTag(COPPER_TOOLS)
+                .addTag(COPPER_WEAPONS)
+                .addTag(IRON_TOOLS)
+                .addTag(IRON_WEAPONS)
+                .addTag(GOLDEN_TOOLS)
+                .addTag(GOLDEN_WEAPONS)
+                .addTag(DIAMOND_TOOLS)
+                .addTag(DIAMOND_WEAPONS)
+                .addTag(NETHERITE_TOOLS)
+                .addTag(NETHERITE_WEAPONS)
+                .addTag(OTHER_TOOLS)
+                .addTag(MYTHICS)
+        ;
 
     }
 

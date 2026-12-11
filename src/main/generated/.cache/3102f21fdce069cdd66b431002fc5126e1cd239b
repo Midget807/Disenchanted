@@ -1,5 +1,6 @@
 // 26.3	-999999999-01-01T00:00:00	Disenchanted/Tags for minecraft:item
 35133e95f1c8fdd7a1c21afcc231fc0bffefb9a8 data/disenchanted/tags/item/advancement_disabler.json
+b83af53985b201ed53b21080c601a86b3fef81c9 data/disenchanted/tags/item/all_tools_and_weapons.json
 e6070fdc69b5ab1203b2199195d8341552d89c5f data/disenchanted/tags/item/armor_plating.json
 b7cd9e6be493e4ea71ebc878ab84a8e049d52ec5 data/disenchanted/tags/item/chainmail_armor.json
 3fa06a06f5199d32c47c428435527b7ba699854d data/disenchanted/tags/item/copper_armor.json
@@ -16,6 +17,7 @@ baa945891fb26c58a4e6cc3fd9400b1f5c5c80ff data/disenchanted/tags/item/golden_weap
 8a6d35f990a2884bd242df7bcbb6cf7fa57c19ec data/disenchanted/tags/item/iron_tools.json
 96596ef8629014b417ca73cd4d72d449769e6296 data/disenchanted/tags/item/iron_weapons.json
 9d8c5d5a827debee4c2fb518a200930d115af382 data/disenchanted/tags/item/leather_armor.json
+1751acee0b9c75c2756d91ede7ce4a39363740a1 data/disenchanted/tags/item/mythics.json
 3d38ec3f51ed53350e628f989df1cf2805086d3b data/disenchanted/tags/item/netherite_armor.json
 3b6f70a29d3599bb8bea19a79130060bae7741fb data/disenchanted/tags/item/netherite_tools.json
 bed5a18f57d0945112c5c4d217b88a533d38f3c1 data/disenchanted/tags/item/netherite_weapons.json
@@ -26,6 +28,6 @@ e475e4090cb85f8c0006e7b2f2522ac64c75f2d3 data/disenchanted/tags/item/shells.json
 5a00420ce0332d7b28ed1b1fb94b32396be1df59 data/disenchanted/tags/item/stone_tools.json
 cb64cddf754861a697cb00548480f274a747b230 data/disenchanted/tags/item/stone_weapons.json
 ece78a0091c9631d397025c2d9444834f36d86d1 data/disenchanted/tags/item/tablet_fragments.json
-acc0d2c5977786b842e332d4ee1ca3c99729feca data/disenchanted/tags/item/unbreakable.json
+81a1c03b174419d5c04d00c2c618429fc5926905 data/disenchanted/tags/item/unbreakable.json
 8fe3b2a0da50d087b26cf0aad73d4bab09759d49 data/disenchanted/tags/item/wooden_tools.json
 87f547374127c0adbdda6f1b771c03439b269440 data/disenchanted/tags/item/wooden_weapons.json

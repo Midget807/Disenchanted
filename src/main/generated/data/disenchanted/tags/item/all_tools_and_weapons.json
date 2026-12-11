@@ -1,0 +1,20 @@
+{
+  "values": [
+    "#disenchanted:wooden_tools",
+    "#disenchanted:wooden_weapons",
+    "#disenchanted:stone_tools",
+    "#disenchanted:stone_weapons",
+    "#disenchanted:copper_tools",
+    "#disenchanted:copper_weapons",
+    "#disenchanted:iron_tools",
+    "#disenchanted:iron_weapons",
+    "#disenchanted:golden_tools",
+    "#disenchanted:golden_weapons",
+    "#disenchanted:diamond_tools",
+    "#disenchanted:diamond_weapons",
+    "#disenchanted:netherite_tools",
+    "#disenchanted:netherite_weapons",
+    "#disenchanted:other_tools",
+    "#disenchanted:mythics"
+  ]
+}

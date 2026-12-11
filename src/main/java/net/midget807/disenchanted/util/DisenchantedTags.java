@@ -55,6 +55,9 @@ public class DisenchantedTags {
         public static final TagKey<Item> NETHERITE_ARMOR = createTag("netherite_armor");
 
         public static final TagKey<Item> OTHER_TOOLS = createTag("other_tools");
+        public static final TagKey<Item> MYTHICS = createTag("mythics");
+
+        public static final TagKey<Item> ALL_TOOLS_AND_WEAPONS = createTag("all_tools_and_weapons");
 
         private static TagKey<Item> createTag(String name) {
             return TagKey.create(Registries.ITEM, DisenchantedMain.id(name));
