@@ -15,6 +15,7 @@ import net.minecraft.world.entity.EquipmentSlotGroup;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TridentItem;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
@@ -109,6 +110,7 @@ public class ScyllaItem extends TridentItem {
         super.inventoryTick(itemStack, level, owner, slot);
 
         if (owner instanceof LivingEntity ownerEntity && slot == EquipmentSlot.MAINHAND) {
+
             AABB area = ownerEntity.getBoundingBox().inflate(5.0);
 
             List<LivingEntity> targets = level.getEntitiesOfClass(LivingEntity.class, area, entity -> entity != ownerEntity && entity.isInWater());

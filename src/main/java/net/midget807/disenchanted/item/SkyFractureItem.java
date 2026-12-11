@@ -1,9 +1,13 @@
 package net.midget807.disenchanted.item;
 
+import net.minecraft.client.resources.sounds.Sound;
+import net.minecraft.client.resources.sounds.SoundEventRegistration;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
@@ -12,6 +16,7 @@ import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.Enchantments;
@@ -34,35 +39,37 @@ public class SkyFractureItem extends Item {
     public void hurtEnemy(ItemStack itemStack, LivingEntity mob, LivingEntity attacker) {
         super.hurtEnemy(itemStack, mob, attacker);
 
-        UUID mob_id = mob.getUUID();
-        long present_mark_time = mob.level().getGameTime();
+        if (mob instanceof ServerPlayer target_player) {
+            target_player.getCooldowns().addCooldown(new ItemStack(Items.SHIELD), 20*8);
 
-        if (present_mark_time - marking_time.getOrDefault(mob_id, 0L) > 20*20) {
-            fracture_marks.put(mob_id, 0);
-        }
-        marking_time.put(mob_id, present_mark_time);
+            if (target_player.isBlocking()) {
+                target_player.stopUsingItem();
 
-        int mark_count = fracture_marks.getOrDefault(mob_id, 0) + 1;
+                double dx = attacker.getX() - target_player.getX();
+                double dy = attacker.getY() - target_player.getY();
+                DamageSource source = attacker.createDamageSource();
+                target_player.knockback(0.7, dx, dy, source, 0.0F);
 
-        if (mark_count >= 5) {
-            mark_count = 0;
-
-            if (mob instanceof ServerPlayer serverPlayer) {
-                for (int hotbar_slot = 0; hotbar_slot < 9; hotbar_slot++) {
-                    ItemStack stack = serverPlayer.getInventory().getItem(hotbar_slot);
-                    if (!stack.isEmpty()) {
-                        serverPlayer.getCooldowns().addCooldown(stack, 20*5);
-                    }
-                }
+                target_player.level().playSound(
+                        null,
+                        target_player.getX(),
+                        target_player.getY(),
+                        target_player.getZ(),
+                        SoundEvents.ANVIL_USE,
+                        SoundSource.MASTER,
+                        1.0F,
+                        0.6F
+                );
             }
+
         }
-        fracture_marks.put(mob_id, mark_count);
 
         if (attacker.fallDistance >= 10.0F && mob.level() instanceof ServerLevel serverLevel) {
 
             LightningBolt bolt = new LightningBolt(EntityTypes.LIGHTNING_BOLT, serverLevel);
             bolt.setPos(mob.getX(), mob.getY(), mob.getZ());
             bolt.setVisualOnly(true);
+            serverLevel.addFreshEntity(bolt);
             serverLevel.addFreshEntity(bolt);
             DamageSource source = attacker.createDamageSource();
             mob.setInvulnerableTime(0);
@@ -89,7 +96,18 @@ public class SkyFractureItem extends Item {
             ((LivingEntity) owner).addEffect(
                     new MobEffectInstance(
                             MobEffects.SPEED,
-                            20,
+                            20*3,
+                            0,
+                            false,
+                            false,
+                            true
+                    )
+
+            );
+            ((LivingEntity) owner).addEffect(
+                    new MobEffectInstance(
+                            MobEffects.GLOWING,
+                            20*1,
                             0,
                             false,
                             false,

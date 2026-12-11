@@ -28,7 +28,9 @@ import java.util.Map;
 import java.util.UUID;
 
 public class DraconianEdgeItem extends Item {
-    public DraconianEdgeItem(Properties properties){super(properties.stacksTo(1));}
+    public DraconianEdgeItem(Properties properties) {
+        super(properties.stacksTo(1));
+    }
 
     @Override
     public void hurtEnemy(ItemStack itemStack, LivingEntity mob, LivingEntity attacker) {
@@ -77,16 +79,15 @@ public class DraconianEdgeItem extends Item {
                     )
             );
 
-            // Could probs use the itemCooldown like pearls rather than gametime since thats buggy. If anything lags, the gametime will lag too.
             long trigger = level.getGameTime();
-            long last_trigger= last_Triggered.getOrDefault(owner.getUUID(), -1L);
+            long last_trigger = last_Triggered.getOrDefault(owner.getUUID(), -1L);
             boolean ability_ready = last_trigger == -1L || trigger - last_trigger >= 20 * 150;
 
             if (((LivingEntity) owner).getHealth() < 6 && ability_ready) {
                 ((LivingEntity) owner).addEffect(
                         new MobEffectInstance(
                                 MobEffects.RESISTANCE,
-                                20*10,
+                                20 * 10,
                                 2,
                                 false,
                                 true,
@@ -107,30 +108,63 @@ public class DraconianEdgeItem extends Item {
             }
         }
 
-    if (owner instanceof ServerPlayer player && slot == EquipmentSlot.MAINHAND && !player.getCooldowns().isOnCooldown(itemStack)) {
-        level.sendParticles(
-                ParticleTypes.FLAME,
-                player.getX(),
-                player.getY() + 3,
-                player.getZ(),
-                5,
-                0.1,
-                0.1,
-                0.1,
-                0.01
-        );
+        if (owner instanceof ServerPlayer && slot == EquipmentSlot.MAINHAND && charge.containsKey(owner.getUUID())) {
+
+            long elapsed = level.getGameTime() - charge.get(owner.getUUID());
+
+            if (!owner.isShiftKeyDown() || elapsed > 100) {
+                charge.remove(owner.getUUID());
+            } else {
+                int count = 2 + (int) (elapsed/10);
+                level.sendParticles(
+                        ParticleTypes.FLAME,
+                        owner.getX(),
+                        owner.getY() + 1.0,
+                        owner.getZ(),
+                        count, 0.2, 0.7, 0.2, 0.03
+                );
+                level.sendParticles(
+                        ParticleTypes.CRIT,
+                        owner.getX(),
+                        owner.getY() + 1.0,
+                        owner.getZ(),
+                        count, 0.4, 0,0.7, 0.04
+                );
+
+                if (elapsed == 1) {
+                    owner.level().playSound(
+                            null,
+                            owner.getX(),
+                            owner.getY(),
+                            owner.getZ(),
+                            SoundEvents.BLAZE_SHOOT,
+                            SoundSource.MASTER,
+                            1.2F,
+                            1.0F
+                    );
+                }
+                if (elapsed == 40) {
+                    owner.level().playSound(
+                            null,
+                            owner.getX(),
+                            owner.getY(),
+                            owner.getZ(),
+                            SoundEvents.IRON_GOLEM_REPAIR,
+                            SoundSource.MASTER,
+                            1.2F,
+                            0.8F
+                    );
+                }
+
+                if (elapsed >= 60) {
+                    charge.remove(owner.getUUID());
+                    shockwave(level, (Player) owner, itemStack);
+                }
+            }
+        }
     }
-}
 
-@Override
-public InteractionResult use(Level level, Player player, InteractionHand hand) {
-    if (!player.isShiftKeyDown()) {
-        return InteractionResult.PASS;
-    }
-
-    if (level instanceof ServerLevel serverLevel) {
-        ItemStack stack = player.getItemInHand(hand);
-
+    private void shockwave(ServerLevel serverLevel, Player player, ItemStack stack){
         AABB area = player.getBoundingBox().inflate(5.0);
         List<LivingEntity> targets = serverLevel.getEntitiesOfClass(
                 LivingEntity.class,
@@ -147,19 +181,28 @@ public InteractionResult use(Level level, Player player, InteractionHand hand) {
             target.addEffect(
                     new MobEffectInstance(
                             MobEffects.WEAKNESS,
-                            20*10,
+                            20 * 10,
                             0,
                             false,
                             true,
                             true
                     )
             );
-
             target.addEffect(
                     new MobEffectInstance(
                             MobEffects.SLOWNESS,
                             20,
                             5,
+                            false,
+                            true,
+                            true
+                    )
+            );
+            target.addEffect(
+                    new MobEffectInstance(
+                            MobEffects.GLOWING,
+                            20,
+                            0,
                             false,
                             true,
                             true
@@ -184,11 +227,23 @@ public InteractionResult use(Level level, Player player, InteractionHand hand) {
                 1.0F
         );
 
-        player.getCooldowns().addCooldown(stack, 20*90);
+        player.getCooldowns().addCooldown(stack, 20 * 90);
     }
 
-    return InteractionResult.SUCCESS;
-}
+    private  final Map<UUID, Long> charge = new HashMap<>();
+
+    @Override
+    public InteractionResult use(Level level, Player player, InteractionHand hand) {
+        if (!player.isShiftKeyDown() || hand != InteractionHand.MAIN_HAND) {
+            return InteractionResult.PASS;
+        }
+
+        if (level instanceof ServerLevel serverLevel && !charge.containsKey(player.getUUID())) {
+            charge.put(player.getUUID(), serverLevel.getGameTime());
+        }
+
+        return InteractionResult.SUCCESS;
+    }
 
     public static ItemAttributeModifiers addAttributes() {
         return ItemAttributeModifiers.builder()
