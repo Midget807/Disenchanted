@@ -98,21 +98,6 @@ public class DisenchantedAdvancementProvider extends FabricAdvancementProvider {
                 )
                 .addCriterion("has_sky_fracture", InventoryChangeTrigger.TriggerInstance.hasItems(ItemPredicate.Builder.item().of(items, DisenchantedItems.SKY_FRACTURE)))
                 .save(output, DisenchantedMain.id("mythics/sky_fracture"));
-
-        AdvancementHolder aerolite_mace = Advancement.Builder.advancement()
-                .parent(root)
-                .display(
-                        DisenchantedItems.AEROLITE_MACE,
-                        Component.translatable("advancements.disenchanted.mythics.aerolite_mace.title"),
-                        Component.translatable("advancements.disenchanted.mythics.aerolite_mace.description"),
-                        AdvancementType.CHALLENGE,
-                        true,
-                        true,
-                        false
-                )
-                .addCriterion("has_aerolite_mace", InventoryChangeTrigger.TriggerInstance.hasItems(ItemPredicate.Builder.item().of(items, DisenchantedItems.AEROLITE_MACE)))
-                .save(output, DisenchantedMain.id("mythics/aerolite_mace"));
-
     }
 
     private void generateProgressionAdvancements(HolderLookup.RegistryLookup<Item> items, HolderLookup.RegistryLookup<Block> blocks, Consumer<AdvancementHolder> output) {
@@ -214,22 +199,8 @@ public class DisenchantedAdvancementProvider extends FabricAdvancementProvider {
                 .addCriterion("get_iron_armour", InventoryChangeTrigger.TriggerInstance.hasItems(ItemPredicate.Builder.item().of(items, DisenchantedTags.Items.IRON_ARMOR)))
                 .save(output, DisenchantedMain.id("progression/improved_armour"));
 
-        AdvancementHolder volcanic_glass = Advancement.Builder.advancement()
-                .parent(decent_tools)
-                .display(
-                        Items.OBSIDIAN,
-                        Component.translatable("advancements.disenchanted.progression.volcanic_glass.title"),
-                        Component.translatable("advancements.disenchanted.progression.volcanic_glass.description"),
-                        AdvancementType.TASK,
-                        true,
-                        true,
-                        false
-                )
-                .addCriterion("get_obsidian", InventoryChangeTrigger.TriggerInstance.hasItems(ItemPredicate.Builder.item().of(items, Items.OBSIDIAN)))
-                .save(output, DisenchantedMain.id("progression/volcanic_glass"));
-
         AdvancementHolder the_underworld = Advancement.Builder.advancement()
-                .parent(volcanic_glass)
+                .parent(decent_tools)
                 .display(
                         Items.FLINT_AND_STEEL,
                         Component.translatable("advancements.disenchanted.progression.the_underworld.title"),
@@ -241,6 +212,20 @@ public class DisenchantedAdvancementProvider extends FabricAdvancementProvider {
                 )
                 .addCriterion("entered_nether", ChangeDimensionTrigger.TriggerInstance.changedDimensionTo(Level.NETHER))
                 .save(output, DisenchantedMain.id("progression/the_underworld"));
+
+        AdvancementHolder hidden_in_the_depths = Advancement.Builder.advancement()
+                .parent(the_underworld)
+                .display(
+                        Items.NETHERITE_SCRAP,
+                        Component.translatable("advancements.nether.obtain_ancient_debris.title"),
+                        Component.translatable("advancements.nether.obtain_ancient_debris.description"),
+                        AdvancementType.TASK,
+                        true,
+                        true,
+                        false
+                )
+                .addCriterion("obtained_debris",InventoryChangeTrigger.TriggerInstance.hasItems(ItemPredicate.Builder.item().of(items, Items.ANCIENT_DEBRIS)))
+                .save(output, DisenchantedMain.id("progression/hidden_in_the_depths"));
 
         AdvancementHolder overworld_tablet = Advancement.Builder.advancement()
                 .parent(improved_armour)
@@ -257,7 +242,7 @@ public class DisenchantedAdvancementProvider extends FabricAdvancementProvider {
                 .save(output, DisenchantedMain.id("progression/overworld_tablet"));
 
         AdvancementHolder underworld_tablet = Advancement.Builder.advancement()
-                .parent(the_underworld)
+                .parent(hidden_in_the_depths)
                 .display(
                         DisenchantedItems.UNDERWORLD_TABLET,
                         Component.translatable("advancements.disenchanted.progression.underworld_tablet.title"),
@@ -539,5 +524,6 @@ public class DisenchantedAdvancementProvider extends FabricAdvancementProvider {
                 )
                 .addCriterion("bullshit", InventoryChangeTrigger.TriggerInstance.hasItems(ItemPredicate.Builder.item().of(registryLookup.lookupOrThrow(Registries.ITEM), DisenchantedTags.Items.EMPTY_TAG)))
                 .save(output, Identifier.withDefaultNamespace("story/enter_the_end"));
+
     }
 }

@@ -1,5 +1,5 @@
 {
-  "parent": "disenchanted:progression/the_underworld",
+  "parent": "disenchanted:progression/hidden_in_the_depths",
   "criteria": {
     "get_underworld_tablet": {
       "conditions": {

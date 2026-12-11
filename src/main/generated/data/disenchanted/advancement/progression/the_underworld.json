@@ -1,5 +1,5 @@
 {
-  "parent": "disenchanted:progression/volcanic_glass",
+  "parent": "disenchanted:progression/decent_tools",
   "criteria": {
     "entered_nether": {
       "conditions": {

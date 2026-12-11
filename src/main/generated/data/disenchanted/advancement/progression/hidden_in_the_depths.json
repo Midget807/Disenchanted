@@ -1,0 +1,32 @@
+{
+  "parent": "disenchanted:progression/the_underworld",
+  "criteria": {
+    "obtained_debris": {
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:ancient_debris"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.nether.obtain_ancient_debris.description"
+    },
+    "icon": {
+      "id": "minecraft:netherite_scrap"
+    },
+    "title": {
+      "translate": "advancements.nether.obtain_ancient_debris.title"
+    }
+  },
+  "requirements": [
+    [
+      "obtained_debris"
+    ]
+  ],
+  "sends_telemetry_event": true
+}
