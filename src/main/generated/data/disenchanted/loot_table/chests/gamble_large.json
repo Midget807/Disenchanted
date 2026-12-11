@@ -14,17 +14,9 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:spire_armor_trim_smithing_template"
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:tide_armor_trim_smithing_template"
         }
       ],
       "modifier": [
-        {
-          "type": "minecraft:set_count",
-          "count": 2
-        },
         {
           "type": "minecraft:set_count",
           "count": 2

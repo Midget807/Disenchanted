@@ -52,7 +52,7 @@ public class DisenchantedSimpleLootTableProvider extends SimpleFabricLootTableSu
                         .add(LootItem.lootTableItem(Items.SILENCE_ARMOR_TRIM_SMITHING_TEMPLATE).setWeight(1)).apply(SetItemCountFunction.setCount(ContextIntProviders.exactly(2)))
                         .add(LootItem.lootTableItem(Items.EYE_ARMOR_TRIM_SMITHING_TEMPLATE).setWeight(1)).apply(SetItemCountFunction.setCount(ContextIntProviders.exactly(2)))
                         .add(LootItem.lootTableItem(Items.SPIRE_ARMOR_TRIM_SMITHING_TEMPLATE).setWeight(1)).apply(SetItemCountFunction.setCount(ContextIntProviders.exactly(2)))
-                        .add(LootItem.lootTableItem(Items.TIDE_ARMOR_TRIM_SMITHING_TEMPLATE).setWeight(1)).apply(SetItemCountFunction.setCount(ContextIntProviders.exactly(2)))
+                        //.add(LootItem.lootTableItem(Items.TIDE_ARMOR_TRIM_SMITHING_TEMPLATE).setWeight(1)).apply(SetItemCountFunction.setCount(ContextIntProviders.exactly(2)))
                 ));
     }
 
