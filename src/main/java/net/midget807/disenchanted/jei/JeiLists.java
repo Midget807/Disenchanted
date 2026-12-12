@@ -1,5 +1,6 @@
 package net.midget807.disenchanted.jei;
 
+import net.midget807.disenchanted.registry.DisenchantedItems;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 
@@ -11,6 +12,7 @@ public class JeiLists {
 
     public static List<Item> getHiddenItems() {
         hiddenItems.add(Items.NETHERITE_UPGRADE_SMITHING_TEMPLATE);
+        hiddenItems.add(DisenchantedItems.DEBUGGER);
 
         return hiddenItems;
     }

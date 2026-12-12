@@ -1,5 +1,6 @@
 package net.midget807.disenchanted.util;
 
+import net.midget807.disenchanted.DisenchantedMain;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.chat.Style;
@@ -47,7 +48,7 @@ public class DisenchantedTextUtil {
      *
      * @see #getWrappedText(List text)
      * */
-    public static List<MutableComponent> getWrappedText(MutableComponent text) {
+    public static List<MutableComponent> getWrappedText(Component text) {
         List<MutableComponent> lines = new ArrayList<>();
         List<MutableComponent> words = new ArrayList<>();
 
@@ -102,11 +103,147 @@ public class DisenchantedTextUtil {
      *     "It even allows empty lines!!"
      * </pre></blockquote>
      *
-     * @see #getWrappedText(MutableComponent text)
+     * @see #getWrappedText(Component text)
      * */
     public static List<MutableComponent> getWrappedText(List<MutableComponent> text) {
         MutableComponent fullText = Component.empty();
         text.forEach(fullText::append);
         return getWrappedText(fullText);
+    }
+
+
+    public static List<MutableComponent> createColorLerpedText(List<MutableComponent> text, int startColor, int endColor) {
+        List<MutableComponent> wrappedText = getWrappedText(text);
+        String rawFullText = "";
+        for (MutableComponent line : wrappedText) {
+            if (line.getString().isEmpty() || line.getString().isBlank()) {
+                rawFullText = rawFullText.concat(" ");
+            } else {
+                rawFullText = rawFullText.concat(line.getString());
+            }
+        }
+        int totalCharLength = rawFullText.length();
+        float[] startRGB = DisenchantedUtil.convertHexToColor(startColor);
+        float[] endRGB = DisenchantedUtil.convertHexToColor(endColor);
+        float[] deltaRGB = new float[]{
+                endRGB[0] - startRGB[0],
+                endRGB[1] - startRGB[1],
+                endRGB[2] - startRGB[2],
+        };
+        float[] stepRGB = new float[]{
+                deltaRGB[0] / totalCharLength,
+                deltaRGB[1] / totalCharLength,
+                deltaRGB[2] / totalCharLength,
+        };
+        float[] colorRGB = new float[] {
+                startRGB[0],
+                startRGB[1],
+                startRGB[2],
+        };
+        int color = DisenchantedUtil.convertColorToHex(startRGB[0], startRGB[1], startRGB[2]);
+
+        // Holds all the colored lines.
+        List<MutableComponent> coloredLines = new ArrayList<>();
+        MutableComponent coloredLine = Component.empty();
+        for (MutableComponent line : wrappedText) {
+            List<Component> siblings = line.getSiblings();
+
+            // Holds the colored siblings for a line.
+            List<MutableComponent> coloredSiblings = new ArrayList<>();
+            MutableComponent coloredSibling = Component.empty();
+            for (Component sibling : siblings) {
+                // Collects the characters in a sibling.
+                Style siblingStyle = sibling.getStyle();
+                List<String> siblingChars = new ArrayList<>();
+                Matcher matcher = Pattern.compile("\\S\\s*").matcher(sibling.getString());
+                while (matcher.find()) {
+                    siblingChars.add(matcher.group());
+                }
+
+                // Holds the colored characters for a sibling within a line.
+                List<MutableComponent> coloredSiblingChars = new ArrayList<>();
+                for (String siblingChar : siblingChars) {
+                    // Color a character
+                    Style style = siblingStyle.withColor(color);
+                    MutableComponent charComponent = Component.literal(siblingChar).withStyle(style);
+                    coloredSiblingChars.add(charComponent);
+
+                    // Updates color for next character.
+                    colorRGB = new float[]{
+                            colorRGB[0] + stepRGB[0],
+                            colorRGB[1] + stepRGB[1],
+                            colorRGB[2] + stepRGB[2],
+                    };
+                    color = DisenchantedUtil.convertColorToHex(colorRGB[0], colorRGB[1], colorRGB[2]);
+                }
+
+                coloredSiblingChars.forEach(coloredSibling::append);
+                coloredSiblings.add(coloredSibling);
+            }
+
+            coloredSiblings.forEach(coloredLine::append);
+            coloredLines.add(coloredLine);
+        }
+
+        return wrappedText;
+    }
+    public static MutableComponent createColorLerpedTextSingleton(List<MutableComponent> text, int startColor, int endColor) {
+        List<MutableComponent> colorLerped = createColorLerpedText(text, startColor, endColor);
+        MutableComponent merged = Component.empty();
+        colorLerped.forEach(merged::append);
+        return merged;
+    }
+
+    public static List<MutableComponent> createColorLerped(List<MutableComponent> listText, int startColor, int endColor) {
+        List<MutableComponent> coloredCharacters = new ArrayList<>();
+
+        MutableComponent text = Component.empty();
+        listText.forEach(text::append);
+        String usableText = text.getString().replaceAll("\\\\n", "");
+        // total color change
+        int totalCharLength = usableText.length();
+        DisenchantedMain.LOGGER.info("usableText length: {}", totalCharLength);
+
+        // Color lerping
+        float[] startRGB = DisenchantedUtil.convertHexToColor(startColor);
+        float[] endRGB = DisenchantedUtil.convertHexToColor(endColor);
+        float[] deltaRGB = new float[]{
+                endRGB[0] - startRGB[0],
+                endRGB[1] - startRGB[1],
+                endRGB[2] - startRGB[2],
+        };
+        float[] stepRGB = new float[]{
+                deltaRGB[0] / totalCharLength,
+                deltaRGB[1] / totalCharLength,
+                deltaRGB[2] / totalCharLength,
+        };
+        float[] colorRGB = new float[] {
+                startRGB[0],
+                startRGB[1],
+                startRGB[2],
+        };
+        int color = DisenchantedUtil.convertColorToHex(startRGB[0], startRGB[1], startRGB[2]);
+
+        for (Component sibling : text.getSiblings()) {
+            Style siblingStyle = sibling.getStyle();
+            String siblingText = sibling.getString();
+            List<String> siblingCharacters = new ArrayList<>();
+            Matcher matcher = Pattern.compile("\\\\\\\\n\\\\s*|[^\\\\s]\\\\s*").matcher(siblingText);
+            while (matcher.find()) {
+                siblingCharacters.add(matcher.group());
+            }
+            for (String character : siblingCharacters) {
+                if (character.contains("\\\\n")) continue;
+                coloredCharacters.add(Component.literal(character).withStyle(siblingStyle.withColor(color)));
+
+                colorRGB = new float[]{
+                        colorRGB[0] + stepRGB[0],
+                        colorRGB[1] + stepRGB[1],
+                        colorRGB[2] + stepRGB[2],
+                };
+                color = DisenchantedUtil.convertColorToHex(colorRGB[0], colorRGB[1], colorRGB[2]);
+            }
+        }
+        return coloredCharacters;
     }
 }

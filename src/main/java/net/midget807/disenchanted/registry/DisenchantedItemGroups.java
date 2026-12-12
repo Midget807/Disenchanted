@@ -46,5 +46,9 @@ public class DisenchantedItemGroups {
                     AEROLITE_MACE
             );
         });
+
+        CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.OP_BLOCKS).register(output -> {
+            output.accept(DEBUGGER);
+        });
     }
 }

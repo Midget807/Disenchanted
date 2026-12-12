@@ -10,6 +10,7 @@ import net.minecraft.client.data.models.model.ModelLocationUtils;
 import net.minecraft.client.data.models.model.ModelTemplates;
 import net.minecraft.client.renderer.item.ItemModel;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Items;
 
 public class DisenchantedModelProvider extends FabricModelProvider {
     public DisenchantedModelProvider(FabricPackOutput output) {
@@ -23,6 +24,7 @@ public class DisenchantedModelProvider extends FabricModelProvider {
 
     @Override
     public void generateItemModels(ItemModelGenerators itemModelGenerators) {
+        itemModelGenerators.createFlatItemModel(DisenchantedItems.DEBUGGER, Items.STICK, ModelTemplates.FLAT_HANDHELD_ITEM);
 
         itemModelGenerators.generateFlatItem(DisenchantedItems.HARVEST_TABLET_FRAGMENT, ModelTemplates.FLAT_ITEM);
         itemModelGenerators.generateFlatItem(DisenchantedItems.VAULT_TABLET_FRAGMENT, ModelTemplates.FLAT_ITEM);

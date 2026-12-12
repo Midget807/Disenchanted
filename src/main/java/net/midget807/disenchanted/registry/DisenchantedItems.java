@@ -2,14 +2,7 @@ package net.midget807.disenchanted.registry;
 
 import net.midget807.disenchanted.DisenchantedMain;
 import net.midget807.disenchanted.datagen.DisenchantedDamageTypeTagProvider;
-import net.midget807.disenchanted.item.AbyssopalegicShardItem;
-import net.midget807.disenchanted.item.AerialiteShardItem;
-import net.midget807.disenchanted.item.CustomSmithingTemplates;
-import net.midget807.disenchanted.item.DraconianEdgeItem;
-import net.midget807.disenchanted.item.FracturedShardItem;
-import net.midget807.disenchanted.item.InfernalShardItem;
-import net.midget807.disenchanted.item.ScyllaItem;
-import net.midget807.disenchanted.item.SkyFractureItem;
+import net.midget807.disenchanted.item.*;
 import net.minecraft.core.Registry;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -26,6 +19,13 @@ import java.util.function.Function;
 
 public class DisenchantedItems {
     public static final Map<Identifier, Item> ITEMS = new HashMap<>();
+
+    public static final Item DEBUGGER = register("debugger", properties ->
+            new DebuggerItem(properties
+                    .stacksTo(1)
+                    .fireResistant()
+            )
+    );
 
     public static final Item OVERWORLD_TABLET = register("overworld_tablet", CustomSmithingTemplates::createDiamondUpgradeTemple);
     public static final Item UNDERWORLD_TABLET = register("underworld_tablet", CustomSmithingTemplates::createNetheriteUpgradeTemplate);
