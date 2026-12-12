@@ -3,7 +3,9 @@ package net.midget807.disenchanted.item;
 import net.midget807.disenchanted.registry.DisenchantedItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionResult;
@@ -16,6 +18,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.phys.AABB;
 
 public class FracturedShardItem extends Item {
     public FracturedShardItem(Properties properties) {
@@ -33,88 +36,119 @@ public class FracturedShardItem extends Item {
         if (level.getBlockState(pos).is(Blocks.REINFORCED_DEEPSLATE)) {
             if (level instanceof ServerLevel serverLevel) {
 
-                ItemStack dropStack = new ItemStack(DisenchantedItems.SKY_FRACTURE);
+                if (RitualManager.isClaimed(ShardType.FRACTURED.id())) {
+                    if (player != null) {
+                        player.sendSystemMessage(
+                                Component.literal("The Heavens Remain Silent, It's Power Already Manifested."));
+                    }
+                    return InteractionResult.FAIL;
+                }
 
-                ItemEntity itemEntity = new ItemEntity(
-                        serverLevel,
-                        pos.getX() + 0.5,
-                        pos.getY() + 1.5,
-                        pos.getZ() + 0.5,
-                        dropStack
+                RitualManager.start(serverLevel, pos, ShardType.FRACTURED);
+
+                serverLevel.playSound(
+                        null,
+                        pos,
+                        SoundEvents.TRIDENT_THUNDER.value(),
+                        SoundSource.MASTER,
+                        1.0F,
+                        0.9F
                 );
-
-                serverLevel.addFreshEntity(itemEntity);
-
                 serverLevel.playSound(
                         null,
                         pos,
                         SoundEvents.END_PORTAL_SPAWN,
                         SoundSource.MASTER,
-                        1.0F,
+                        0.25F,
                         0.8F
                 );
 
-                serverLevel.playSound(
-                        null,
-                        pos,
-                        SoundEvents.TOTEM_USE,
-                        SoundSource.MASTER,
-                        1.0F,
-                        0.5F
-                );
-
-                serverLevel.sendParticles(
-                        ParticleTypes.SOUL,
-                        pos.getX() + 0.5,
-                        pos.getY() + 3.0,
-                        pos.getZ() + 0.5,
-                        75,
-                        0.5,
-                        1,
-                        0.5,
-                        0.05
-                );
-
-                serverLevel.sendParticles(
-                        ParticleTypes.SOUL_FIRE_FLAME,
-                        pos.getX() + 0.5,
-                        pos.getY() + 3.0,
-                        pos.getZ() + 0.5,
-                        250,
-                        0.5,
-                        1,
-                        0.5,
-                        0.05
-                );
-
-                serverLevel.sendParticles(
-                        ParticleTypes.ENCHANT,
-                        pos.getX() + 0.5,
-                        pos.getY() + 3.0,
-                        pos.getZ() + 0.5,
-                        350,
-                        1,
-                        1.5,
-                        1,
-                        0.05
-                );
-
-                if (player !=null) {
-                    player.addEffect(new MobEffectInstance(
-                                    MobEffects.GLOWING,
-                                    20*600,
-                                    0,
-                                    false,
-                                    true,
-                                    true
-                            )
-
-                    );
+                if (player != null) {
+                    player.sendSystemMessage(Component.literal("The Heavens Tremble..."));
                 }
-                itemStack.shrink((1));
+
+                itemStack.shrink(1);
             }
             return InteractionResult.SUCCESS;
         }
         return InteractionResult.PASS;
     }
+
+
+    public static void finishRitual(ServerLevel serverLevel, BlockPos pos) {
+
+        ItemStack dropStack = new ItemStack(DisenchantedItems.SKY_FRACTURE);
+
+        ItemEntity itemEntity = new ItemEntity(
+                serverLevel,
+                pos.getX() + 0.5,
+                pos.getY() + 1.5,
+                pos.getZ() + 0.5,
+                dropStack
+        );
+
+        serverLevel.addFreshEntity(itemEntity);
+
+        serverLevel.playSound(
+                null,
+                pos,
+                SoundEvents.END_PORTAL_SPAWN,
+                SoundSource.MASTER,
+                1.0F,
+                0.8F
+        );
+
+        serverLevel.playSound(
+                null,
+                pos,
+                SoundEvents.TOTEM_USE,
+                SoundSource.MASTER,
+                1.0F,
+                0.5F
+        );
+
+        serverLevel.sendParticles(
+                ParticleTypes.SOUL,
+                pos.getX() + 0.5,
+                pos.getY() + 3.0,
+                pos.getZ() + 0.5,
+                40,
+                0.5,
+                1,
+                0.5,
+                0.03
+        );
+
+        serverLevel.sendParticles(
+                ParticleTypes.SOUL_FIRE_FLAME,
+                pos.getX() + 0.5,
+                pos.getY() + 3.0,
+                pos.getZ() + 0.5,
+                50,
+                0.5,
+                1,
+                0.5,
+                0.03
+        );
+
+        serverLevel.sendParticles(
+                ParticleTypes.ENCHANT,
+                pos.getX() + 0.5,
+                pos.getY() + 3.0,
+                pos.getZ() + 0.5,
+                75,
+                3,
+                1,
+                3,
+                0.07
+        );
+
+        for (ServerPlayer nearby : serverLevel.getEntitiesOfClass(ServerPlayer.class,
+                new AABB(pos).inflate(16.0))) {
+            nearby.addEffect(new MobEffectInstance(MobEffects.GLOWING, 20 * 600, 0, false, true, true));
+        }
+
+    }
 }
+
+

@@ -11,6 +11,7 @@ import net.minecraft.advancements.AdvancementType;
 import net.minecraft.advancements.predicates.ItemPredicate;
 import net.minecraft.advancements.triggers.ChangeDimensionTrigger;
 import net.minecraft.advancements.triggers.InventoryChangeTrigger;
+import net.minecraft.client.Minecraft;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
@@ -50,11 +51,11 @@ public class DisenchantedAdvancementProvider extends FabricAdvancementProvider {
                         Component.translatable("advancements.disenchanted.mythics.root.description"),
                         DisenchantedMain.id("gui/advancements/background/mythics"),
                         AdvancementType.TASK,
-                        true,
+                        false,
                         false,
                         false
                 )
-                .addCriterion("has_affinity", InventoryChangeTrigger.TriggerInstance.hasItems(ItemPredicate.Builder.item().of(items, DisenchantedItems.CRYSTALLISED_AFFINITY)))
+                .addCriterion("has_crafting_table", InventoryChangeTrigger.TriggerInstance.hasItems(ItemPredicate.Builder.item().of(items, Items.CRAFTING_TABLE)))
                 .save(output, DisenchantedMain.id("mythics/root"));
 
         AdvancementHolder draconian_edge = Advancement.Builder.advancement()

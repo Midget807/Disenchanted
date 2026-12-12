@@ -84,6 +84,16 @@ public class SkyFractureItem extends Item {
                             true
                     )
             );
+            attacker.addEffect(
+                    new MobEffectInstance(
+                            MobEffects.SLOW_FALLING,
+                            20,
+                            0,
+                            false,
+                            true,
+                            true
+                    )
+            );
         }
 
     }
@@ -97,17 +107,6 @@ public class SkyFractureItem extends Item {
                     new MobEffectInstance(
                             MobEffects.SPEED,
                             20*3,
-                            0,
-                            false,
-                            false,
-                            true
-                    )
-
-            );
-            ((LivingEntity) owner).addEffect(
-                    new MobEffectInstance(
-                            MobEffects.GLOWING,
-                            20*1,
                             0,
                             false,
                             false,

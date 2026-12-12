@@ -12,6 +12,7 @@ import net.minecraft.network.chat.Style;
 import net.minecraft.util.Unit;
 import net.minecraft.world.item.Rarity;
 
+import javax.xml.crypto.Data;
 import java.util.List;
 
 public class DisenchantedItemComponentListener {
@@ -32,7 +33,6 @@ public class DisenchantedItemComponentListener {
             context.modify(DisenchantedItems.INFERNAL_SHARD, builder -> modifyInfernalShard(builder));
             context.modify(DisenchantedItems.FRACTURED_SHARD, builder -> modifyFracturedShard(builder));
             context.modify(DisenchantedItems.AERIALITE_SHARD, builder -> modifyAerialiteShard(builder));
-            context.modify(DisenchantedItems.CRYSTALLISED_AFFINITY, builder -> modifyCrystallisedAffinity(builder));
 
 
         });
@@ -122,6 +122,21 @@ public class DisenchantedItemComponentListener {
 
     private static void modifyFirebirb(DataComponentMap.Builder builder) {
 
+        builder.set(DataComponents.ITEM_NAME, Component.empty()
+                .append(Component.literal("D").withColor(0xAA0000))
+                .append(Component.literal("r").withColor(0xC31505))
+                .append(Component.literal("a").withColor(0xC82A0A))
+                .append(Component.literal("c").withColor(0xCE3F0F))
+                .append(Component.literal("o").withColor(0xD35415))
+                .append(Component.literal("n").withColor(0xD8691A))
+                .append(Component.literal("i").withColor(0xDE7F1F))
+                .append(Component.literal("a").withColor(0xE39424))
+                .append(Component.literal("n ").withColor(0xE8A92A))
+                .append(Component.literal("E").withColor(0xEEBE2F))
+                .append(Component.literal("d").withColor(0xF3D334))
+                .append(Component.literal("g").withColor(0xF8E839))
+                .append(Component.literal("e").withColor(0xFFFF55))
+        );
         builder.set(DataComponents.RARITY, Rarity.EPIC);
         builder.set(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true);
         builder.set(DataComponents.UNBREAKABLE, Unit.INSTANCE);
@@ -195,6 +210,18 @@ public class DisenchantedItemComponentListener {
 
     private static void modifyDigdag(DataComponentMap.Builder builder) {
 
+        builder.set(DataComponents.ITEM_NAME, Component.empty()
+                .append(Component.literal("S").withColor(0x00AA00))
+                .append(Component.literal("c").withColor(0x07C51C))
+                .append(Component.literal("y").withColor(0x0ECC38))
+                .append(Component.literal("l").withColor(0x15D354))
+                .append(Component.literal("l").withColor(0x1CDA70))
+                .append(Component.literal("a ").withColor(0x23E18D))
+                .append(Component.literal("F").withColor(0x2AE8A9))
+                .append(Component.literal("a").withColor(0x31EFC5))
+                .append(Component.literal("n").withColor(0x38F6E1))
+                .append(Component.literal("g").withColor(0x55FFFF))
+        );
         builder.set(DataComponents.RARITY, Rarity.EPIC);
         builder.set(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true);
         builder.set(DataComponents.UNBREAKABLE, Unit.INSTANCE);
@@ -268,9 +295,79 @@ public class DisenchantedItemComponentListener {
 
     private static void modifySkyFracture(DataComponentMap.Builder builder) {
 
+        builder.set(DataComponents.ITEM_NAME, Component.empty()
+                .append(Component.literal("S").withColor(0x0000AA))
+                .append(Component.literal("k").withColor(0x0619C4))
+                .append(Component.literal("y ").withColor(0x0C32CA))
+                .append(Component.literal("F").withColor(0x124CD1))
+                .append(Component.literal("r").withColor(0x1965D7))
+                .append(Component.literal("a").withColor(0x1F7FDE))
+                .append(Component.literal("c").withColor(0x2598E4))
+                .append(Component.literal("t").withColor(0x2CB1EA))
+                .append(Component.literal("u").withColor(0x32CBF1))
+                .append(Component.literal("r").withColor(0x38E4F7))
+                .append(Component.literal("e").withColor(0x55FFFF))
+        );
         builder.set(DataComponents.RARITY, Rarity.EPIC);
         builder.set(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true);
         builder.set(DataComponents.UNBREAKABLE, Unit.INSTANCE);
+        builder.set(DisenchantedDataComponents.EXPANDABLE_TOOLTIP, ExpandableTooltip.create(List.of(
+                Component.literal("『").withColor(0x5555FF),
+                Component.literal("S").withColor(0x3F45FE),
+                Component.literal("p").withColor(0x3F4BFE),
+                Component.literal("l").withColor(0x3F52FE),
+                Component.literal("i").withColor(0x3F58FE),
+                Component.literal("t").withColor(0x3F5EFE),
+                Component.literal("t").withColor(0x3F65FE),
+                Component.literal("i").withColor(0x3F6BFE),
+                Component.literal("n").withColor(0x3F71FE),
+                Component.literal("g ").withColor(0x3E78FE),
+                Component.literal("T").withColor(0x3F7EFE),
+                Component.literal("h").withColor(0x3F85FD),
+                Component.literal("u").withColor(0x3F8BFE),
+                Component.literal("n").withColor(0x3F91FE),
+                Component.literal("d").withColor(0x3F98FE),
+                Component.literal("e").withColor(0x3F9EFE),
+                Component.literal("r").withColor(0x3FA4FE),
+                Component.literal(", ").withColor(0x3FABFE),
+                Component.literal("S").withColor(0x3FB1FE),
+                Component.literal("h").withColor(0x3FB7FE),
+                Component.literal("a").withColor(0x3FBEFE),
+                Component.literal("t").withColor(0x3FC4FE),
+                Component.literal("t").withColor(0x3FCBFE),
+                Component.literal("e").withColor(0x3FD1FE),
+                Component.literal("r").withColor(0x3FD7FE),
+                Component.literal("e").withColor(0x3FDEFE),
+                Component.literal("d ").withColor(0x3FE4FE),
+                Component.literal("S").withColor(0x3FEAFE),
+                Component.literal("k").withColor(0x3FF1FE),
+                Component.literal("y").withColor(0x3FF7FE),
+                Component.literal("』 \\n \\n").withColor(0x55FFFF),
+                Component.literal("E").withColor(0x55FF55),
+                Component.literal("n").withColor(0x3FFE4A),
+                Component.literal("c").withColor(0x3FFE55),
+                Component.literal("h").withColor(0x3FFE60),
+                Component.literal("a").withColor(0x3FFE6B),
+                Component.literal("n").withColor(0x3FFE77),
+                Component.literal("t").withColor(0x3FFE82),
+                Component.literal("e").withColor(0x3FFE8D),
+                Component.literal("d ").withColor(0x3FFE98),
+                Component.literal("w").withColor(0x3FFEA4),
+                Component.literal("i").withColor(0x3FFEAF),
+                Component.literal("t").withColor(0x3FFEBA),
+                Component.literal("h ").withColor(0x3FFEC5),
+                Component.literal("L").withColor(0x3FFED1),
+                Component.literal("u").withColor(0x3FFEDC),
+                Component.literal("n").withColor(0x3FFEE7),
+                Component.literal("g").withColor(0x3FFEF2),
+                Component.literal("e \\n \\n").withColor(0x55FFFF),
+                Component.literal("Skyfall \\n").withColor(0x55FFFF),
+                Component.literal("Falling 10 Blocks Then Hitting an Entity Strikes Them With Lightning and Briefly Stuns Them. \\n \\n").withColor(0xFFFFFF),
+                Component.literal("Heaven Piercer \\n").withColor(0x55FFFF),
+                Component.literal("Disables Shields for 8s. \\n \\n").withColor(0xFFFFFF),
+                Component.literal("Stormstrde \\n").withColor(0x55FFFF),
+                Component.literal("Provides Innate Speed. \\n \\n").withColor(0xFFFFFF)
+        )));
 
     }
 
@@ -279,7 +376,7 @@ public class DisenchantedItemComponentListener {
         builder.set(DataComponents.RARITY, Rarity.RARE);
         builder.set(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true);
         builder.set(DisenchantedDataComponents.EXPANDABLE_TOOLTIP, ExpandableTooltip.create(List.of(
-                Component.translatable("item.disenchanted.lore.abyssopalegic_shard").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY).withItalic(true))
+                Component.translatable("item.disenchanted.lore.abyssopalegic_shard").withStyle(Style.EMPTY.withColor(ChatFormatting.GOLD).withItalic(false))
         )));
 
     }
@@ -289,7 +386,7 @@ public class DisenchantedItemComponentListener {
         builder.set(DataComponents.RARITY, Rarity.RARE);
         builder.set(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true);
         builder.set(DisenchantedDataComponents.EXPANDABLE_TOOLTIP, ExpandableTooltip.create(List.of(
-                Component.translatable("item.disenchanted.lore.infernal_shard").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY).withItalic(true))
+                Component.translatable("item.disenchanted.lore.infernal_shard").withStyle(Style.EMPTY.withColor(ChatFormatting.GOLD).withItalic(false))
         )));
 
     }
@@ -299,7 +396,7 @@ public class DisenchantedItemComponentListener {
         builder.set(DataComponents.RARITY, Rarity.RARE);
         builder.set(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true);
         builder.set(DisenchantedDataComponents.EXPANDABLE_TOOLTIP, ExpandableTooltip.create(List.of(
-                Component.translatable("item.disenchanted.lore.fractured_shard").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY).withItalic(true))
+                Component.translatable("item.disenchanted.lore.fractured_shard").withStyle(Style.EMPTY.withColor(ChatFormatting.GOLD).withItalic(false))
         )));
 
     }
