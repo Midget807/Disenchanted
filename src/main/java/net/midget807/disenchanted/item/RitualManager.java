@@ -19,9 +19,11 @@ import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.game.ClientboundSetEntityMotionPacket;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.server.permissions.PermissionLevel;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityTypes;
@@ -33,7 +35,7 @@ import net.minecraft.world.phys.Vec3;
 public class RitualManager {
     public static final long RITUAL_TICKS = 20*15*60;
 
-    private record Ritual(String id, String dimension, BlockPos pos, long endTick) {
+    public record Ritual(String id, String dimension, BlockPos pos, long endTick) {
     }
 
     private record Claim(String player, String time) {
@@ -42,7 +44,7 @@ public class RitualManager {
     private static final DateTimeFormatter TIME_FORMAT = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss z");
 
     private static final Map<String, Claim> CLAIMED = new HashMap<>();
-    private static final List<Ritual> ACTIVE = new ArrayList<>();
+    public static final List<Ritual> ACTIVE = new ArrayList<>();
     private static final Map<BlockPos, UUID> TIMER_STANDS = new HashMap<>();
 
     public static boolean isClaimed(String id) {
@@ -54,8 +56,9 @@ public class RitualManager {
     private static final LocalTime WINDOW_END = LocalTime.of(22, 0);
 
     public static boolean isRitualTime() {
-        LocalTime now = ZonedDateTime.now(RITUAL_ZONE).toLocalTime();
-        return !now.isBefore(WINDOW_START) && now.isBefore(WINDOW_END);
+        return true;
+        /*LocalTime now = ZonedDateTime.now(RITUAL_ZONE).toLocalTime();
+        return !now.isBefore(WINDOW_START) && now.isBefore(WINDOW_END);*/
     }
 
     private record Announcement(String dimension, long tick, String message) {
@@ -216,6 +219,36 @@ public class RitualManager {
         for (ServerPlayer p : server.getPlayerList().getPlayers()) {
             p.sendSystemMessage(message);
         }
+
+    }
+
+    public static void reset(MinecraftServer server, ServerLevel level, Ritual ritual) {
+        removeTimerText(level, ritual.pos());
+
+        if (!ACTIVE.isEmpty()) {
+            ACTIVE.removeIf(ritual1 -> ritual1.id.equals(ritual.id));
+        }
+        if (!CLAIMED.isEmpty()) {
+            CLAIMED.keySet().removeIf(string -> string.equals(ritual.id));
+        }
+
+        save(server);
+
+    }
+
+    public static void resetAll(MinecraftServer server, ServerLevel level) {
+        TIMER_STANDS.forEach((blockPos, uuid) -> {
+            Entity entity = level.getEntity(uuid);
+            if (entity != null) {
+                entity.discard();
+            }
+        });
+        TIMER_STANDS.clear();
+        CLAIMED.clear();
+        ACTIVE.clear();
+
+        save(server);
+
     }
 
     private static Path file(MinecraftServer server) {

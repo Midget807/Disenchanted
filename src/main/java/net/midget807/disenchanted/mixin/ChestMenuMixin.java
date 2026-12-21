@@ -29,7 +29,7 @@ public abstract class ChestMenuMixin extends AbstractContainerMenu {
 
     @Inject(method = "quickMoveStack", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/item/ItemStack;copy()Lnet/minecraft/world/item/ItemStack;"), cancellable = true)
     public void disenchanted$preventEnderChesting(Player player, int slotIndex, CallbackInfoReturnable<ItemStack> cir, @Local(name = "clicked") ItemStack clicked) {
-        if (clicked.is(DisenchantedTags.Items.NO_ENDERCHEST) && this.container instanceof PlayerEnderChestContainer) {
+        if (clicked.is(DisenchantedTags.Items.NO_ENDERCHEST)) {
             cir.setReturnValue(ItemStack.EMPTY);
         }
     }

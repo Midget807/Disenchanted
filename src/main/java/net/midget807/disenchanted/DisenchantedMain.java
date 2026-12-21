@@ -43,6 +43,7 @@ public class DisenchantedMain implements ModInitializer {
 		DisenchantedParticles.registerModParticles();
 		DisenchantedSounds.registerModSounds();
 		DisenchantedNetworking.registerModNetworkingServerside();
+		DisenchantedCommands.registerModCommands();
 
 		DefaultItemComponentListener.execute();
 		DisenchantedItemComponentListener.execute();

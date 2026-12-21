@@ -228,14 +228,15 @@ public class TripleShotContents implements ContainerComponent<TripleShotContents
                 return 0;
             }
 
+            int stackIndex = this.findStackIndex(itemsToAdd);
+
             Fraction itemWeight = maybeItemWeight.getOrThrow();
-            int amountToAdd = Math.min(itemsToAdd.getCount(), this.getMaxAmountToAdd(itemWeight));
+            int amountToAdd = Math.min(this.nestCounts(itemsToAdd, stackIndex), this.getMaxAmountToAdd(itemWeight));
             if (amountToAdd == 0) {
                 return 0;
             }
 
             this.weight = this.weight.add(getStackedWeight(itemWeight, amountToAdd));
-            int stackIndex = this.findStackIndex(itemsToAdd);
             if (stackIndex != -1) {
                 ItemStack removedStack = this.items.remove(stackIndex);
                 ItemStack mergedStack = removedStack.copyWithCount(removedStack.getCount() + amountToAdd);
@@ -246,6 +247,13 @@ public class TripleShotContents implements ContainerComponent<TripleShotContents
             }
 
             return amountToAdd;
+        }
+
+        public int nestCounts(ItemStack itemsToAdd, int stackIndex) {
+            if (stackIndex == -1) return itemsToAdd.getCount();
+            ItemStack contentStack = this.items.get(stackIndex);
+            int contentStackRemaining = contentStack.getMaxStackSize() - contentStack.getCount();
+            return Math.min(contentStackRemaining, itemsToAdd.getCount());
         }
 
         public int tryTransfer(final Slot slot, final Player player) {
