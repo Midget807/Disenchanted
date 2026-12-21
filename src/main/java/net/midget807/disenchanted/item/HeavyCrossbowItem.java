@@ -2,16 +2,28 @@ package net.midget807.disenchanted.item;
 
 import com.mojang.serialization.DataResult;
 import net.midget807.disenchanted.component.TripleShotContents;
+import net.midget807.disenchanted.component.TripleShotProjectiles;
 import net.midget807.disenchanted.component.TripleShotTooltip;
+import net.midget807.disenchanted.mixin.CrossbowItemMixin;
+import net.midget807.disenchanted.mixin.accessor.CrossbowItemAccessor;
+import net.midget807.disenchanted.registry.DisenchantedDataComponents;
+import net.midget807.disenchanted.util.injector.TripleShotInjector;
+import net.minecraft.advancements.triggers.CriteriaTriggers;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.stats.Stats;
 import net.minecraft.util.ARGB;
 import net.minecraft.util.Mth;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.SlotAccess;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ClickAction;
 import net.minecraft.world.inventory.Slot;
@@ -22,9 +34,12 @@ import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.ItemUtils;
 import net.minecraft.world.item.component.ChargedProjectiles;
 import net.minecraft.world.item.component.TooltipDisplay;
+import net.minecraft.world.item.enchantment.EnchantmentHelper;
+import net.minecraft.world.level.Level;
 import org.apache.commons.lang3.math.Fraction;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
@@ -36,6 +51,70 @@ public class HeavyCrossbowItem extends CrossbowItem {
     }
 
     // Loading and Shooting Override
+
+
+    @Override
+    public InteractionResult use(Level level, Player player, InteractionHand hand) {
+        ItemStack itemStack = player.getItemInHand(hand);
+        TripleShotProjectiles projectiles = itemStack.get(DisenchantedDataComponents.TRIPLE_SHOT_PROJECTILES);
+        if (projectiles != null && !projectiles.isEmpty()) {
+            this.performShooting(level, player, hand, itemStack, 3.15f, 1.0f, null);
+            return InteractionResult.CONSUME;
+        } else if (!((TripleShotInjector) this).getTripleShotProjectiles(itemStack, player).isEmpty()) {
+            ((CrossbowItemAccessor) this).setStartSoundPlayed(false);
+            ((CrossbowItemAccessor) this).setMidLoadSoundPlayed(false);
+            player.startUsingItem(hand);
+            return InteractionResult.CONSUME;
+        } else {
+            return InteractionResult.FAIL;
+        }
+    }
+
+    @Override
+    protected void shoot(ServerLevel level, LivingEntity shooter, InteractionHand hand, ItemStack weapon, List<ItemStack> projectiles, float power, float uncertainty, boolean isCrit, @org.jspecify.annotations.Nullable LivingEntity targetOverride) {
+        float angleStep = 0.0f;
+        float angleOffset = 0.0f;
+        float direction = 1.0F;
+
+        for (int i = 0; i < projectiles.size(); i++) {
+            ItemStack projectile = projectiles.get(i);
+            if (!projectile.isEmpty()) {
+                float angle = angleOffset + direction * ((i + 1) / 2) * angleStep;
+                direction = -direction;
+                int index = i;
+                Projectile.spawnProjectile(
+                        this.createProjectile(level, shooter, weapon, projectile, isCrit),
+                        level,
+                        projectile,
+                        projectileEntity -> this.shootProjectile(shooter, projectileEntity, index, power, uncertainty, angle, targetOverride)
+                );
+                weapon.hurtAndBreak(this.getDurabilityUse(projectile), shooter, hand.asEquipmentSlot());
+                if (weapon.isEmpty()) {
+                    break;
+                }
+            }
+        }
+    }
+
+    @Override
+    public void performShooting(Level level, LivingEntity shooter, InteractionHand hand, ItemStack weapon, float power, float uncertainty, @org.jspecify.annotations.Nullable LivingEntity targetOverride) {
+        if (level instanceof ServerLevel serverLevel) {
+            TripleShotProjectiles projectiles = weapon.get(DisenchantedDataComponents.TRIPLE_SHOT_PROJECTILES);
+            if (projectiles != null && !projectiles.isEmpty()) {
+                List<ItemStack> projectilesCopy = new ArrayList<>(projectiles.itemCopies().toList());
+                List<ItemStack> toShoot = List.of(projectilesCopy.getFirst());
+                this.shoot(serverLevel, shooter, hand, weapon, toShoot, power, uncertainty, shooter instanceof Player, targetOverride);
+                if (shooter instanceof ServerPlayer player) {
+                    CriteriaTriggers.SHOT_CROSSBOW.trigger(player, weapon);
+                    player.awardStat(Stats.ITEM_USED.get(this));
+                }
+                projectilesCopy.removeFirst();
+                List<ItemStackTemplate> newProjectiles = new ArrayList<>();
+                projectilesCopy.forEach(projectile -> newProjectiles.add(ItemStackTemplate.fromStack(projectile)));
+                weapon.set(DisenchantedDataComponents.TRIPLE_SHOT_PROJECTILES, new TripleShotProjectiles(newProjectiles));
+            }
+        }
+    }
 
 
     // Bundling

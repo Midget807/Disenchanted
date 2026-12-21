@@ -1,4 +1,4 @@
-package net.midget807.disenchanted.mixin;
+package net.midget807.disenchanted.mixin.accessor;
 
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.crafting.RecipeManager;

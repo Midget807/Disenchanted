@@ -212,7 +212,6 @@ public class TripleShotContents implements ContainerComponent<TripleShotContents
             if (this.size() >= 3) {
                 for (ItemStack item : this.items) {
                     if (ItemStack.isSameItemSameComponents(itemsToAdd, item)) {
-                        DisenchantedMain.LOGGER.info("Item to add: {} {} matches Item: {} {}", itemsToAdd, itemsToAdd.getComponents(), item, item.getComponents());
                         matches = true;
                     }
                     if (matches) {
@@ -223,7 +222,6 @@ public class TripleShotContents implements ContainerComponent<TripleShotContents
                     return 0;
                 }
             }
-            DisenchantedMain.LOGGER.info("Inserting {} passed", itemsToAdd);
 
             DataResult<Fraction> maybeItemWeight = TripleShotContents.getWeight(itemsToAdd);
             if (maybeItemWeight.isError()) {

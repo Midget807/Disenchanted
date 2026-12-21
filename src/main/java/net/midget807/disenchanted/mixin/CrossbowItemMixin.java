@@ -4,7 +4,9 @@ import net.midget807.disenchanted.component.TripleShotContents;
 import net.midget807.disenchanted.component.TripleShotProjectiles;
 import net.midget807.disenchanted.registry.DisenchantedDataComponents;
 import net.midget807.disenchanted.registry.DisenchantedItems;
+import net.midget807.disenchanted.util.injector.TripleShotInjector;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.CrossbowItem;
 import net.minecraft.world.item.ItemStack;
@@ -25,15 +27,15 @@ import java.util.function.Predicate;
 import static net.midget807.disenchanted.registry.DisenchantedDataComponents.*;
 
 @Mixin(CrossbowItem.class)
-public abstract class CrossbowItemMixin extends ProjectileWeaponItem {
+public abstract class CrossbowItemMixin extends ProjectileWeaponItem implements TripleShotInjector {
     public CrossbowItemMixin(Properties properties) {
         super(properties);
     }
 
     @Inject(method = "tryLoadProjectiles", at = @At("HEAD"), cancellable = true)
     private static void disenchanted$modifyTripleShotLoading(LivingEntity shooter, ItemStack heldItem, CallbackInfoReturnable<Boolean> cir) {
-        if (heldItem.is(DisenchantedItems.HEAVY_CROSSBOW)) {
-            List<ItemStack> drawn = drawTripleShot(heldItem, getTripleShotProjectiles(heldItem, shooter), shooter);
+        if (heldItem.is(DisenchantedItems.HEAVY_CROSSBOW) && heldItem.getItem() instanceof CrossbowItem crossbowItem) {
+            List<ItemStack> drawn = ((TripleShotInjector) crossbowItem).drawTripleShot(heldItem, ((TripleShotInjector) crossbowItem).getTripleShotProjectiles(heldItem, shooter), shooter);
             if (!drawn.isEmpty()) {
                 heldItem.set(TRIPLE_SHOT_PROJECTILES, TripleShotProjectiles.ofNonEmpty(drawn));
                 cir.setReturnValue(true);
@@ -43,10 +45,17 @@ public abstract class CrossbowItemMixin extends ProjectileWeaponItem {
         }
     }
 
-    @Unique
-    private static List<ItemStack> drawTripleShot(ItemStack heldItem, List<ItemStack> projectiles, LivingEntity shooter) {
+    @Inject(method = "isCharged", at = @At("HEAD"), cancellable = true)
+    private static void disenchanted$isCharged(ItemStack itemStack, CallbackInfoReturnable<Boolean> cir) {
+        TripleShotProjectiles projectiles = itemStack.getOrDefault(TRIPLE_SHOT_PROJECTILES, TripleShotProjectiles.EMPTY);
+        cir.setReturnValue(!projectiles.isEmpty());
+    }
+
+
+    @Override
+    public List<ItemStack> drawTripleShot(ItemStack heldItem, List<ItemStack> projectiles, LivingEntity shooter) {
         if (projectiles.isEmpty()) {
-            return projectiles;
+            return List.of();
         }
         List<ItemStack> drawn = new ArrayList<>(3);
 
@@ -60,38 +69,74 @@ public abstract class CrossbowItemMixin extends ProjectileWeaponItem {
         return drawn;
     }
 
-    @Unique
-    private static ItemStack useAmmo(ItemStack heldItem, ItemStack projectile, LivingEntity shooter) {
-        ItemStack used = projectile.split(1);
-        if (projectile.isEmpty()) {
 
+    @Override
+    public ItemStack useAmmo(ItemStack heldItem, ItemStack projectile, LivingEntity shooter) {
+        boolean hasInfiniteMats = false;
+        if (shooter instanceof Player player && player.hasInfiniteMaterials()) {
+            hasInfiniteMats = true;
+        }
+        boolean checkTripleShotContents = false;
+        TripleShotContents contents = heldItem.getOrDefault(TRIPLE_SHOT_CONTENTS, TripleShotContents.EMPTY);
+        Iterator<ItemStackTemplate> iterator = contents.items().iterator();
+        int index = 0;
+        while (!contents.isEmpty() && iterator.hasNext()) {
+            if (ItemStack.isSameItemSameComponents(projectile, iterator.next().create())) {
+                checkTripleShotContents = true;
+                break;
+            }
+            index++;
         }
 
-        return null;
+        ItemStack used = hasInfiniteMats ? projectile.copyWithCount(1) : projectile.split(1);
+        if (checkTripleShotContents) {
+            projectile = contents.items().get(index).create();
+            used = hasInfiniteMats ? projectile.copyWithCount(1) : projectile.split(1);
+            List<ItemStackTemplate> newContents = new ArrayList<>(contents.items());
+            if (projectile.isEmpty()) {
+                newContents.remove(index);
+            } else {
+                newContents.set(index, ItemStackTemplate.fromNonEmptyStack(projectile));
+            }
+            heldItem.set(TRIPLE_SHOT_CONTENTS, new TripleShotContents(newContents));
+        } else {
+            if (projectile.isEmpty() && shooter instanceof Player player) {
+                player.getInventory().removeItem(projectile);
+            }
+        }
+
+        return used;
     }
 
-    @Unique
-    private static List<ItemStack> getTripleShotProjectiles(ItemStack heldWeapon, LivingEntity shooter) {
+
+    @Override
+    public List<ItemStack> getTripleShotProjectiles(ItemStack heldWeapon, LivingEntity shooter) {
         if (shooter instanceof Player player) {
             Predicate<ItemStack> supportedProjectiles = ProjectileWeaponItem.ARROW_ONLY;
             TripleShotContents contents = heldWeapon.getOrDefault(DisenchantedDataComponents.TRIPLE_SHOT_CONTENTS, TripleShotContents.EMPTY);
             List<ItemStack> projectiles = new ArrayList<>();
             Iterator<ItemStackTemplate> iterator = contents.items().iterator();
-            ItemStack stack = ItemStack.EMPTY;
             if (!contents.isEmpty()) {
                 for (int i = 0; i < 3; i++) {
                     if (iterator.hasNext()) {
-                        stack = iterator.next().create();
+                        ItemStack stack = iterator.next().create();
+                        projectiles.add(i, stack);
+                    } else {
+                        break;
                     }
-                    projectiles.add(i, stack);
                 }
-            } else {
-                for (int i = 0; i < player.getInventory().getContainerSize(); i++) {
-                    if (projectiles.size() >= 3) break;
-                    ItemStack itemStack = player.getInventory().getItem(i);
-                    if (supportedProjectiles.test(itemStack)) {
-                        projectiles.add(projectiles.size(), itemStack);
-                    }
+            }
+
+            ItemStack offHandHeld = getHeldProjectile(player, supportedProjectiles);
+            if (!offHandHeld.isEmpty() && projectiles.size() < 3) {
+                projectiles.add(offHandHeld);
+            }
+            for (int i = 0; i < player.getInventory().getContainerSize(); i++) {
+                if (projectiles.size() >= 3) break;
+                if (i == Inventory.SLOT_OFFHAND) continue;
+                ItemStack itemStack = player.getInventory().getItem(i);
+                if (supportedProjectiles.test(itemStack)) {
+                    projectiles.add(itemStack);
                 }
             }
             if (projectiles.isEmpty() && player.hasInfiniteMaterials()) {

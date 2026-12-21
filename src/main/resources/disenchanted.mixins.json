@@ -6,6 +6,7 @@
     "AbstractArrowMixin",
     "AbstractContainerMenuMixin",
     "ChestMenuMixin",
+    "CrossbowItemMixin",
     "EnchantingTableBlockMixin",
     "GrindstoneBlockMixin",
     "HealOrHarmMobEffectMixin",
@@ -14,10 +15,11 @@
     "MaceDamageCapMixin",
     "MobEffectsMixin",
     "PufferfishMixin",
-    "RecipeManagerAccessor",
     "SpawnEggItemMixin",
     "accessor.AbstractArrowAccessor",
-    "accessor.ProjectileAccessor"
+    "accessor.CrossbowItemAccessor",
+    "accessor.ProjectileAccessor",
+    "accessor.RecipeManagerAccessor"
   ],
   "injectors": {
     "defaultRequire": 1
@@ -28,6 +30,7 @@
   "client": [
     "client.AbstractClientPlayerMixin",
     "client.AbstractContainerScreenMixin",
-    "client.AvatarRendererMixin"
+    "client.AvatarRendererMixin",
+    "client.ChargeMixin"
   ]
 }

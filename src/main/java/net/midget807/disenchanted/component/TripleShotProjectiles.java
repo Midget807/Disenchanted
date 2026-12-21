@@ -2,7 +2,9 @@ package net.midget807.disenchanted.component;
 
 import com.mojang.logging.LogUtils;
 import com.mojang.serialization.Codec;
+import net.minecraft.ChatFormatting;
 import net.minecraft.core.component.DataComponentGetter;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.ByteBufCodecs;
@@ -14,6 +16,7 @@ import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.component.ContainerComponent;
 import net.minecraft.world.item.component.GrowableMutableContainer;
+import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.item.component.TooltipProvider;
 import org.slf4j.Logger;
 
@@ -101,9 +104,29 @@ public record TripleShotProjectiles(List<ItemStackTemplate> items) implements Co
 
     @Override
     public void addToTooltip(Item.TooltipContext context, Consumer<Component> consumer, TooltipFlag flag, DataComponentGetter components) {
+        ItemStack current = null;
         for (ItemStackTemplate item : this.items) {
             ItemStack projectile = item.create();
+            if (current == null) {
+                current = projectile;
+            } else {
+                addProjectileTooltip(context, consumer, current);
+                current = projectile;
+            }
         }
+        if (current != null) {
+            addProjectileTooltip(context, consumer, current);
+        }
+
+    }
+
+    private static void addProjectileTooltip(final Item.TooltipContext context, final Consumer<Component> consumer, final ItemStack projectile) {
+        consumer.accept(Component.translatable("item.minecraft.crossbow.projectile.single", projectile.getDisplayName()));
+
+        TooltipDisplay projectileDisplay = projectile.getOrDefault(DataComponents.TOOLTIP_DISPLAY, TooltipDisplay.DEFAULT);
+        projectile.addDetailsToTooltip(
+                context, projectileDisplay, null, TooltipFlag.NORMAL, line -> consumer.accept(Component.literal("  ").append(line).withStyle(ChatFormatting.GRAY))
+        );
     }
 
     public static class Mutable extends GrowableMutableContainer<TripleShotProjectiles> {

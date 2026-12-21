@@ -2,6 +2,7 @@ package net.midget807.disenchanted.registry;
 
 import net.midget807.disenchanted.DisenchantedMain;
 import net.midget807.disenchanted.component.TripleShotContents;
+import net.midget807.disenchanted.component.TripleShotProjectiles;
 import net.midget807.disenchanted.datagen.DisenchantedDamageTypeTagProvider;
 import net.midget807.disenchanted.item.AbyssopalegicShardItem;
 import net.midget807.disenchanted.item.AerialiteShardItem;
@@ -112,6 +113,7 @@ public class DisenchantedItems {
             properties
                     .stacksTo(1)
                     .component(DisenchantedDataComponents.TRIPLE_SHOT_CONTENTS, TripleShotContents.EMPTY)
+                    .component(DisenchantedDataComponents.TRIPLE_SHOT_PROJECTILES, TripleShotProjectiles.EMPTY)
     ));
     public static final Item TERMINATOR = register("terminator", properties -> new TerminatorItem(properties.stacksTo(1)));
 
