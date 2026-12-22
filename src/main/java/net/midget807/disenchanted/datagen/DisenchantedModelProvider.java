@@ -65,6 +65,7 @@ public class DisenchantedModelProvider extends FabricModelProvider {
         itemModelGenerators.generateFlatItem(ECHO_ARROW, ModelTemplates.FLAT_ITEM);
 
         itemModelGenerators.generateFlatItem(COBWEB_CLEANERS, ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(ARMOR_BOX, ModelTemplates.FLAT_ITEM);
 
     }
 

@@ -5,27 +5,20 @@ import net.midget807.disenchanted.DisenchantedMain;
 import net.midget807.disenchanted.component.ExpandableTooltip;
 import net.midget807.disenchanted.registry.DisenchantedDataComponents;
 import net.midget807.disenchanted.registry.DisenchantedItems;
-import net.midget807.disenchanted.util.DisenchantedTags;
 import net.minecraft.ChatFormatting;
-import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.core.component.DataComponents;
-import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.Style;
+import net.minecraft.network.chat.TextColor;
 import net.minecraft.util.Unit;
 import net.minecraft.world.entity.EquipmentSlotGroup;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
 import net.minecraft.world.item.component.ItemLore;
 import net.minecraft.world.item.component.TooltipDisplay;
-import net.minecraft.world.item.enchantment.Enchantment;
-import net.minecraft.world.item.enchantment.Enchantments;
-import net.minecraft.world.item.enchantment.ItemEnchantments;
 
 import java.util.List;
 
@@ -52,13 +45,15 @@ public class DisenchantedItemComponentListener {
 
             context.modify(DisenchantedItems.TERMINATOR, builder -> modifyTerminator(builder));
             context.modify(DisenchantedItems.COBWEB_CLEANERS, builder -> modifyCobwebCleaners(builder));
-
+            context.modify(DisenchantedItems.ARMOR_BOX, builder -> modifyArmorBox(builder));
         });
     }
 
-
-
-
+    private static void modifyArmorBox(DataComponentMap.Builder builder) {
+        builder.set(DisenchantedDataComponents.EXPANDABLE_TOOLTIP, ExpandableTooltip.create(List.of(
+                Component.literal("Swaps between the contents and the player's current armor.").setStyle(Style.EMPTY.withColor(TextColor.GRAY))
+        )));
+    }
 
 
     private static void modifyUnderworldTablet(DataComponentMap.Builder builder) {

@@ -53,6 +53,7 @@ public class DisenchantedTags {
         public static final TagKey<Item> IRON_ARMOR = createTag("iron_armor");
         public static final TagKey<Item> DIAMOND_ARMOR = createTag("diamond_armor");
         public static final TagKey<Item> NETHERITE_ARMOR = createTag("netherite_armor");
+        public static final TagKey<Item> ARMOR = createTag("armor");
 
         public static final TagKey<Item> OTHER_TOOLS = createTag("other_tools");
         public static final TagKey<Item> MYTHICS = createTag("mythics");

@@ -1,6 +1,7 @@
 // 26.3	-999999999-01-01T00:00:00	Disenchanted/Tags for minecraft:item
 35133e95f1c8fdd7a1c21afcc231fc0bffefb9a8 data/disenchanted/tags/item/advancement_disabler.json
 b83af53985b201ed53b21080c601a86b3fef81c9 data/disenchanted/tags/item/all_tools_and_weapons.json
+db1e03703684ff6ecc870c39cf9dca92dce328d5 data/disenchanted/tags/item/armor.json
 e6070fdc69b5ab1203b2199195d8341552d89c5f data/disenchanted/tags/item/armor_plating.json
 d8c05405fd3debc8b9b0f8e791dc023742b2cf48 data/disenchanted/tags/item/arrows.json
 b7cd9e6be493e4ea71ebc878ab84a8e049d52ec5 data/disenchanted/tags/item/chainmail_armor.json

@@ -212,6 +212,11 @@ public class DisenchantedItemTagProvider extends FabricTagsProvider.ItemTagsProv
                 getResourceKey(Items.NETHERITE_CHESTPLATE),
                 getResourceKey(Items.NETHERITE_HELMET)
         );
+        tag(ARMOR)
+                .forceAddTag(ItemTags.HEAD_ARMOR)
+                .forceAddTag(ItemTags.CHEST_ARMOR)
+                .forceAddTag(ItemTags.LEG_ARMOR)
+                .forceAddTag(ItemTags.FOOT_ARMOR);
         tag(OTHER_TOOLS).add(
                 getResourceKey(Items.BOW),
                 getResourceKey(Items.BRUSH),
@@ -297,7 +302,7 @@ public class DisenchantedItemTagProvider extends FabricTagsProvider.ItemTagsProv
         ;
 
         //tag(INNATE_BLAST_PROTECTION)
-                //.addTag(IRON_ARMOR)
+        //.addTag(IRON_ARMOR)
         //;
 
         tag(INNATE_PROJECTILE_PROTECTION)

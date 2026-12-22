@@ -1,7 +1,9 @@
 package net.midget807.disenchanted.event.client;
 
 import net.fabricmc.fabric.api.client.rendering.v1.ClientTooltipComponentCallback;
+import net.midget807.disenchanted.component.ArmorBoxTooltip;
 import net.midget807.disenchanted.component.TripleShotTooltip;
+import net.midget807.disenchanted.item.client.ClientArmorBoxTooltip;
 import net.midget807.disenchanted.item.client.ClientTripleShotTooltip;
 
 public class ClientTooltipComponentListener {
@@ -9,6 +11,9 @@ public class ClientTooltipComponentListener {
         ClientTooltipComponentCallback.EVENT.register(component -> {
             if (component instanceof TripleShotTooltip tooltip) {
                 return new ClientTripleShotTooltip(tooltip.contents());
+            }
+            if (component instanceof ArmorBoxTooltip tooltip) {
+                return new ClientArmorBoxTooltip(tooltip.contents());
             }
             return null;
         });

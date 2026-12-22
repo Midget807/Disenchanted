@@ -1,5 +1,6 @@
 package net.midget807.disenchanted.mixin;
 
+import net.midget807.disenchanted.item.ArmorBoxItem;
 import net.midget807.disenchanted.item.HeavyCrossbowItem;
 import net.midget807.disenchanted.util.DisenchantedTags;
 import net.midget807.disenchanted.util.injector.TripleShotMenuInjector;
@@ -31,6 +32,14 @@ public abstract class AbstractContainerMenuMixin implements TripleShotMenuInject
         if (slotIndex >= 0 && slotIndex < this.slots.size()) {
             ItemStack itemStack = this.slots.get(slotIndex).getItem();
             HeavyCrossbowItem.toggleSelectedItem(itemStack, selectedItemIndex);
+        }
+    }
+
+    @Override
+    public void disenchanted$setSelectedArmorBoxItem(int slotIndex, int selectedItemIndex) {
+        if (slotIndex >= 0 && slotIndex < this.slots.size()) {
+            ItemStack itemStack = this.slots.get(slotIndex).getItem();
+            ArmorBoxItem.toggleSelectedItem(itemStack, selectedItemIndex);
         }
     }
 

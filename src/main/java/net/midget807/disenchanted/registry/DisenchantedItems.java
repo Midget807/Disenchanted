@@ -1,11 +1,13 @@
 package net.midget807.disenchanted.registry;
 
 import net.midget807.disenchanted.DisenchantedMain;
+import net.midget807.disenchanted.component.ArmorBoxContents;
 import net.midget807.disenchanted.component.TripleShotContents;
 import net.midget807.disenchanted.component.TripleShotProjectiles;
 import net.midget807.disenchanted.datagen.DisenchantedDamageTypeTagProvider;
 import net.midget807.disenchanted.item.AbyssopalegicShardItem;
 import net.midget807.disenchanted.item.AerialiteShardItem;
+import net.midget807.disenchanted.item.ArmorBoxItem;
 import net.midget807.disenchanted.item.CustomSmithingTemplates;
 import net.midget807.disenchanted.item.DraconianEdgeItem;
 import net.midget807.disenchanted.item.FracturedShardItem;
@@ -125,6 +127,11 @@ public class DisenchantedItems {
     public static final Item ECHO_ARROW = register("echo_arrow", EchoArrowItem::new);
 
     public static final Item COBWEB_CLEANERS = register("cobweb_cleaners", properties -> new ShearsItem(properties.component(DataComponents.TOOL, ShearsItem.createToolProperties())));
+    public static final Item ARMOR_BOX = register("armor_box", properties -> new ArmorBoxItem(
+            properties
+                    .stacksTo(1)
+                    .component(DisenchantedDataComponents.ARMOR_BOX_CONTENTS, ArmorBoxContents.EMPTY)
+    ));
 
     private static Item register(String name, Function<Item.Properties, Item> function) {
         Identifier id = DisenchantedMain.id(name);

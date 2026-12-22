@@ -1,5 +1,6 @@
 package net.midget807.disenchanted.mixin.client;
 
+import net.midget807.disenchanted.item.client.ArmorBoxMouseAction;
 import net.midget807.disenchanted.item.client.TripleShotMouseAction;
 import net.minecraft.client.gui.ItemSlotMouseAction;
 import net.minecraft.client.gui.screens.Screen;
@@ -25,5 +26,6 @@ public abstract class AbstractContainerScreenMixin<T extends AbstractContainerMe
     @Inject(method = "init", at = @At("TAIL"))
     private void disenchanted$addCustomMouseActions(CallbackInfo ci) {
         this.addItemSlotMouseAction(new TripleShotMouseAction(this.minecraft));
+        this.addItemSlotMouseAction(new ArmorBoxMouseAction(this.minecraft));
     }
 }

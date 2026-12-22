@@ -52,6 +52,7 @@ public class DisenchantedItemGroups {
             output.accept(RICOCHET_ARROW);
             output.accept(MAGIC_ARROW);
             output.accept(ECHO_ARROW);
+            output.insertBefore(LEATHER_HORSE_ARMOR, ARMOR_BOX);
         });
 
         CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.TOOLS_AND_UTILITIES).register(output -> {

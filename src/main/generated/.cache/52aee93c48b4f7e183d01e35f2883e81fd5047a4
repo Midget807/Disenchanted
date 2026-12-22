@@ -1,6 +1,7 @@
 // 26.3	-999999999-01-01T00:00:00	Disenchanted/Model Definitions
 f5de45d33d9e2492398b4833f0b810b36b4f0073 assets/disenchanted/blockstates/glistering_melon.json
 d2689297a514de9c0fbd315505dd629ee61ef31f assets/disenchanted/items/abyssal_fang.json
+81ffe2f2ec3dc70aa0eba568f9421a09852a96c2 assets/disenchanted/items/armor_box.json
 2d5310d271bed49c7e6d80deec23a979bf5a51fe assets/disenchanted/items/bastion_tablet_fragment.json
 60ed6a3e2c3ab36b13abe49c61fd6f23037ba1c9 assets/disenchanted/items/chain_mail.json
 10724b995f9e67f4bd1f77267819b2858a024637 assets/disenchanted/items/cobweb_cleaners.json
@@ -32,6 +33,7 @@ efd35244203e6629d454a2917506d49d68b9c3af assets/disenchanted/items/scylla.json
 8ac6123395fc88164d8461c30d1dd5a107c4d838 assets/disenchanted/items/vault_tablet_fragment.json
 c8656de1ed53bc6691816cdcce685d81e8b4f852 assets/disenchanted/models/block/glistering_melon.json
 0d6fbe123ceaa9e3c7787d646090e9a7e19a947a assets/disenchanted/models/item/abyssal_fang.json
+07123efca4b302bbb874083cdb51bc363b5314ba assets/disenchanted/models/item/armor_box.json
 2b62b1a263758b0ec97aa7a68b2a1a7d7cf272e0 assets/disenchanted/models/item/bastion_tablet_fragment.json
 d96f17411183f6a48b514fbb4b78786c5314e39f assets/disenchanted/models/item/chain_mail.json
 e9411420ceffc856a523cdd3e756e1adb70eb95d assets/disenchanted/models/item/cobweb_cleaners.json
