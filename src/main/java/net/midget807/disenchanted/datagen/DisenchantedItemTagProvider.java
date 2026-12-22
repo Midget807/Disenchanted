@@ -255,6 +255,16 @@ public class DisenchantedItemTagProvider extends FabricTagsProvider.ItemTagsProv
                 .addTag(MYTHICS)
         ;
 
+        tag(TOOLS_OF_THE_HEAVENS_TRIGGERS)
+                .addTag(DIAMOND_TOOLS)
+                .addTag(DIAMOND_WEAPONS)
+        ;
+
+        tag(TOOLS_OF_THE_UNDERWORLD_TRIGGERS)
+                .addTag(NETHERITE_TOOLS)
+                .addTag(NETHERITE_WEAPONS)
+        ;
+
         tag(ARROWS)
                 .add(
                         getResourceKey(FROST_ARROW),
@@ -361,6 +371,8 @@ public class DisenchantedItemTagProvider extends FabricTagsProvider.ItemTagsProv
                 .addTag(CHAINMAIL_ARMOR)
                 .addTag(IRON_ARMOR)
                 .addTag(GOLDEN_ARMOR)
+                .addTag(COPPER_TOOLS)
+                .addTag(COPPER_WEAPONS)
                 .add(
                         SHEARS,
                         FLINT_AND_STEEL,

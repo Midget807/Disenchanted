@@ -281,7 +281,7 @@ public class DisenchantedAdvancementProvider extends FabricAdvancementProvider {
                         true,
                         false
                 )
-                .addCriterion("get_diamond_tool", InventoryChangeTrigger.TriggerInstance.hasItems(ItemPredicate.Builder.item().of(items, DisenchantedTags.Items.DIAMOND_TOOLS)))
+                .addCriterion("get_diamond_tool", InventoryChangeTrigger.TriggerInstance.hasItems(ItemPredicate.Builder.item().of(items, DisenchantedTags.Items.TOOLS_OF_THE_HEAVENS_TRIGGERS)))
                 .save(output, DisenchantedMain.id("progression/tools_of_the_heavens"));
 
         AdvancementHolder titans_armour = Advancement.Builder.advancement()
@@ -309,7 +309,7 @@ public class DisenchantedAdvancementProvider extends FabricAdvancementProvider {
                         true,
                         false
                 )
-                .addCriterion("get_netherite_tool", InventoryChangeTrigger.TriggerInstance.hasItems(ItemPredicate.Builder.item().of(items, DisenchantedTags.Items.NETHERITE_TOOLS)))
+                .addCriterion("get_netherite_tool", InventoryChangeTrigger.TriggerInstance.hasItems(ItemPredicate.Builder.item().of(items, DisenchantedTags.Items.TOOLS_OF_THE_UNDERWORLD_TRIGGERS)))
                 .save(output, DisenchantedMain.id("progression/tools_of_the_underworld"));
 
 

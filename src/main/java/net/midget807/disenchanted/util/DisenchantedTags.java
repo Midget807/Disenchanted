@@ -79,6 +79,9 @@ public class DisenchantedTags {
 
         public static final TagKey<Item> ALL_TOOLS_AND_WEAPONS = createTag("all_tools_and_weapons");
 
+        public static final TagKey<Item> TOOLS_OF_THE_HEAVENS_TRIGGERS = createTag("tools_of_the_heavens_triggers");
+        public static final TagKey<Item> TOOLS_OF_THE_UNDERWORLD_TRIGGERS = createTag("tools_of_the_underworld_triggers");
+
         public static final TagKey<Item> GLINTLESS = createTag("glintless");
         public static final TagKey<Item> NO_ENDERCHEST = createTag("no_enderchest");
 
