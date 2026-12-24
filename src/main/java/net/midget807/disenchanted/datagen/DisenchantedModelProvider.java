@@ -11,6 +11,7 @@ import net.minecraft.client.data.models.model.ModelTemplates;
 import net.minecraft.client.data.models.model.TexturedModel;
 import net.minecraft.client.renderer.item.ItemModel;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Items;
 
 import static net.midget807.disenchanted.registry.DisenchantedItems.*;
 import static net.minecraft.client.data.models.model.ModelTemplates.*;
@@ -27,6 +28,7 @@ public class DisenchantedModelProvider extends FabricModelProvider {
 
     @Override
     public void generateItemModels(ItemModelGenerators itemModelGenerators) {
+        itemModelGenerators.generateFlatItem(DEBUGGER, Items.STICK, FLAT_ITEM);
 
         itemModelGenerators.generateFlatItem(HARVEST_TABLET_FRAGMENT, FLAT_ITEM);
         itemModelGenerators.generateFlatItem(VAULT_TABLET_FRAGMENT, FLAT_ITEM);
@@ -79,6 +81,7 @@ public class DisenchantedModelProvider extends FabricModelProvider {
 
         itemModelGenerators.generateFlatItem(CONTRACT, FLAT_ITEM);
         itemModelGenerators.generateFlatItem(SIGNED_CONTRACT, FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(SOUL_EFFIGY, FLAT_ITEM);
 
     }
 

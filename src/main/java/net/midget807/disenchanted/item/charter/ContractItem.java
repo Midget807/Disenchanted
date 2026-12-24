@@ -1,6 +1,6 @@
 package net.midget807.disenchanted.item.charter;
 
-import net.midget807.disenchanted.data.SavedCharterDelegateData;
+import net.midget807.disenchanted.world.data.SavedCharterDelegateData;
 import net.midget807.disenchanted.registry.DisenchantedDataComponents;
 import net.midget807.disenchanted.registry.DisenchantedItems;
 import net.minecraft.network.chat.Component;

@@ -1,4 +1,4 @@
-package net.midget807.disenchanted.data;
+package net.midget807.disenchanted.world.data;
 
 import com.mojang.serialization.Codec;
 import net.midget807.disenchanted.DisenchantedMain;

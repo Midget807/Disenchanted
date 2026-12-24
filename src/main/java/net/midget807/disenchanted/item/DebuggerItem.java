@@ -1,9 +1,12 @@
 package net.midget807.disenchanted.item;
 
+import net.midget807.disenchanted.world.event.EnvoyAscensionManager;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 
 public class DebuggerItem extends Item {
@@ -13,6 +16,15 @@ public class DebuggerItem extends Item {
 
     @Override
     public InteractionResult use(Level level, Player player, InteractionHand hand) {
+        if (level instanceof ServerLevel serverLevel) {
+            EnvoyAscensionManager manager = EnvoyAscensionManager.getManager(serverLevel.getServer());
+            manager.removeAllEvents();
+        }
         return InteractionResult.SUCCESS;
+    }
+
+    @Override
+    public boolean isFoil(ItemStack itemStack) {
+        return true;
     }
 }

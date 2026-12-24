@@ -13,6 +13,7 @@ import net.midget807.disenchanted.item.arrow.MagicArrowItem;
 import net.midget807.disenchanted.item.arrow.RicochetArrowItem;
 import net.midget807.disenchanted.item.arrow.WarpArrowItem;
 import net.midget807.disenchanted.item.charter.ContractItem;
+import net.midget807.disenchanted.item.charter.EffigyItem;
 import net.midget807.disenchanted.item.charter.SignedContractItem;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderSet;
@@ -41,6 +42,11 @@ import java.util.function.Function;
 
 public class DisenchantedItems {
     public static final Map<Identifier, Item> ITEMS = new HashMap<>();
+
+    public static final Item DEBUGGER = register("debugger", properties -> new DebuggerItem(
+            properties
+                    .stacksTo(1)
+    ));
 
     public static final Item OVERWORLD_TABLET = register("overworld_tablet", CustomSmithingTemplates::createDiamondUpgradeTemple);
     public static final Item UNDERWORLD_TABLET = register("underworld_tablet", CustomSmithingTemplates::createNetheriteUpgradeTemplate);
@@ -152,9 +158,16 @@ public class DisenchantedItems {
     // Charter hehehehe
     public static final Item CONTRACT = register("contract", properties -> new ContractItem(
             properties
+                    .stacksTo(1)
     ));
     public static final Item SIGNED_CONTRACT = register("signed_contract", properties -> new SignedContractItem(
-            properties.component(DisenchantedDataComponents.SIGNED_CONTRACT_SUBTEXT, Component.translatable("item.disenchanted.charter.signed_contract.subtext.null").withColor(TextColor.GRAY))
+            properties
+                    .stacksTo(1)
+                    .component(DisenchantedDataComponents.SIGNED_CONTRACT_SUBTEXT, Component.translatable("item.disenchanted.charter.signed_contract.subtext.null").withColor(TextColor.GRAY))
+    ));
+    public static final Item SOUL_EFFIGY = register("soul_effigy", properties -> new EffigyItem(
+            properties
+                    .stacksTo(1)
     ));
 
     private static Item register(String name, Function<Item.Properties, Item> function) {

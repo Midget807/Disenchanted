@@ -8,7 +8,8 @@ import net.minecraft.world.level.block.Block;
 
 public class DisenchantedTags {
     public static class Blocks {
-        public static final TagKey<Block> EMPTY_TAG = createTag("advancement_disabler");
+        public static final TagKey<Block> EMPTY_TAG = createTag("empty_block_tag");
+        public static final TagKey<Block> INCORRECT_FOR_SOUL_STEEL_TOOL = createTag("incorrect_for_soul_steel_tool");
 
         private static TagKey<Block> createTag(String name) {
             return TagKey.create(Registries.BLOCK, DisenchantedMain.id(name));
@@ -85,6 +86,8 @@ public class DisenchantedTags {
 
         public static final TagKey<Item> GLINTLESS = createTag("glintless");
         public static final TagKey<Item> NO_ENDERCHEST = createTag("no_enderchest");
+
+        public static final TagKey<Item> SOUL_STEEL_MATERIALS = createTag("soul_steel_materials");
 
         private static TagKey<Item> createTag(String name) {
             return TagKey.create(Registries.ITEM, DisenchantedMain.id(name));
