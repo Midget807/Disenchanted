@@ -53,6 +53,15 @@ public class DisenchantedModelProvider extends FabricModelProvider {
         itemModelGenerators.generateFlatItem(FRACTURED_SHARD, FLAT_ITEM);
         itemModelGenerators.generateFlatItem(CRYSTALLISED_AFFINITY, FLAT_ITEM);
 
+        itemModelGenerators.generateFlatItem(ENCHANTED_ECHO_SHARD, ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(HOLLOW_CRYSTAL, ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(HERETIC_CRYSTAL, ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(SHARD_OF_MALICE, ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(COVERTOUS_CRYSTAL, ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(SHARD_OF_AVARICE, ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(GILDED_CRYSTAL, ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(SHARD_OF_CONCEIT, ModelTemplates.FLAT_ITEM);
+
         itemModelGenerators.generateBow(LONGBOW);
         itemModelGenerators.generateCrossbow(HEAVY_CROSSBOW);
         itemModelGenerators.generateBow(TERMINATOR);

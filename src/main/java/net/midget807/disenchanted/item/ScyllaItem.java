@@ -26,6 +26,7 @@ import net.minecraft.world.item.TridentItem;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.Enchantments;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
@@ -158,8 +159,8 @@ public class ScyllaItem extends TridentItem {
 
         Holder<Enchantment> riptide = level.registryAccess().lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(Enchantments.RIPTIDE);
 
-        if (itemStack.getEnchantments().getLevel(riptide) != 2) {
-            itemStack.enchant(riptide, 2);
+        if (itemStack.getEnchantments().getLevel(riptide) != 3) {
+            itemStack.enchant(riptide, 3);
         }
 
         Component defaultName = itemStack.getItem().components().get(DataComponents.CUSTOM_NAME);
@@ -170,12 +171,21 @@ public class ScyllaItem extends TridentItem {
 
     }
 
+    @Override
+    public boolean releaseUsing(ItemStack itemStack, Level level, LivingEntity entity, int remainingTime) {
+        boolean result = super.releaseUsing(itemStack, level, entity, remainingTime);
+
+        if (entity instanceof ServerPlayer player && player.getMainHandItem() ==  itemStack) {
+            player.getCooldowns().addCooldown(itemStack, 30);
+        }
+        return result;
+    }
+
     public static ItemAttributeModifiers addAttributes() {
         return ItemAttributeModifiers.builder()
                 .add(Attributes.ATTACK_DAMAGE, new AttributeModifier(BASE_ATTACK_DAMAGE_ID, 5.5, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND)
                 .add(Attributes.ATTACK_SPEED, new AttributeModifier(BASE_ATTACK_SPEED_ID, -2.0, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND)
                 .add(Attributes.WATER_MOVEMENT_EFFICIENCY, new AttributeModifier(Identifier.fromNamespaceAndPath("disenchanted", "scylla_movement"),1.0,AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND)
-                .add(Attributes.FALL_DAMAGE_MULTIPLIER, new AttributeModifier(Identifier.fromNamespaceAndPath("disenchanted", "scylla_fall_reduction"), -0.3, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND)
                 .build();
     }
 }

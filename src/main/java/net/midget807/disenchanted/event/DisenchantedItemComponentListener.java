@@ -41,6 +41,11 @@ public class DisenchantedItemComponentListener {
             context.modify(DisenchantedItems.ABYSSAL_FANG, builder -> modifyAbyssopalegicShard(builder));
             context.modify(DisenchantedItems.INFERNAL_SHARD, builder -> modifyInfernalShard(builder));
             context.modify(DisenchantedItems.FRACTURED_SHARD, builder -> modifyFracturedShard(builder));
+            context.modify(DisenchantedItems.ENCHANTED_ECHO_SHARD, builder -> modifyEnchantedEchoShard(builder));
+            context.modify(DisenchantedItems.HOLLOW_CRYSTAL, builder -> modifyHollowCrystal(builder));
+            context.modify(DisenchantedItems.HERETIC_CRYSTAL, builder -> modifyHereticCrystal(builder));
+            context.modify(DisenchantedItems.COVERTOUS_CRYSTAL, builder -> modifyCovertousCrystal(builder));
+            context.modify(DisenchantedItems.GILDED_CRYSTAL, builder -> modifyGildedCrystal(builder));
             //context.modify(DisenchantedItems.AERIALITE_SHARD, builder -> modifyAerialiteShard(builder));
 
             context.modify(DisenchantedItems.TERMINATOR, builder -> modifyTerminator(builder));
@@ -232,9 +237,9 @@ public class DisenchantedItemComponentListener {
                 Component.literal("Every hit reduces a Player's Fire Resistance By 60s. \\n \\n").withColor(0xFFFFFF),
                 Component.literal("Vermillion Veil \\n").withColor(0xAA0000),
                 Component.literal("When falling below 3 Hearts, gain Resistance 3 For 5s. \\n").withColor(0xFFFFFF),
-                Component.literal("Cooldown: 150s \\n \\n").withColor(0xFFFFFF),
+                Component.literal("Cooldown: 10m \\n \\n").withColor(0xFFFFFF),
                 Component.literal("Shattercry \\n").withColor(0xAA0000),
-                Component.literal("Holding Shift-Right Click for 2s generates a shockwave that deals heavy damage and knockback, applies Weakness for 10s, and briefly stuns Players within 7 blocks. \\n").withColor(0xFFFFFF),
+                Component.literal("Holding Shift-Right Click for 3s generates a shockwave that deals heavy damage and knockback, applies Weakness for 10s, and briefly stuns Players within 7 blocks. \\n").withColor(0xFFFFFF),
                 Component.literal("Cooldown: 90s \\n \\n").withColor(0xFFFFFF)
 
                 //Component.translatable("item.disenchanted.lore.draconian_edge").withStyle(Style.EMPTY.withColor(ChatFormatting.WHITE).withItalic(false))
@@ -426,8 +431,9 @@ public class DisenchantedItemComponentListener {
                 Component.literal("Hitting players after falling 10 blocks strikes them with lightning, dealing heavy damage, and briefly stuns them. \\n \\n").withColor(0xFFFFFF),
                 Component.literal("Heaven Piercer \\n").withColor(0x55FFFF),
                 Component.literal("On hitting a shielding Player, disables their shield for 8s and applies Mining Fatigue for 3s. \\n \\n").withColor(0xFFFFFF),
-                Component.literal("Stormstrde \\n").withColor(0x55FFFF),
-                Component.literal("Provides innate Speed when in Main or Off-Hand, and reduces fall damage by half. \\n \\n").withColor(0xFFFFFF)
+                Component.literal("Puff \\n").withColor(0x55FFFF),
+                Component.literal("Shift-Jumping launches the wielder up high into the air. \\n").withColor(0xFFFFFF),
+                Component.literal("Cooldown: 60s").withColor(0xFFFFFF)
         )));
 
     }
@@ -492,6 +498,105 @@ public class DisenchantedItemComponentListener {
         builder.set(DisenchantedDataComponents.EXPANDABLE_TOOLTIP, ExpandableTooltip.create(List.of(
                 Component.literal("Holds the enchanted power of the mythical ").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY)),
                 Component.literal("Sky Fracture").withStyle(Style.EMPTY.withColor(ChatFormatting.GOLD).withItalic(Boolean.TRUE)),
+                Component.literal(". \\n \\n Use this item at the ").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY)),
+                Component.literal("mythic altar ").withStyle(Style.EMPTY.withColor(ChatFormatting.WHITE)),
+                Component.literal("to begin a ").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY)),
+                Component.literal("summoning ritual. ").withStyle(Style.EMPTY.withColor(ChatFormatting.WHITE)),
+                Component.literal("You will gain ").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY)),
+                Component.literal("Resistance I ").withStyle(Style.EMPTY.withColor(ChatFormatting.DARK_PURPLE)),
+                Component.literal("for the duration of the ritual. \\n \\n  ").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY)),
+                Component.literal("Be warned! Beginning a ritual will alert all online players...").withStyle(Style.EMPTY.withColor(ChatFormatting.DARK_RED).withItalic(Boolean.TRUE))
+        )));
+
+    }
+
+    private static void modifyEnchantedEchoShard(DataComponentMap.Builder builder) {
+
+        builder.set(DataComponents.RARITY, Rarity.RARE);
+        builder.set(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true);
+
+        builder.set(DisenchantedDataComponents.EXPANDABLE_TOOLTIP, ExpandableTooltip.create(List.of(
+                Component.literal("Contains volatile energy attracted to sources of enchanted power.").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY)),
+                Component.literal(". \\n \\n Use this item at the ").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY)),
+                Component.literal("mythic altar ").withStyle(Style.EMPTY.withColor(ChatFormatting.WHITE)),
+                Component.literal("to apply ").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY)),
+                Component.literal("Glowing ").withStyle(Style.EMPTY.withColor(ChatFormatting.DARK_PURPLE)),
+                Component.literal("to all mythic holders for 10m.").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY))
+        )));
+
+    }
+
+    private static void modifyHollowCrystal(DataComponentMap.Builder builder) {
+
+        builder.set(DataComponents.RARITY, Rarity.RARE);
+        builder.set(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true);
+
+        builder.set(DisenchantedDataComponents.EXPANDABLE_TOOLTIP, ExpandableTooltip.create(List.of(
+                Component.literal("An empty crystal that is capable of containing immense power.").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY))
+        )));
+
+    }
+
+    private static void modifyHereticCrystal(DataComponentMap.Builder builder) {
+
+        builder.set(DataComponents.RARITY, Rarity.EPIC);
+        builder.set(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true);
+
+        builder.set(DataComponents.LORE, new ItemLore(List.of(
+                Component.literal("Mythic Ritual Shard").withStyle(Style.EMPTY.withColor(ChatFormatting.DARK_GRAY).withItalic(false))
+        )));
+
+        builder.set(DisenchantedDataComponents.EXPANDABLE_TOOLTIP, ExpandableTooltip.create(List.of(
+                Component.literal("Holds the fragmented power within the ").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY)),
+                Component.literal("Shard of Malice").withStyle(Style.EMPTY.withColor(ChatFormatting.GOLD).withItalic(Boolean.TRUE)),
+                Component.literal(". \\n \\n Use this item at the ").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY)),
+                Component.literal("mythic altar ").withStyle(Style.EMPTY.withColor(ChatFormatting.WHITE)),
+                Component.literal("to begin a ").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY)),
+                Component.literal("summoning ritual. ").withStyle(Style.EMPTY.withColor(ChatFormatting.WHITE)),
+                Component.literal("You will gain ").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY)),
+                Component.literal("Resistance I ").withStyle(Style.EMPTY.withColor(ChatFormatting.DARK_PURPLE)),
+                Component.literal("for the duration of the ritual. \\n \\n  ").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY)),
+                Component.literal("Be warned! Beginning a ritual will alert all online players...").withStyle(Style.EMPTY.withColor(ChatFormatting.DARK_RED).withItalic(Boolean.TRUE))
+        )));
+
+    }
+
+    private static void modifyCovertousCrystal(DataComponentMap.Builder builder) {
+
+        builder.set(DataComponents.RARITY, Rarity.EPIC);
+        builder.set(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true);
+
+        builder.set(DataComponents.LORE, new ItemLore(List.of(
+                Component.literal("Mythic Ritual Shard").withStyle(Style.EMPTY.withColor(ChatFormatting.DARK_GRAY).withItalic(false))
+        )));
+
+        builder.set(DisenchantedDataComponents.EXPANDABLE_TOOLTIP, ExpandableTooltip.create(List.of(
+                Component.literal("Holds the fragmented power within the ").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY)),
+                Component.literal("Shard of Avarice").withStyle(Style.EMPTY.withColor(ChatFormatting.GOLD).withItalic(Boolean.TRUE)),
+                Component.literal(". \\n \\n Use this item at the ").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY)),
+                Component.literal("mythic altar ").withStyle(Style.EMPTY.withColor(ChatFormatting.WHITE)),
+                Component.literal("to begin a ").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY)),
+                Component.literal("summoning ritual. ").withStyle(Style.EMPTY.withColor(ChatFormatting.WHITE)),
+                Component.literal("You will gain ").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY)),
+                Component.literal("Resistance I ").withStyle(Style.EMPTY.withColor(ChatFormatting.DARK_PURPLE)),
+                Component.literal("for the duration of the ritual. \\n \\n  ").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY)),
+                Component.literal("Be warned! Beginning a ritual will alert all online players...").withStyle(Style.EMPTY.withColor(ChatFormatting.DARK_RED).withItalic(Boolean.TRUE))
+        )));
+
+    }
+
+    private static void modifyGildedCrystal(DataComponentMap.Builder builder) {
+
+        builder.set(DataComponents.RARITY, Rarity.EPIC);
+        builder.set(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true);
+
+        builder.set(DataComponents.LORE, new ItemLore(List.of(
+                Component.literal("Mythic Ritual Shard").withStyle(Style.EMPTY.withColor(ChatFormatting.DARK_GRAY).withItalic(false))
+        )));
+
+        builder.set(DisenchantedDataComponents.EXPANDABLE_TOOLTIP, ExpandableTooltip.create(List.of(
+                Component.literal("Holds the fragmented power within the ").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY)),
+                Component.literal("Shard of Conceit").withStyle(Style.EMPTY.withColor(ChatFormatting.GOLD).withItalic(Boolean.TRUE)),
                 Component.literal(". \\n \\n Use this item at the ").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY)),
                 Component.literal("mythic altar ").withStyle(Style.EMPTY.withColor(ChatFormatting.WHITE)),
                 Component.literal("to begin a ").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY)),

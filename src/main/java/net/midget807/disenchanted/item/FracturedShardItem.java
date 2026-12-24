@@ -85,7 +85,7 @@ public class FracturedShardItem extends Item {
                     p.level().playSound(
                             null,
                             p.blockPosition(),
-                            SoundEvents.TRIDENT_THUNDER.value(),
+                            SoundEvents.LIGHTNING_BOLT_THUNDER,
                             SoundSource.MASTER,
                             1.0F,
                             0.9F
