@@ -79,6 +79,11 @@ public class SavedCharterEnvoyData extends SavedData {
         return this.envoys.contains(uuid.toString());
     }
 
+    public void clear() {
+        this.envoys.clear();
+        setDirty();
+    }
+
     public static SavedCharterEnvoyData getEnvoyData(MinecraftServer server) {
         // See `Level#getDataStorage()` for `Level`-specific data. Our example is global.
         // The first time the following 'computeIfAbsent' function is called, it creates a new 'SavedBlockData'

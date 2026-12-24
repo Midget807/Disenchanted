@@ -29,7 +29,18 @@ public class EnvoyDebugCommand {
                         .then(argument("targets", EntityArgument.players())
                                 .executes(context -> executeRemove(context, EntityArgument.getPlayers(context, "targets")))
                         )
+                )
+                .then(literal("removeAll")
+                        .executes(EnvoyDebugCommand::executeRemoveAll)
                 );
+    }
+
+    private static int executeRemoveAll(CommandContext<CommandSourceStack> context) {
+        MinecraftServer server = context.getSource().getServer();
+        SavedCharterEnvoyData savedEnvoys = SavedCharterEnvoyData.getEnvoyData(server);
+        savedEnvoys.clear();
+        context.getSource().sendSuccess(() -> Component.literal("Removed all envoys"), true);
+        return 1;
     }
 
     private static int executeAdd(CommandContext<CommandSourceStack> context, Collection<ServerPlayer> players) {
@@ -61,19 +72,7 @@ public class EnvoyDebugCommand {
     private static int executeList(CommandContext<CommandSourceStack> context) {
         MinecraftServer server = context.getSource().getServer();
         SavedCharterEnvoyData savedEnvoys = SavedCharterEnvoyData.getEnvoyData(server);
-        context.getSource().sendSuccess(() -> {
-            Component component = Component.literal("Charter Envoys are: ");
-            for (String uuid : savedEnvoys.getEnvoys()) {
-                ServerPlayer serverPlayer = server.getPlayerList().getPlayer(uuid);
-                if (serverPlayer != null) {
-                    if (!uuid.equals(savedEnvoys.getEnvoys().getFirst())) {
-                        component = component.copy().append(Component.literal(", ").withColor(TextColor.WHITE));
-                    }
-                    component = component.copy().append(serverPlayer.getDisplayName().copy().withColor(TextColor.GOLD));
-                }
-            }
-            return component;
-        }, true);
+        context.getSource().sendSuccess(() -> Component.literal("Charter Envoys are: ").append(Component.literal(savedEnvoys.getEnvoys().toString())), true);
         return 1;
     }
 }

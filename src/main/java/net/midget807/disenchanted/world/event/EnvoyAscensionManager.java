@@ -70,7 +70,6 @@ public class EnvoyAscensionManager extends SavedData {
             }
             event.tick(level);
 
-            DisenchantedMain.LOGGER.info("Timer {}", event.timer);
         }
 
         if (this.events.size() > 0) {
@@ -80,6 +79,7 @@ public class EnvoyAscensionManager extends SavedData {
 
     public void removeAllEvents() {
         this.events.clear();
+        setDirty();
     }
 
     public static EnvoyAscensionManager getManager(MinecraftServer server) {
@@ -166,14 +166,14 @@ public class EnvoyAscensionManager extends SavedData {
         }
 
         public void tick(ServerLevel level) {
-            if (this.timer >= MAX_TIMER) {
+            if (this.timer == MAX_TIMER + 1) {
                 this.completeEvent(level);
             }
             List<BlockPos> candlePositions = new ArrayList<>();
             this.checkCandlePositions(level, candlePositions, this.pos);
             if (candlePositions.size() == 8) {
                 this.incrementTimer();
-                if (this.timer < 560) {
+                if (this.timer < 580) {
                     for (BlockPos candlePos : candlePositions) {
                         Player player = level.getPlayerByUUID(this.player);
                         if (player != null) {
