@@ -2,10 +2,8 @@ package net.midget807.disenchanted.datagen;
 
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricRecipeProvider;
-import net.midget807.disenchanted.DisenchantedMain;
 import net.midget807.disenchanted.datagen.builder.FletchingCraftingRecipeBuilder;
 import net.midget807.disenchanted.registry.DisenchantedBlocks;
-import net.midget807.disenchanted.registry.DisenchantedItems;
 import net.midget807.disenchanted.util.DisenchantedTags;
 import net.minecraft.advancements.Advancement;
 import net.minecraft.core.HolderLookup;
@@ -389,7 +387,17 @@ public class DisenchantedRecipeProvider extends FabricRecipeProvider {
                         .define('C',Ingredient.of(AMETHYST_SHARD))
                         .unlockedBy("has_amethyst", this.has(AMETHYST_SHARD))
                         .save(this.output);
-
+                this.shaped(RecipeCategory.MISC, ENCHANTED_ECHO_SHARD, 1)
+                        .group("equipment")
+                        .pattern(" SH")
+                        .pattern("CEC")
+                        .pattern("HS ")
+                        .define('E',Ingredient.of(ECHO_SHARD))
+                        .define('S',Ingredient.of(PRISMARINE_SHARD))
+                        .define('C',Ingredient.of(PRISMARINE_CRYSTALS))
+                        .define('H',Ingredient.of(HEAVY_CRYSTAL))
+                        .unlockedBy("has_amethyst", this.has(AMETHYST_SHARD))
+                        .save(this.output);
                 this.shapeless(RecipeCategory.MISC, PUFFERFISH, 1)
                         .requires(ItemTags.FISHES)
                         .requires(DisenchantedTags.Items.PRICKLY)

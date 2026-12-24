@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "group": "equipment",
+  "key": {
+    "C": "minecraft:prismarine_crystals",
+    "E": "minecraft:echo_shard",
+    "H": "disenchanted:heavy_crystal",
+    "S": "minecraft:prismarine_shard"
+  },
+  "pattern": [
+    " SH",
+    "CEC",
+    "HS "
+  ],
+  "result": {
+    "id": "disenchanted:enchanted_echo_shard"
+  }
+}

@@ -1,6 +1,7 @@
 package net.midget807.disenchanted.item;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
@@ -11,7 +12,13 @@ public enum ShardType {
     ABYSSOPALEGIC("abyssopalegic", "Abyssopalegic Shard", ParticleTypes.SOUL,
             "The Abyss Stares Back. The Scylla Fang has Emerged.", AbyssopalegicShardItem::finishRitual),
     INFERNAL("infernal", "Infernal Shard", ParticleTypes.FLAME,
-            "The Draconic Inferno Blazes. The Draconian Edge has Manifested.", InfernalShardItem::finishRitual);
+            "The Draconic Inferno Blazes. The Draconian Edge has Manifested.", InfernalShardItem::finishRitual),
+    HERETIC("heretic", "Heretic Crystal", new DustParticleOptions( 0xAA0000, 1.0F),
+            "Ancient blood hungers for retribution. The Blood Tithe has Manifested.", HereticCrystalItem::finishRitual),
+    COVERTOUS("tempest", "Tempest Fragment", ParticleTypes.POOF,
+            "The ceaseless storm reaches it's zenith. The Storm's Eye has made Landfall.", CovertousCrystalItem::finishRitual),
+    GILDED("unstable", "Unstable Fragment", ParticleTypes.POOF,
+            "§k123§r Reality unthreads. The Dissonance has Entered. §k123§r", HereticCrystalItem::finishRitual);
 
     @FunctionalInterface
     public interface Finisher {

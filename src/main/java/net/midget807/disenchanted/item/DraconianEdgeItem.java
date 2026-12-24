@@ -1,5 +1,6 @@
 package net.midget807.disenchanted.item;
 
+import net.minecraft.client.multiplayer.chat.report.ReportEnvironment;
 import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.particles.ParticleOptions;
@@ -111,7 +112,7 @@ public class DraconianEdgeItem extends Item {
 
             long trigger = level.getGameTime();
             long last_trigger = last_Triggered.getOrDefault(owner.getUUID(), -1L);
-            boolean ability_ready = last_trigger == -1L || trigger - last_trigger >= 20 * 150;
+            boolean ability_ready = last_trigger == -1L || trigger - last_trigger >= 20 * 60 * 10;
 
             if (((LivingEntity) owner).getHealth() < 6 && ability_ready) {
                 ((LivingEntity) owner).addEffect(
@@ -135,6 +136,16 @@ public class DraconianEdgeItem extends Item {
                         1.3F,
                         1.0F
                 );
+                ((LivingEntity) owner).addEffect(
+                        new MobEffectInstance(
+                                MobEffects.GLOWING,
+                                20,
+                                0,
+                                false,
+                                true,
+                                true
+                        )
+                );
             }
         }
 
@@ -142,13 +153,13 @@ public class DraconianEdgeItem extends Item {
 
             long elapsed = level.getGameTime() - charge.get(owner.getUUID());
 
-            if (!owner.isShiftKeyDown() || elapsed > 60) {
+            if (!owner.isShiftKeyDown() || elapsed > 80) {
                 charge.remove(owner.getUUID());
             } else {
                 ((ServerPlayer) owner).addEffect(
                         new MobEffectInstance(
                                 MobEffects.WEAKNESS,
-                                20*2,
+                                20*3,
                                 5,
                                 false,
                                 true,
@@ -158,8 +169,18 @@ public class DraconianEdgeItem extends Item {
                 ((ServerPlayer) owner).addEffect(
                         new MobEffectInstance(
                                 MobEffects.SLOWNESS,
-                                20*2,
+                                20*3,
                                 5,
+                                false,
+                                true,
+                                true
+                        )
+                );
+                ((ServerPlayer) owner).addEffect(
+                        new MobEffectInstance(
+                                MobEffects.GLOWING,
+                                20,
+                                0,
                                 false,
                                 true,
                                 true
@@ -199,7 +220,7 @@ public class DraconianEdgeItem extends Item {
                             1.0F
                     );
                 }
-                if (elapsed == 30) {
+                if (elapsed == 45) {
                     owner.level().playSound(
                             null,
                             owner.getX(),
@@ -212,7 +233,7 @@ public class DraconianEdgeItem extends Item {
                     );
                 }
 
-                if (elapsed >= 40) {
+                if (elapsed >= 60) {
                     ((ServerPlayer) owner).removeEffect(
                             MobEffects.WEAKNESS
                     );

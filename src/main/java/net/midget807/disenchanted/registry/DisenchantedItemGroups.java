@@ -32,7 +32,12 @@ public class DisenchantedItemGroups {
                     REINFORCED_IRON_PLATING,
                     ABYSSAL_FANG,
                     INFERNAL_SHARD,
-                    FRACTURED_SHARD
+                    FRACTURED_SHARD,
+                    ENCHANTED_ECHO_SHARD,
+                    HOLLOW_CRYSTAL,
+                    HERETIC_CRYSTAL,
+                    COVERTOUS_CRYSTAL,
+                    GILDED_CRYSTAL
             );
             output.insertAfter(STRING,
                     HIGH_TENSILE_STRING
@@ -43,7 +48,10 @@ public class DisenchantedItemGroups {
             output.insertBefore(WOODEN_SWORD,
                     DRACONIAN_EDGE,
                     SCYLLA,
-                    SKY_FRACTURE
+                    SKY_FRACTURE,
+                    SHARD_OF_MALICE,
+                    SHARD_OF_AVARICE,
+                    SHARD_OF_CONCEIT
             );
             output.insertAfter(BOW, LONGBOW);
             output.insertAfter(CROSSBOW, HEAVY_CROSSBOW);

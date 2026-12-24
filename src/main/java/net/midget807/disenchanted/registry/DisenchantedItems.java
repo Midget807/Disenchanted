@@ -5,18 +5,7 @@ import net.midget807.disenchanted.component.ArmorBoxContents;
 import net.midget807.disenchanted.component.TripleShotContents;
 import net.midget807.disenchanted.component.TripleShotProjectiles;
 import net.midget807.disenchanted.datagen.DisenchantedDamageTypeTagProvider;
-import net.midget807.disenchanted.item.AbyssopalegicShardItem;
-import net.midget807.disenchanted.item.AerialiteShardItem;
-import net.midget807.disenchanted.item.ArmorBoxItem;
-import net.midget807.disenchanted.item.CustomSmithingTemplates;
-import net.midget807.disenchanted.item.DraconianEdgeItem;
-import net.midget807.disenchanted.item.FracturedShardItem;
-import net.midget807.disenchanted.item.HeavyCrossbowItem;
-import net.midget807.disenchanted.item.InfernalShardItem;
-import net.midget807.disenchanted.item.LongbowItem;
-import net.midget807.disenchanted.item.ScyllaItem;
-import net.midget807.disenchanted.item.SkyFractureItem;
-import net.midget807.disenchanted.item.TerminatorItem;
+import net.midget807.disenchanted.item.*;
 import net.midget807.disenchanted.item.arrow.EchoArrowItem;
 import net.midget807.disenchanted.item.arrow.ExplosiveArrowItem;
 import net.midget807.disenchanted.item.arrow.FrostArrowItem;
@@ -107,11 +96,34 @@ public class DisenchantedItems {
             )
     );
 
+    public static final Item SHARD_OF_MALICE = register("shard_of_malice", properties -> new
+                    Item(properties
+                    .stacksTo(1)
+            )
+    );
+
+    public static final Item SHARD_OF_AVARICE = register("shard_of_avarice", properties -> new
+                    Item(properties
+                    .stacksTo(1)
+            )
+    );
+
+    public static final Item SHARD_OF_CONCEIT = register("shard_of_conceit", properties -> new
+                    Item(properties
+                    .stacksTo(1)
+            )
+    );
+
     public static final Item ABYSSAL_FANG = register("abyssal_fang", properties -> new AbyssopalegicShardItem(properties));
     public static final Item INFERNAL_SHARD = register("infernal_shard", properties -> new InfernalShardItem(properties));
     public static final Item FRACTURED_SHARD = register("fractured_shard", properties -> new FracturedShardItem(properties));
     public static final Item AERIALITE_SHARD = register("aerialite_shard", properties -> new AerialiteShardItem(properties));
+    public static final Item HOLLOW_CRYSTAL = register("hollow_crystal", properties -> new HollowCrystalItem(properties));
+    public static final Item HERETIC_CRYSTAL = register("heretic_crystal", properties -> new HereticCrystalItem(properties));
+    public static final Item COVERTOUS_CRYSTAL = register("covertous_crystal", properties -> new CovertousCrystalItem(properties));
+    public static final Item GILDED_CRYSTAL = register("gilded_shard", properties -> new GildedCrystalItem(properties));
     public static final Item CRYSTALLISED_AFFINITY = register("crystallised_affinity", Item::new);
+    public static final Item ENCHANTED_ECHO_SHARD = register("enchanted_echo_shard", properties -> new EnchantedEchoShardItem(properties));
 
     public static final Item HIGH_TENSILE_STRING = register("high_tensile_string", Item::new);
     public static final Item LONGBOW = register("longbow", properties -> new LongbowItem(properties.stacksTo(1)));
