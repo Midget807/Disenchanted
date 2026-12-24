@@ -1,6 +1,5 @@
 {
   "type": "minecraft:crafting_shaped",
-  "group": "equipment",
   "key": {
     "X": "minecraft:string"
   },

@@ -1,6 +1,5 @@
 {
   "type": "minecraft:crafting_shaped",
-  "group": "equipment",
   "key": {
     "C": "minecraft:amethyst_shard",
     "H": "minecraft:heart_of_the_sea",

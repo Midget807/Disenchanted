@@ -138,7 +138,6 @@ public class DisenchantedRecipeProvider extends FabricRecipeProvider {
                         .save(this.output);
 
                 this.shaped(RecipeCategory.MISC, COBWEB, 1)
-                        .group("equipment")
                         .pattern("X X")
                         .pattern(" X ")
                         .pattern("X X")
@@ -147,7 +146,6 @@ public class DisenchantedRecipeProvider extends FabricRecipeProvider {
                         .save(this.output);
 
                 this.shaped(RecipeCategory.MISC, SPONGE, 4)
-                        .group("equipment")
                         .pattern("XBX")
                         .pattern("BSB")
                         .pattern("XBX")
@@ -158,7 +156,6 @@ public class DisenchantedRecipeProvider extends FabricRecipeProvider {
                         .save(this.output);
                 
                 this.shaped(RecipeCategory.MISC, SCULK_CATALYST, 1)
-                        .group("equipment")
                         .pattern(" E ")
                         .pattern("EHE")
                         .pattern(" E ")
@@ -170,7 +167,6 @@ public class DisenchantedRecipeProvider extends FabricRecipeProvider {
 
                 //plating
                 this.shaped(RecipeCategory.COMBAT, CUT_LEATHER, 6)
-                        .group("equipment")
                         .pattern("LS ")
                         .pattern("SLS")
                         .pattern(" SL")
@@ -180,7 +176,6 @@ public class DisenchantedRecipeProvider extends FabricRecipeProvider {
                         .save(this.output);
 
                 this.shaped(RecipeCategory.COMBAT, COPPER_PLATING, 6)
-                        .group("equipment")
                         .pattern("CC ")
                         .pattern("CBC")
                         .pattern(" CC")
@@ -190,7 +185,6 @@ public class DisenchantedRecipeProvider extends FabricRecipeProvider {
                         .save(this.output);
 
                 this.shaped(RecipeCategory.COMBAT, CHAIN_MAIL, 6)
-                        .group("equipment")
                         .pattern("IN ")
                         .pattern("NIN")
                         .pattern(" NI")
@@ -200,7 +194,6 @@ public class DisenchantedRecipeProvider extends FabricRecipeProvider {
                         .save(this.output);
 
                 this.shaped(RecipeCategory.COMBAT, REINFORCED_IRON_PLATING, 6)
-                        .group("equipment")
                         .pattern("II ")
                         .pattern("IDI")
                         .pattern(" II")
@@ -210,7 +203,6 @@ public class DisenchantedRecipeProvider extends FabricRecipeProvider {
                         .save(this.output);
 
                 this.shaped(RecipeCategory.COMBAT, GILDED_PLATING, 6)
-                        .group("equipment")
                         .pattern("GG ")
                         .pattern("GAG")
                         .pattern(" GG")
@@ -219,10 +211,37 @@ public class DisenchantedRecipeProvider extends FabricRecipeProvider {
                         .unlockedBy("has_iron", this.has(GOLD_INGOT))
                         .save(this.output);
 
-                //armor amour
+                //horse armor
+                this.shaped(RecipeCategory.COMBAT, COPPER_HORSE_ARMOR, 1)
+                        .pattern("X X")
+                        .pattern("XLX")
+                        .pattern("X X")
+                        .define('X',Ingredient.of(COPPER_PLATING))
+                        .define('L',Ingredient.of(LEATHER_HORSE_ARMOR))
+                        .unlockedBy("has_horse_armore", this.has(LEATHER_HORSE_ARMOR))
+                        .save(this.output);
+
+                this.shaped(RecipeCategory.COMBAT, IRON_HORSE_ARMOR, 1)
+                        .pattern("X X")
+                        .pattern("XLX")
+                        .pattern("X X")
+                        .define('X',Ingredient.of(REINFORCED_IRON_PLATING))
+                        .define('L',Ingredient.of(LEATHER_HORSE_ARMOR))
+                        .unlockedBy("has_horse_armore", this.has(LEATHER_HORSE_ARMOR))
+                        .save(this.output);
+
+                this.shaped(RecipeCategory.COMBAT, GOLDEN_HORSE_ARMOR, 1)
+                        .pattern("X X")
+                        .pattern("XLX")
+                        .pattern("X X")
+                        .define('X',Ingredient.of(GILDED_PLATING))
+                        .define('L',Ingredient.of(LEATHER_HORSE_ARMOR))
+                        .unlockedBy("has_horse_armore", this.has(LEATHER_HORSE_ARMOR))
+                        .save(this.output);
+
+                //humanoid amour
 
                 this.shaped(RecipeCategory.COMBAT, CHAINMAIL_BOOTS, 1)
-                        .group("equipment")
                         .pattern("X X")
                         .pattern("X X")
                         .define('X',Ingredient.of(CHAIN_MAIL))
@@ -230,7 +249,6 @@ public class DisenchantedRecipeProvider extends FabricRecipeProvider {
                         .save(this.output);
 
                 this.shaped(RecipeCategory.COMBAT, CHAINMAIL_LEGGINGS, 1)
-                        .group("equipment")
                         .pattern("XXX")
                         .pattern("X X")
                         .pattern("X X")
@@ -239,7 +257,6 @@ public class DisenchantedRecipeProvider extends FabricRecipeProvider {
                         .save(this.output);
 
                 this.shaped(RecipeCategory.COMBAT, CHAINMAIL_CHESTPLATE, 1)
-                        .group("equipment")
                         .pattern("X X")
                         .pattern("XXX")
                         .pattern("XXX")
@@ -248,7 +265,6 @@ public class DisenchantedRecipeProvider extends FabricRecipeProvider {
                         .save(this.output);
 
                 this.shaped(RecipeCategory.COMBAT, CHAINMAIL_HELMET, 1)
-                        .group("equipment")
                         .pattern("XXX")
                         .pattern("X X")
                         .define('X',Ingredient.of(CHAIN_MAIL))
@@ -257,7 +273,6 @@ public class DisenchantedRecipeProvider extends FabricRecipeProvider {
 
                 //heavy crystal
                 this.shaped(RecipeCategory.MISC, HEAVY_CRYSTAL, 1)
-                        .group("equipment")
                         .pattern(" D ")
                         .pattern("DAD")
                         .pattern(" D ")
@@ -271,7 +286,7 @@ public class DisenchantedRecipeProvider extends FabricRecipeProvider {
                 //tablets
 
                 this.shaped(RecipeCategory.MISC, OVERWORLD_TABLET, 1)
-                        .group("equipment")
+                        .group("tablets")
                         .pattern("A  ")
                         .pattern(" X ")
                         .pattern("  B")
@@ -282,7 +297,7 @@ public class DisenchantedRecipeProvider extends FabricRecipeProvider {
                         .save(this.output);
 
                 this.shaped(RecipeCategory.MISC, UNDERWORLD_TABLET, 1)
-                        .group("equipment")
+                        .group("tablets")
                         .pattern("A  ")
                         .pattern(" X ")
                         .pattern("  B")
@@ -336,7 +351,6 @@ public class DisenchantedRecipeProvider extends FabricRecipeProvider {
 
                 //mythics
                 this.shaped(RecipeCategory.MISC, ABYSSAL_FANG, 1)
-                        .group("equipment")
                         .pattern(" NC")
                         .pattern("NHN")
                         .pattern("CN ")
@@ -347,7 +361,6 @@ public class DisenchantedRecipeProvider extends FabricRecipeProvider {
                         .save(this.output);
 
                 this.shaped(RecipeCategory.MISC, FRACTURED_SHARD, 1)
-                        .group("equipment")
                         .pattern(" NC")
                         .pattern("NHN")
                         .pattern("CN ")
@@ -358,7 +371,6 @@ public class DisenchantedRecipeProvider extends FabricRecipeProvider {
                         .save(this.output);
 
                 this.shaped(RecipeCategory.MISC, INFERNAL_SHARD, 1)
-                        .group("equipment")
                         .pattern(" NC")
                         .pattern("NHN")
                         .pattern("CN ")

@@ -1,6 +1,6 @@
 {
   "type": "minecraft:crafting_shaped",
-  "group": "equipment",
+  "group": "tablets",
   "key": {
     "A": "disenchanted:fortress_tablet_fragment",
     "B": "disenchanted:bastion_tablet_fragment",

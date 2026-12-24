@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "L": "minecraft:leather_horse_armor",
+    "X": "disenchanted:gilded_plating"
+  },
+  "pattern": [
+    "X X",
+    "XLX",
+    "X X"
+  ],
+  "result": {
+    "id": "minecraft:golden_horse_armor"
+  }
+}
