@@ -50,7 +50,6 @@ public class DefaultItemComponentListener {
             
             context.modify(Items.VILLAGER_SPAWN_EGG, builder -> modifyVillagerSpawnEgg(builder));
             context.modify(Items.GOAT_HORN, builder -> modifyGoatHorn(builder));
-            context.modify(Items.NETHERITE_HORSE_ARMOR, builder -> modifyNetheriteHorseArmor(builder));
 
             context.modify(Items.WIND_CHARGE, builder -> modifyWindCharge(builder));
             context.modify(Items.GOLDEN_APPLE, builder -> modifyGoldenApple(builder));
@@ -95,6 +94,12 @@ public class DefaultItemComponentListener {
             context.modify(Items.NETHERITE_LEGGINGS, builder -> modifyNetheriteLeggings(builder));
             context.modify(Items.NETHERITE_CHESTPLATE, builder -> modifyNetheriteChestplate(builder));
             context.modify(Items.NETHERITE_HELMET, builder -> modifyNetheriteHelmet(builder));
+
+            context.modify(Items.LEATHER_HORSE_ARMOR, builder -> modifyLeatherHorseArmor(builder));
+            context.modify(Items.COPPER_HORSE_ARMOR, builder -> modifyCopperHorseArmor(builder));
+            context.modify(Items.IRON_HORSE_ARMOR, builder -> modifyIronHorseArmor(builder));
+            context.modify(Items.GOLDEN_HORSE_ARMOR, builder -> modifyGoldenHorseArmor(builder));
+            context.modify(Items.NETHERITE_HORSE_ARMOR, builder -> modifyNetheriteHorseArmor(builder));
 
             BuiltInRegistries.ITEM.forEach(item -> {
                 ItemStack stack = new ItemStack(item);
@@ -433,46 +438,6 @@ public class DefaultItemComponentListener {
 
     private static void modifyEnderPearl(DataComponentMap.Builder builder) {
         builder.set(USE_COOLDOWN, new UseCooldown(60.0F));
-    }
-
-    private static void modifyNetheriteHorseArmor(DataComponentMap.Builder builder) {
-
-        builder.set(ATTRIBUTE_MODIFIERS, ItemAttributeModifiers.builder()
-                .add(
-                        Attributes.ARMOR,
-                        new AttributeModifier(
-                                DisenchantedMain.id("armor"),
-                                19,
-                                AttributeModifier.Operation.ADD_VALUE
-                        ),
-                        EquipmentSlotGroup.ARMOR
-                ).add(
-                        Attributes.ARMOR_TOUGHNESS,
-                        new AttributeModifier(
-                                DisenchantedMain.id("toughness"),
-                                3,
-                                AttributeModifier.Operation.ADD_VALUE
-                        ),
-                        EquipmentSlotGroup.ARMOR
-                ).add(
-                        Attributes.KNOCKBACK_RESISTANCE,
-                        new AttributeModifier(
-                                DisenchantedMain.id("kbres"),
-                                0.1,
-                                AttributeModifier.Operation.ADD_VALUE
-                        ),
-                        EquipmentSlotGroup.ARMOR
-                ).add(
-                        Attributes.MOVEMENT_SPEED,
-                        new AttributeModifier(
-                                DisenchantedMain.id("speed"),
-                                -0.25,
-                                AttributeModifier.Operation.ADD_MULTIPLIED_BASE
-                        ),
-                        EquipmentSlotGroup.ARMOR
-                ).build()
-        );
-
     }
 
     //Leather Armour
@@ -1578,5 +1543,165 @@ public class DefaultItemComponentListener {
         ItemEnchantments.Mutable mutableEnchantments = new ItemEnchantments.Mutable(itemEnchantments);
 
     }
+
+
+    //horse armor
+
+    private static void modifyLeatherHorseArmor(DataComponentMap.Builder builder) {
+
+        builder.set(ATTRIBUTE_MODIFIERS, ItemAttributeModifiers.builder()
+                .add(
+                        Attributes.ARMOR,
+                        new AttributeModifier(
+                                DisenchantedMain.id("armor"),
+                                3,
+                                AttributeModifier.Operation.ADD_VALUE
+                        ),
+                        EquipmentSlotGroup.ARMOR
+                ).add(
+                        Attributes.FALL_DAMAGE_MULTIPLIER,
+                        new AttributeModifier(
+                                DisenchantedMain.id("feather_fall"),
+                                -0.5,
+                                AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL
+                        ),
+                        EquipmentSlotGroup.ARMOR
+                ).add(
+                        Attributes.SAFE_FALL_DISTANCE,
+                        new AttributeModifier(
+                                DisenchantedMain.id("soft_landing"),
+                                3,
+                                AttributeModifier.Operation.ADD_VALUE
+                        ),
+                        EquipmentSlotGroup.ARMOR
+                )
+                .build()
+        );
+
+    }
+
+    private static void modifyCopperHorseArmor(DataComponentMap.Builder builder) {
+
+        builder.set(ATTRIBUTE_MODIFIERS, ItemAttributeModifiers.builder()
+                .add(
+                        Attributes.ARMOR,
+                        new AttributeModifier(
+                                DisenchantedMain.id("armor"),
+                                4,
+                                AttributeModifier.Operation.ADD_VALUE
+                        ),
+                        EquipmentSlotGroup.ARMOR
+                ).add(
+                        Attributes.WATER_MOVEMENT_EFFICIENCY,
+                        new AttributeModifier(
+                                DisenchantedMain.id("depth_strider"),
+                                1,
+                                AttributeModifier.Operation.ADD_VALUE
+                        ),
+                        EquipmentSlotGroup.ARMOR
+                ).add(
+                        Attributes.OXYGEN_BONUS,
+                        new AttributeModifier(
+                                DisenchantedMain.id("respiration"),
+                                3,
+                                AttributeModifier.Operation.ADD_VALUE
+                        ),
+                        EquipmentSlotGroup.ARMOR
+                )
+                .build()
+        );
+
+    }
+
+    private static void modifyIronHorseArmor(DataComponentMap.Builder builder) {
+
+        builder.set(ATTRIBUTE_MODIFIERS, ItemAttributeModifiers.builder()
+                .add(
+                        Attributes.ARMOR,
+                        new AttributeModifier(
+                                DisenchantedMain.id("armor"),
+                                7,
+                                AttributeModifier.Operation.ADD_VALUE
+                        ),
+                        EquipmentSlotGroup.ARMOR
+                )
+                .build()
+        );
+
+    }
+
+    private static void modifyGoldenHorseArmor(DataComponentMap.Builder builder) {
+
+        builder.set(ATTRIBUTE_MODIFIERS, ItemAttributeModifiers.builder()
+                .add(
+                        Attributes.ARMOR,
+                        new AttributeModifier(
+                                DisenchantedMain.id("armor"),
+                                5,
+                                AttributeModifier.Operation.ADD_VALUE
+                        ),
+                        EquipmentSlotGroup.ARMOR
+                ).add(
+                        Attributes.MOVEMENT_SPEED,
+                        new AttributeModifier(
+                                DisenchantedMain.id("speed"),
+                                0.1,
+                                AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL
+                        ),
+                        EquipmentSlotGroup.ARMOR
+                ).add(
+                        Attributes.STEP_HEIGHT,
+                        new AttributeModifier(
+                                DisenchantedMain.id("legs"),
+                                0.5,
+                                AttributeModifier.Operation.ADD_VALUE
+                        ),
+                        EquipmentSlotGroup.ARMOR
+                )
+                .build()
+        );
+
+    }
+
+    private static void modifyNetheriteHorseArmor(DataComponentMap.Builder builder) {
+
+        builder.set(ATTRIBUTE_MODIFIERS, ItemAttributeModifiers.builder()
+                .add(
+                        Attributes.ARMOR,
+                        new AttributeModifier(
+                                DisenchantedMain.id("armor"),
+                                19,
+                                AttributeModifier.Operation.ADD_VALUE
+                        ),
+                        EquipmentSlotGroup.ARMOR
+                ).add(
+                        Attributes.ARMOR_TOUGHNESS,
+                        new AttributeModifier(
+                                DisenchantedMain.id("toughness"),
+                                3,
+                                AttributeModifier.Operation.ADD_VALUE
+                        ),
+                        EquipmentSlotGroup.ARMOR
+                ).add(
+                        Attributes.KNOCKBACK_RESISTANCE,
+                        new AttributeModifier(
+                                DisenchantedMain.id("kbres"),
+                                0.1,
+                                AttributeModifier.Operation.ADD_VALUE
+                        ),
+                        EquipmentSlotGroup.ARMOR
+                ).add(
+                        Attributes.MOVEMENT_SPEED,
+                        new AttributeModifier(
+                                DisenchantedMain.id("speed"),
+                                -0.25,
+                                AttributeModifier.Operation.ADD_MULTIPLIED_BASE
+                        ),
+                        EquipmentSlotGroup.ARMOR
+                ).build()
+        );
+
+    }
+
 
 }
