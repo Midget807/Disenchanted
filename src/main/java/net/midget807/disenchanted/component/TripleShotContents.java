@@ -258,26 +258,31 @@ public class TripleShotContents implements ContainerComponent<TripleShotContents
 
         public int tryTransfer(final Slot slot, final Player player) {
             ItemStack other = slot.getItem();
+            ItemStack matching = ItemStack.EMPTY;
             boolean matches = false;
-            if (this.size() >= 3) {
-                for (ItemStack item : this.items) {
-                    if (ItemStack.isSameItemSameComponents(other, item)) {
-                        matches = true;
-                    }
-                    if (matches) {
-                        break;
-                    }
+            int index = -1;
+            for (ItemStack item : this.items) {
+                if (ItemStack.isSameItemSameComponents(other, item)) {
+                    matching = item;
+                    index = this.items.indexOf(item);
+                    matches = true;
                 }
-                if (!matches) {
-                    return 0;
+                if (matches) {
+                    break;
                 }
+            }
+            if (this.size() >= 3 && !matches) {
+                return 0;
             }
             DataResult<Fraction> itemWeight = TripleShotContents.getWeight(other);
             if (itemWeight.isError()) {
                 return 0;
             }
 
-            int maxAmount = this.getMaxAmountToAdd(itemWeight.getOrThrow());
+            int maxAmount = Math.min(this.nestCounts(other, index), this.getMaxAmountToAdd(itemWeight.getOrThrow()));
+            if (!matching.isEmpty() && matching.getCount() >= matching.getMaxStackSize()) {
+                maxAmount = 0;
+            }
             return TripleShotContents.canItemBeInCrossbow(other) ? this.tryInsert(slot.safeTake(other.getCount(), maxAmount, player)) : 0;
         }
 

@@ -205,10 +205,8 @@ public class ArmorBoxItem extends Item {
             inventory.setItem(i, newArmorStack);
         }
         handStack.set(DisenchantedDataComponents.ARMOR_BOX_CONTENTS, newBoxContents);
-        if (level instanceof ServerLevel) {
-            for (SoundEvent soundEvent : equipSounds) {
-                level.playSound(null, player.getX(), player.getY(), player.getX(), soundEvent, SoundSource.PLAYERS, 1.0f, 1.0f);
-            }
+        for (SoundEvent soundEvent : equipSounds) {
+            level.playSound(null, player.getOnPos(), soundEvent, SoundSource.PLAYERS, 1.0f, 1.0f);
         }
         player.getCooldowns().addCooldown(handStack, 100);
         return InteractionResult.SUCCESS;

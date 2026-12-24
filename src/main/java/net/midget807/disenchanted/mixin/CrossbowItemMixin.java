@@ -90,8 +90,6 @@ public abstract class CrossbowItemMixin extends ProjectileWeaponItem implements 
 
         ItemStack used = hasInfiniteMats ? projectile.copyWithCount(1) : projectile.split(1);
         if (checkTripleShotContents) {
-            projectile = contents.items().get(index).create();
-            used = hasInfiniteMats ? projectile.copyWithCount(1) : projectile.split(1);
             List<ItemStackTemplate> newContents = new ArrayList<>(contents.items());
             if (projectile.isEmpty()) {
                 newContents.remove(index);
