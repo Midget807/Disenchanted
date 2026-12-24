@@ -23,12 +23,16 @@ import net.midget807.disenchanted.item.arrow.FrostArrowItem;
 import net.midget807.disenchanted.item.arrow.MagicArrowItem;
 import net.midget807.disenchanted.item.arrow.RicochetArrowItem;
 import net.midget807.disenchanted.item.arrow.WarpArrowItem;
+import net.midget807.disenchanted.item.charter.ContractItem;
+import net.midget807.disenchanted.item.charter.SignedContractItem;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderSet;
 import net.minecraft.core.Registry;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.TextColor;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.Item;
@@ -131,6 +135,14 @@ public class DisenchantedItems {
             properties
                     .stacksTo(1)
                     .component(DisenchantedDataComponents.ARMOR_BOX_CONTENTS, ArmorBoxContents.EMPTY)
+    ));
+
+    // Charter hehehehe
+    public static final Item CONTRACT = register("contract", properties -> new ContractItem(
+            properties
+    ));
+    public static final Item SIGNED_CONTRACT = register("signed_contract", properties -> new SignedContractItem(
+            properties.component(DisenchantedDataComponents.SIGNED_CONTRACT_SUBTEXT, Component.translatable("item.disenchanted.charter.signed_contract.subtext.null").withColor(TextColor.GRAY))
     ));
 
     private static Item register(String name, Function<Item.Properties, Item> function) {

@@ -11,6 +11,8 @@ import net.midget807.disenchanted.component.TripleShotProjectiles;
 import net.minecraft.core.Registry;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.ComponentSerialization;
 import net.minecraft.network.codec.ByteBufCodecs;
 
 import java.util.function.UnaryOperator;
@@ -39,6 +41,9 @@ public class DisenchantedDataComponents {
     /*public static final DataComponentType<SackContents> SACK_CONTENTS = register(
             "armor_box_contents", b -> b.persistent(SackContents.CODEC).networkSynchronized(SackContents.STREAM_CODEC).cacheEncoding()
     );*/
+    public static final DataComponentType<Component> SIGNED_CONTRACT_SUBTEXT = register(
+            "signed_contract_subtext", b -> b.persistent(ComponentSerialization.CODEC).networkSynchronized(ComponentSerialization.STREAM_CODEC).cacheEncoding()
+    );
 
     private static <T> DataComponentType<T> register(final String name, final UnaryOperator<DataComponentType.Builder<T>> builder) {
         return Registry.register(BuiltInRegistries.DATA_COMPONENT_TYPE, DisenchantedMain.id(name), builder.apply(DataComponentType.builder()).build());
