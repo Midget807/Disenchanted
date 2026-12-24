@@ -6,6 +6,7 @@ import net.midget807.disenchanted.registry.DisenchantedItems;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.TextColor;
 import net.minecraft.server.MinecraftServer;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -29,6 +30,8 @@ public class ContractItem extends Item {
             ItemStack contract = new ItemStack(DisenchantedItems.SIGNED_CONTRACT);
             contract.set(DisenchantedDataComponents.SIGNED_CONTRACT_SUBTEXT, Component.translatable("item.disenchanted.charter.signed_contract.subtext.signed").append(player.getDisplayName()).withColor(TextColor.GRAY));
             player.setItemSlot(hand == InteractionHand.MAIN_HAND ? EquipmentSlot.MAINHAND : EquipmentSlot.OFFHAND, contract);
+            level.playSound(null, player.getOnPos(), SoundEvents.UI_CARTOGRAPHY_TABLE_TAKE_RESULT, player.getSoundSource(), 1.0F, 1.0F);
+            level.playSound(null, player.getOnPos(), SoundEvents.ENCHANTMENT_TABLE_USE, player.getSoundSource(), 1.0F, 1.0F);
         }
         return InteractionResult.SUCCESS;
     }
