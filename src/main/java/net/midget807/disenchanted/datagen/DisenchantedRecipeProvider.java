@@ -137,6 +137,16 @@ public class DisenchantedRecipeProvider extends FabricRecipeProvider {
                         .unlockedBy("has_high_tensile_string", this.has(HIGH_TENSILE_STRING))
                         .save(this.output);
 
+                this.shaped(RecipeCategory.COMBAT, ARMOR_BOX, 1)
+                        .pattern(" A ")
+                        .pattern("PCP")
+                        .define('A', ARMOR_STAND)
+                        .define('C', CHEST)
+                        .define('P', COPPER_PLATING)
+                        .unlockedBy("has_chest", this.has(CHEST))
+                        .save(this.output);
+
+
                 this.shaped(RecipeCategory.MISC, COBWEB, 1)
                         .pattern("X X")
                         .pattern(" X ")

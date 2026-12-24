@@ -1,4 +1,5 @@
 // 26.3	-999999999-01-01T00:00:00	Disenchanted/Disenchanted Recipes
+0526adbf4949a3ab51b20599676a51f45eefabbe data/disenchanted/advancement/recipes/combat/armor_box.json
 abbc13ce25367d8a1410cb871e5a14bd93831008 data/disenchanted/advancement/recipes/combat/arrow_fletching.json
 e9ebf99925188200f8c32f3ed529d5fe270182df data/disenchanted/advancement/recipes/combat/chain_mail.json
 aa0bc6e91162a35a0312a20827c972c548e642ec data/disenchanted/advancement/recipes/combat/chainmail_boots.json
@@ -41,6 +42,7 @@ bb1c74b8a83988bb5afab7afdaea3c70faf9231e data/disenchanted/advancement/recipes/m
 f6ed20db608e9f9da1f4eb9443d0c93a34a18514 data/disenchanted/advancement/recipes/misc/underworld_tablet.json
 e5fd18c8a93e4411f699a84a36da433724eaa5e8 data/disenchanted/recipe/abyssal_fang.json
 757743316b4260e4aaa5b3915be2b1aa9801af48 data/disenchanted/recipe/amethyst_shard.json
+5a2d16d65499131b0ecd147c0643cdd090de4438 data/disenchanted/recipe/armor_box.json
 dd1347718a27ee79d588c04e2ed58b4e3a684d11 data/disenchanted/recipe/arrow_fletching.json
 0450947b3e9b33d321ed0d1db2b27f1e9b310305 data/disenchanted/recipe/chain_mail.json
 c542d45d9ac52b82843f78bbb3fe5fe5a8a2a173 data/disenchanted/recipe/chainmail_boots.json
