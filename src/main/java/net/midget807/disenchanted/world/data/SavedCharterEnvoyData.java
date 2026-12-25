@@ -7,6 +7,7 @@ import net.midget807.disenchanted.DisenchantedMain;
 import net.midget807.disenchanted.networking.payload.s2c.SyncSavedEnvoyDataPayload;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.saveddata.SavedData;
 import net.minecraft.world.level.saveddata.SavedDataType;
 
@@ -103,6 +104,19 @@ public class SavedCharterEnvoyData extends SavedData {
         for (ServerPlayer serverPlayer : server.getPlayerList().getPlayers()) {
             ServerPlayNetworking.send(serverPlayer, new SyncSavedEnvoyDataPayload(this.envoys));
         }
+    }
+
+    public static boolean contains(MinecraftServer server, Player player) {
+        SavedCharterEnvoyData data = getEnvoyData(server);
+        return data.containsEnvoy(player.getUUID());
+    }
+    public static boolean contains(MinecraftServer server, UUID playerUUID) {
+        SavedCharterEnvoyData data = getEnvoyData(server);
+        return data.containsEnvoy(playerUUID);
+    }
+    public static boolean contains(MinecraftServer server, String playerUUID) {
+        SavedCharterEnvoyData data = getEnvoyData(server);
+        return data.containsEnvoy(playerUUID);
     }
 
     public static class ClientData {

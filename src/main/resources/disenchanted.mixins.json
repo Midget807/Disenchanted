@@ -8,6 +8,7 @@
     "ChestMenuMixin",
     "CrossbowItemMixin",
     "EnchantingTableBlockMixin",
+    "FoodDataMixin",
     "GrindstoneBlockMixin",
     "HealOrHarmMobEffectMixin",
     "ItemMixin",
