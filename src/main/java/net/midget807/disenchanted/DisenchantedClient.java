@@ -8,11 +8,13 @@ import net.midget807.disenchanted.entity.client.FrostArrowRenderer;
 import net.midget807.disenchanted.entity.client.MagicArrowRenderer;
 import net.midget807.disenchanted.entity.client.RicochetArrowRenderer;
 import net.midget807.disenchanted.entity.client.WarpArrowRenderer;
+import net.midget807.disenchanted.event.client.ClientTickEventListener;
 import net.midget807.disenchanted.event.client.ClientTooltipComponentListener;
 import net.midget807.disenchanted.particle.SonarPulseParticle;
 import net.midget807.disenchanted.registry.DisenchantedEntities;
 import net.midget807.disenchanted.registry.DisenchantedMenus;
 import net.midget807.disenchanted.registry.DisenchantedParticles;
+import net.midget807.disenchanted.registry.client.DisenchantedKeys;
 import net.midget807.disenchanted.screen.FletchingScreen;
 import net.minecraft.client.gui.screens.MenuScreens;
 import net.minecraft.client.renderer.entity.EntityRenderers;
@@ -20,6 +22,8 @@ import net.minecraft.client.renderer.entity.EntityRenderers;
 public class DisenchantedClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
+        DisenchantedKeys.registerModKeys();
+
         MenuScreens.register(DisenchantedMenus.FLETCHING, FletchingScreen::new);
 
         EntityRenderers.register(DisenchantedEntities.FROST_ARROW, FrostArrowRenderer::new);
@@ -32,5 +36,6 @@ public class DisenchantedClient implements ClientModInitializer {
         ParticleProviderRegistry.getInstance().register(DisenchantedParticles.SONAR_PULSE, SonarPulseParticle.Provider::new);
 
         ClientTooltipComponentListener.execute();
+        ClientTickEventListener.execute();
     }
 }

@@ -14,6 +14,7 @@
     "ItemStackMixin",
     "MaceDamageCapMixin",
     "MobEffectsMixin",
+    "PlayerMixin",
     "PufferfishMixin",
     "SpawnEggItemMixin",
     "accessor.AbstractArrowAccessor",

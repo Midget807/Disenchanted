@@ -91,6 +91,8 @@ public class EnvoyAscensionManager extends SavedData {
         return server.getDataStorage().computeIfAbsent(TYPE);
     }
 
+
+    /**EVENT*/
     public static class EnvoyAscensionEvent {
         public static final Codec<EnvoyAscensionEvent> CODEC = RecordCodecBuilder.create(
                 i -> i.group(
@@ -235,7 +237,7 @@ public class EnvoyAscensionManager extends SavedData {
                 serverPlayer.playSound(SoundEvents.LIGHTNING_BOLT_THUNDER, 1.0F, 1.0F);
             }
             SavedCharterEnvoyData envoyData = SavedCharterEnvoyData.getEnvoyData(level.getServer());
-            envoyData.addEnvoy(this.player);
+            envoyData.addEnvoy(level.getServer(), this.player);
             this.discard(level);
         }
     }

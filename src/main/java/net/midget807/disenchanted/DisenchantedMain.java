@@ -6,6 +6,7 @@ import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.midget807.disenchanted.event.DefaultItemComponentListener;
 import net.midget807.disenchanted.event.DisenchantedItemComponentListener;
 import net.midget807.disenchanted.event.LootTableListener;
+import net.midget807.disenchanted.event.ServerLifecycleEventListener;
 import net.midget807.disenchanted.event.ServerTickEventListener;
 import net.midget807.disenchanted.event.UseBlockListener;
 import net.midget807.disenchanted.item.MaceCooldownEvents;
@@ -51,6 +52,7 @@ public class DisenchantedMain implements ModInitializer {
 		UseBlockListener.execute();
 		LootTableListener.execute();
 		ServerTickEventListener.execute();
+		ServerLifecycleEventListener.execute();
 
 		ServerLifecycleEvents.SERVER_STARTED.register(RitualManager::load);
 		ServerTickEvents.END_SERVER_TICK.register(RitualManager::tick);

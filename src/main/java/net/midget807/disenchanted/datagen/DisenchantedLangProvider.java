@@ -3,10 +3,11 @@ package net.midget807.disenchanted.datagen;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricLanguageProvider;
 import net.midget807.disenchanted.registry.DisenchantedSounds;
+import net.midget807.disenchanted.registry.client.DisenchantedKeys;
 import net.midget807.disenchanted.util.DisenchantedTextUtil;
+import net.minecraft.client.KeyMapping;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.item.Item;
@@ -118,6 +119,9 @@ public class DisenchantedLangProvider extends FabricLanguageProvider {
 
         translationBuilder.add("item.disenchanted.charter.signed_contract.subtext.null", "This contract is sealed but unsigned.");
         translationBuilder.add("item.disenchanted.charter.signed_contract.subtext.signed", "Signed by: ");
+
+        translationBuilder.add("key.category.disenchanted.main", "Disenchanted");
+        addKey(translationBuilder, DisenchantedKeys.TOGGLE_ENVOY_REVEAL, "Toggle Envoy Reveal");
     }
 
     /** Adds translation for Smithing Template tooltips. Uses the prepended string of <blockquote><pre>"item.disenchanted.smithing_template."</pre></blockquote>. <br>
@@ -187,5 +191,9 @@ public class DisenchantedLangProvider extends FabricLanguageProvider {
     public static void addSoundEvent(TranslationBuilder translationBuilder, SoundEvent soundEvent, String translation) {
         Identifier identifier = BuiltInRegistries.SOUND_EVENT.getKey(soundEvent);
         translationBuilder.add("sound.disenchanted." + identifier.getPath(), translation);
+    }
+
+    public static void addKey(TranslationBuilder translationBuilder, KeyMapping key, String translation) {
+        translationBuilder.add(key.getName(), translation);
     }
 }

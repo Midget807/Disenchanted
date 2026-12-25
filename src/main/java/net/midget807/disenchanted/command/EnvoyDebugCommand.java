@@ -38,7 +38,7 @@ public class EnvoyDebugCommand {
     private static int executeRemoveAll(CommandContext<CommandSourceStack> context) {
         MinecraftServer server = context.getSource().getServer();
         SavedCharterEnvoyData savedEnvoys = SavedCharterEnvoyData.getEnvoyData(server);
-        savedEnvoys.clear();
+        savedEnvoys.clear(server);
         context.getSource().sendSuccess(() -> Component.literal("Removed all envoys"), true);
         return 1;
     }
@@ -49,7 +49,7 @@ public class EnvoyDebugCommand {
 
         for (ServerPlayer player : players) {
             if (!savedEnvoys.containsEnvoy(player.getUUID())) {
-                savedEnvoys.addEnvoy(player.getUUID());
+                savedEnvoys.addEnvoy(server, player.getUUID());
                 context.getSource().sendSuccess(() -> Component.literal("Added ").append(player.getDisplayName().getString()).append(Component.literal("to envoys")), true);
             }
         }
@@ -62,7 +62,7 @@ public class EnvoyDebugCommand {
 
         for (ServerPlayer player : players) {
             if (savedEnvoys.containsEnvoy(player.getUUID())) {
-                savedEnvoys.removeEnvoy(player.getUUID());
+                savedEnvoys.removeEnvoy(server, player.getUUID());
                 context.getSource().sendSuccess(() -> Component.literal("Removed ").append(player.getDisplayName().getString()).append(Component.literal("from envoys")), true);
             }
         }

@@ -1,8 +1,12 @@
 package net.midget807.disenchanted.world.data;
 
 import com.mojang.serialization.Codec;
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.midget807.disenchanted.DisenchantedMain;
+import net.midget807.disenchanted.networking.payload.s2c.SyncSavedEnvoyDataPayload;
 import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.saveddata.SavedData;
 import net.minecraft.world.level.saveddata.SavedDataType;
 
@@ -39,37 +43,37 @@ public class SavedCharterEnvoyData extends SavedData {
         return uuids;
     }
 
-    public void addEnvoy(String uuid) {
+    public void addEnvoy(MinecraftServer server, String uuid) {
         this.envoys.add(uuid);
-        setDirty();
+        setDirty(server);
     }
-    public void addEnvoy(UUID uuid) {
+    public void addEnvoy(MinecraftServer server, UUID uuid) {
         this.envoys.add(uuid.toString());
-        setDirty();
+        setDirty(server);
     }
 
-    public boolean removeEnvoy(String uuid) {
+    public boolean removeEnvoy(MinecraftServer server, String uuid) {
         boolean remove = this.envoys.remove(uuid);
-        setDirty();
+        setDirty(server);
         return remove;
     }
-    public boolean removeEnvoy(UUID uuid) {
+    public boolean removeEnvoy(MinecraftServer server, UUID uuid) {
         boolean remove = this.envoys.remove(uuid.toString());
-        setDirty();
+        setDirty(server);
         return remove;
     }
 
-    public void setEnvoys(List<String> envoys) {
+    public void setEnvoys(MinecraftServer server, List<String> envoys) {
         this.envoys = envoys;
-        setDirty();
+        setDirty(server);
     }
-    public void setEnvoyUUIDs(List<UUID> envoys) {
+    public void setEnvoyUUIDs(MinecraftServer server, List<UUID> envoys) {
         List<String> strings = new ArrayList<>();
         for (UUID uuid : envoys) {
             strings.add(uuid.toString());
         }
         this.envoys = strings;
-        setDirty();
+        setDirty(server);
     }
 
     public boolean containsEnvoy(String uuid) {
@@ -79,9 +83,9 @@ public class SavedCharterEnvoyData extends SavedData {
         return this.envoys.contains(uuid.toString());
     }
 
-    public void clear() {
+    public void clear(MinecraftServer server) {
         this.envoys.clear();
-        setDirty();
+        setDirty(server);
     }
 
     public static SavedCharterEnvoyData getEnvoyData(MinecraftServer server) {
@@ -93,4 +97,27 @@ public class SavedCharterEnvoyData extends SavedData {
         return server.getDataStorage().computeIfAbsent(TYPE);
     }
 
+
+    public void setDirty(MinecraftServer server) {
+        setDirty();
+        for (ServerPlayer serverPlayer : server.getPlayerList().getPlayers()) {
+            ServerPlayNetworking.send(serverPlayer, new SyncSavedEnvoyDataPayload(this.envoys));
+        }
+    }
+
+    public static class ClientData {
+        public static List<String> envoys = new ArrayList<String>();
+
+        public static boolean containsEnvoy(String uuid) {
+            return envoys.contains(uuid);
+        }
+        public static boolean containsEnvoy(UUID uuid) {
+            return envoys.contains(uuid.toString());
+        }
+
+        public static void update(List<String> uuids) {
+            envoys.clear();
+            envoys.addAll(uuids);
+        }
+    }
 }
