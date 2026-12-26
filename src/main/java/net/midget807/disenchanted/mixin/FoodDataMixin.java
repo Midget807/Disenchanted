@@ -1,6 +1,5 @@
 package net.midget807.disenchanted.mixin;
 
-import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import net.midget807.disenchanted.world.data.SavedCharterEnvoyData;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.food.FoodData;
