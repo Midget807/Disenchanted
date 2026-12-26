@@ -10,7 +10,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(FoodData.class)
-public class FoodDataMixin {
+public abstract class FoodDataMixin {
     @Shadow
     private int foodLevel;
 
