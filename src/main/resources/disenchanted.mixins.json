@@ -8,20 +8,27 @@
     "ChestMenuMixin",
     "CrossbowItemMixin",
     "EnchantingTableBlockMixin",
+    "EntityArgumentMixin",
     "FoodDataMixin",
     "GrindstoneBlockMixin",
     "HealOrHarmMobEffectMixin",
     "ItemMixin",
     "ItemStackMixin",
+    "LivingEntityMixin",
     "MaceDamageCapMixin",
     "MobEffectsMixin",
+    "PlayerAdvancementsMixin",
+    "PlayerListMixin",
     "PlayerMixin",
     "PufferfishMixin",
+    "ServerGamePacketListenerImplMixin",
+    "ServerPlayerMixin",
     "SpawnEggItemMixin",
     "accessor.AbstractArrowAccessor",
     "accessor.CrossbowItemAccessor",
     "accessor.ProjectileAccessor",
-    "accessor.RecipeManagerAccessor"
+    "accessor.RecipeManagerAccessor",
+    "accessor.ServerPlayerAccessor"
   ],
   "injectors": {
     "defaultRequire": 1
@@ -33,6 +40,8 @@
     "client.AbstractClientPlayerMixin",
     "client.AbstractContainerScreenMixin",
     "client.AvatarRendererMixin",
-    "client.ChargeMixin"
+    "client.ChargeMixin",
+    "client.LevelExtractorMixin",
+    "client.PlayerTabOverlayMixin"
   ]
 }

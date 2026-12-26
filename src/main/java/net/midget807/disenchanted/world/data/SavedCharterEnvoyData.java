@@ -7,9 +7,12 @@ import net.midget807.disenchanted.DisenchantedMain;
 import net.midget807.disenchanted.networking.payload.s2c.SyncSavedEnvoyDataPayload;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.saveddata.SavedData;
 import net.minecraft.world.level.saveddata.SavedDataType;
+import org.w3c.dom.Attr;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -49,8 +52,7 @@ public class SavedCharterEnvoyData extends SavedData {
         setDirty(server);
     }
     public void addEnvoy(MinecraftServer server, UUID uuid) {
-        this.envoys.add(uuid.toString());
-        setDirty(server);
+        addEnvoy(server, uuid.toString());
     }
 
     public boolean removeEnvoy(MinecraftServer server, String uuid) {
@@ -59,9 +61,7 @@ public class SavedCharterEnvoyData extends SavedData {
         return remove;
     }
     public boolean removeEnvoy(MinecraftServer server, UUID uuid) {
-        boolean remove = this.envoys.remove(uuid.toString());
-        setDirty(server);
-        return remove;
+        return removeEnvoy(server, uuid.toString());
     }
 
     public void setEnvoys(MinecraftServer server, List<String> envoys) {
@@ -73,8 +73,7 @@ public class SavedCharterEnvoyData extends SavedData {
         for (UUID uuid : envoys) {
             strings.add(uuid.toString());
         }
-        this.envoys = strings;
-        setDirty(server);
+        this.setEnvoys(server, strings);
     }
 
     public boolean containsEnvoy(String uuid) {

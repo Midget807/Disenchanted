@@ -29,7 +29,7 @@ public abstract class AbstractClientPlayerMixin extends Player implements Client
     @Override
     public boolean shouldRender(double camX, double camY, double camZ) {
         if (SavedCharterEnvoyData.ClientData.containsEnvoy(this.uuid)) {
-            return !((PlayerInjector) this).disenchanted$shouldForceEnvoyReveal();
+            //return !((PlayerInjector) this).disenchanted$shouldForceEnvoyReveal();
         }
 
         return super.shouldRender(camX, camY, camZ);
