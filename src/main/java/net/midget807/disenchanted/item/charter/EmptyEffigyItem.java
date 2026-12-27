@@ -13,7 +13,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 
 public class EmptyEffigyItem extends Item {
-    public static final int MAX_SOUL_COUNT = 20;
+    public static final int MAX_SOUL_COUNT = 10;
 
     public EmptyEffigyItem(Properties properties) {
         super(properties);
