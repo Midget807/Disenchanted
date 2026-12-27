@@ -45,9 +45,20 @@ public abstract class AbstractClientPlayerMixin extends Player implements Client
     private void disenchanted$envoySkin(CallbackInfoReturnable<PlayerSkin> cir) {
         PlayerInfo info = this.getPlayerInfo();
         if (SavedCharterEnvoyData.ClientData.containsEnvoy(this.uuid)) {
+            String path = "entity/player/";
+            if (info == null) {
+                path = path.concat("wide");
+            }
+            if (info.getSkin().model() == PlayerModelType.SLIM) {
+                path = path.concat("slim");
+            }
+            if (info.getSkin().model() == PlayerModelType.WIDE) {
+                path = path.concat("wide");
+            }
+            path = path.concat("/envoy");
             PlayerSkin envoySkin = new PlayerSkin(
                     new ClientAsset.ResourceTexture(DisenchantedMain.id(
-                            "entity/player/".concat(info == null || info.getSkin().model() == PlayerModelType.SLIM ? "slim" : "wide" + "/envoy")
+                            path
                     )),
                     null,
                     null,
