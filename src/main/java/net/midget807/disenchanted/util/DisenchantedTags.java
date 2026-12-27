@@ -88,6 +88,7 @@ public class DisenchantedTags {
         public static final TagKey<Item> NO_ENDERCHEST = createTag("no_enderchest");
 
         public static final TagKey<Item> SOUL_STEEL_MATERIALS = createTag("soul_steel_materials");
+        public static final TagKey<Item> LOCKED_BEHIND_ENVOY = createTag("locked_behind_envoy");
 
         private static TagKey<Item> createTag(String name) {
             return TagKey.create(Registries.ITEM, DisenchantedMain.id(name));

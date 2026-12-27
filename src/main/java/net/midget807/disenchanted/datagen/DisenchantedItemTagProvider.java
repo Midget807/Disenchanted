@@ -393,5 +393,8 @@ public class DisenchantedItemTagProvider extends FabricTagsProvider.ItemTagsProv
                 );
 
         tag(NO_ENDERCHEST).addTag(MYTHICS);
+
+        tag(LOCKED_BEHIND_ENVOY)
+                .add(getResourceKey(CONTRACT));
     }
 }

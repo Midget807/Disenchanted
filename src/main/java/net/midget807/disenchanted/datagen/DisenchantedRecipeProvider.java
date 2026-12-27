@@ -392,10 +392,10 @@ public class DisenchantedRecipeProvider extends FabricRecipeProvider {
                         .pattern(" SH")
                         .pattern("CEC")
                         .pattern("HS ")
-                        .define('E',Ingredient.of(ECHO_SHARD))
-                        .define('S',Ingredient.of(PRISMARINE_SHARD))
-                        .define('C',Ingredient.of(PRISMARINE_CRYSTALS))
-                        .define('H',Ingredient.of(HEAVY_CRYSTAL))
+                        .define('E', Ingredient.of(ECHO_SHARD))
+                        .define('S', Ingredient.of(PRISMARINE_SHARD))
+                        .define('C', Ingredient.of(PRISMARINE_CRYSTALS))
+                        .define('H', Ingredient.of(HEAVY_CRYSTAL))
                         .unlockedBy("has_amethyst", this.has(AMETHYST_SHARD))
                         .save(this.output);
                 this.shapeless(RecipeCategory.MISC, PUFFERFISH, 1)
@@ -422,6 +422,36 @@ public class DisenchantedRecipeProvider extends FabricRecipeProvider {
                         .requires(SHEARS, 1)
                         .requires(LAPIS_LAZULI, 1)
                         .unlockedBy("has_shears", this.has(SHEARS))
+                        .save(this.output);
+
+                this.shapeless(RecipeCategory.MISC, GUNPOWDER, 3)
+                        .requires(SULFUR, 1)
+                        .requires(ItemTags.COALS)
+                        .requires(DRIED_KELP, 1)
+                        .unlockedBy("has_sulfur", this.has(SULFUR))
+                        .unlockedBy("has_coals", this.has(ItemTags.COALS))
+                        .unlockedBy("has_dried_kelp", this.has(DRIED_KELP))
+                        .save(this.output);
+
+                this.shaped(RecipeCategory.MISC, CONTRACT, 1)
+                        .pattern("  G")
+                        .pattern(" B ")
+                        .pattern("G  ")
+                        .define('G', Ingredient.of(GOLD_INGOT))
+                        .define('B', Ingredient.of(BOOK))
+                        .unlockedBy("has_gold_ingot", this.has(GOLD_INGOT))
+                        .unlockedBy("has_book", this.has(BOOK))
+                        .save(this.output);
+                this.shaped(RecipeCategory.MISC, EMPTY_EFFIGY, 1)
+                        .pattern(" NG")
+                        .pattern(" SN")
+                        .pattern("N  ")
+                        .define('G', Ingredient.of(RAW_GOLD))
+                        .define('S', ItemTags.SOUL_FIRE_BASE_BLOCKS)
+                        .define('N', Ingredient.of(NETHERITE_SCRAP))
+                        .unlockedBy("has_gold_ingot", this.has(RAW_GOLD))
+                        .unlockedBy("has_soul_block", this.has(ItemTags.SOUL_FIRE_BASE_BLOCKS))
+                        .unlockedBy("has_netherite_scrap", this.has(NETHERITE_SCRAP))
                         .save(this.output);
             }
 

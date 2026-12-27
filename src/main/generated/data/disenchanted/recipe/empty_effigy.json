@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "G": "minecraft:raw_gold",
+    "N": "minecraft:netherite_scrap",
+    "S": "#minecraft:soul_fire_base_blocks"
+  },
+  "pattern": [
+    " NG",
+    " SN",
+    "N  "
+  ],
+  "result": {
+    "id": "disenchanted:empty_effigy"
+  }
+}

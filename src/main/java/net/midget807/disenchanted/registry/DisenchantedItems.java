@@ -14,6 +14,7 @@ import net.midget807.disenchanted.item.arrow.RicochetArrowItem;
 import net.midget807.disenchanted.item.arrow.WarpArrowItem;
 import net.midget807.disenchanted.item.charter.ContractItem;
 import net.midget807.disenchanted.item.charter.EffigyItem;
+import net.midget807.disenchanted.item.charter.EmptyEffigyItem;
 import net.midget807.disenchanted.item.charter.SignedContractItem;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderSet;
@@ -164,6 +165,11 @@ public class DisenchantedItems {
             properties
                     .stacksTo(1)
                     .component(DisenchantedDataComponents.SIGNED_CONTRACT_SUBTEXT, Component.translatable("item.disenchanted.charter.signed_contract.subtext.null").withColor(TextColor.GRAY))
+    ));
+    public static final Item EMPTY_EFFIGY = register("empty_effigy", properties -> new EmptyEffigyItem(
+            properties
+                    .stacksTo(1)
+                    .component(DisenchantedDataComponents.EFFIGY_SOUL_COUNT, 0)
     ));
     public static final Item SOUL_EFFIGY = register("soul_effigy", properties -> new EffigyItem(
             properties

@@ -81,6 +81,7 @@ public class DisenchantedModelProvider extends FabricModelProvider {
 
         itemModelGenerators.generateFlatItem(CONTRACT, FLAT_ITEM);
         itemModelGenerators.generateFlatItem(SIGNED_CONTRACT, FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(EMPTY_EFFIGY, FLAT_ITEM);
         itemModelGenerators.generateFlatItem(SOUL_EFFIGY, FLAT_ITEM);
 
     }

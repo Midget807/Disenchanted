@@ -75,6 +75,7 @@ public class DisenchantedItemGroups {
 
                 output.accept(CONTRACT);
                 output.accept(SIGNED_CONTRACT);
+                output.accept(EMPTY_EFFIGY);
                 output.accept(SOUL_EFFIGY);
 
             })

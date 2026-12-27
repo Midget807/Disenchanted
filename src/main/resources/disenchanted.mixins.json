@@ -6,6 +6,7 @@
     "AbstractArrowMixin",
     "AbstractContainerMenuMixin",
     "ChestMenuMixin",
+    "CraftingMenuMixin",
     "CrossbowItemMixin",
     "EnchantingTableBlockMixin",
     "EntityArgumentMixin",
