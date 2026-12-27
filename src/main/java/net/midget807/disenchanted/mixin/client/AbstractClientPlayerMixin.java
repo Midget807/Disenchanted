@@ -2,22 +2,29 @@ package net.midget807.disenchanted.mixin.client;
 
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.mojang.authlib.GameProfile;
+import net.midget807.disenchanted.DisenchantedMain;
 import net.midget807.disenchanted.registry.DisenchantedItems;
-import net.midget807.disenchanted.util.injector.PlayerInjector;
 import net.midget807.disenchanted.world.data.SavedCharterEnvoyData;
-import net.midget807.disenchanted.world.event.EnvoyAscensionManager;
-import net.minecraft.client.Minecraft;
 import net.minecraft.client.entity.ClientAvatarEntity;
+import net.minecraft.client.multiplayer.PlayerInfo;
 import net.minecraft.client.player.AbstractClientPlayer;
-import net.minecraft.server.level.ServerLevel;
+import net.minecraft.core.ClientAsset;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.player.PlayerModelType;
+import net.minecraft.world.entity.player.PlayerSkin;
 import net.minecraft.world.level.Level;
+import org.jspecify.annotations.Nullable;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(AbstractClientPlayer.class)
 public abstract class AbstractClientPlayerMixin extends Player implements ClientAvatarEntity {
+    @Shadow
+    protected abstract @Nullable PlayerInfo getPlayerInfo();
+
     public AbstractClientPlayerMixin(Level level, GameProfile gameProfile) {
         super(level, gameProfile);
     }
@@ -33,5 +40,21 @@ public abstract class AbstractClientPlayerMixin extends Player implements Client
         }
 
         return super.shouldRender(camX, camY, camZ);
+    }
+    @Inject(method = "getSkin", at = @At("HEAD"), cancellable = true)
+    private void disenchanted$envoySkin(CallbackInfoReturnable<PlayerSkin> cir) {
+        PlayerInfo info = this.getPlayerInfo();
+        if (SavedCharterEnvoyData.ClientData.containsEnvoy(this.uuid)) {
+            PlayerSkin envoySkin = new PlayerSkin(
+                    new ClientAsset.ResourceTexture(DisenchantedMain.id(
+                            "entity/player/".concat(info != null && info.getSkin().model() == PlayerModelType.SLIM ? "slim" : "wide" + "/envoy")
+                    )),
+                    null,
+                    null,
+                    info == null ? PlayerModelType.WIDE : info.getSkin().model(),
+                    true
+            );
+            cir.setReturnValue(envoySkin);
+        }
     }
 }

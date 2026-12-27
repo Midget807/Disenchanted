@@ -8,6 +8,11 @@ import net.minecraft.core.registries.BuiltInRegistries;
 
 public class DisenchantedParticles {
     public static final SimpleParticleType SONAR_PULSE = registerSimple("sonar_pulse", true);
+    public static final SimpleParticleType GILDED_STRAND = registerSimple("gilded_strand", true);
+    public static final SimpleParticleType REVERSE_GILDED_STRAND = registerSimple("reverse_gilded_strand", true);
+    public static final SimpleParticleType GILDED_DUST = registerSimple("gilded_dust", true);
+    public static final SimpleParticleType GILDED_SPARK = registerSimple("gilded_spark", true);
+    public static final SimpleParticleType GILDED_STAR = registerSimple("gilded_star", true);
 
     private static SimpleParticleType registerSimple(String name, boolean alwaysShow) {
         return Registry.register(BuiltInRegistries.PARTICLE_TYPE, DisenchantedMain.id(name), FabricParticleTypes.simple(alwaysShow));

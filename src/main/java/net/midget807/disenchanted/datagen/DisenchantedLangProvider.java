@@ -2,6 +2,7 @@ package net.midget807.disenchanted.datagen;
 
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricLanguageProvider;
+import net.midget807.disenchanted.registry.DisenchantedItemGroups;
 import net.midget807.disenchanted.registry.DisenchantedSounds;
 import net.midget807.disenchanted.registry.client.DisenchantedKeys;
 import net.midget807.disenchanted.util.DisenchantedTextUtil;
@@ -10,6 +11,7 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvent;
+import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 
 import java.util.concurrent.CompletableFuture;
@@ -122,6 +124,8 @@ public class DisenchantedLangProvider extends FabricLanguageProvider {
 
         translationBuilder.add("key.category.disenchanted.main", "Disenchanted");
         addKey(translationBuilder, DisenchantedKeys.TOGGLE_ENVOY_REVEAL, "Toggle Envoy Reveal");
+
+        addItemGroup(translationBuilder, DisenchantedItemGroups.MAIN, "Disenchanted");
     }
 
     /** Adds translation for Smithing Template tooltips. Uses the prepended string of <blockquote><pre>"item.disenchanted.smithing_template."</pre></blockquote>. <br>
@@ -195,5 +199,9 @@ public class DisenchantedLangProvider extends FabricLanguageProvider {
 
     public static void addKey(TranslationBuilder translationBuilder, KeyMapping key, String translation) {
         translationBuilder.add(key.getName(), translation);
+    }
+
+    public static void addItemGroup(TranslationBuilder translationBuilder, CreativeModeTab tab, String translation) {
+        translationBuilder.add(tab.getDisplayName().getString(), translation);
     }
 }

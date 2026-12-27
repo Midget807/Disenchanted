@@ -10,6 +10,10 @@ import net.midget807.disenchanted.entity.client.RicochetArrowRenderer;
 import net.midget807.disenchanted.entity.client.WarpArrowRenderer;
 import net.midget807.disenchanted.event.client.ClientTickEventListener;
 import net.midget807.disenchanted.event.client.ClientTooltipComponentListener;
+import net.midget807.disenchanted.particle.BrightSuspendedParticle;
+import net.midget807.disenchanted.particle.BrightSuspendedTownParticle;
+import net.midget807.disenchanted.particle.ExpandParticle;
+import net.midget807.disenchanted.particle.ReverseExpandParticle;
 import net.midget807.disenchanted.particle.SonarPulseParticle;
 import net.midget807.disenchanted.registry.DisenchantedEntities;
 import net.midget807.disenchanted.registry.DisenchantedMenus;
@@ -17,6 +21,11 @@ import net.midget807.disenchanted.registry.DisenchantedParticles;
 import net.midget807.disenchanted.registry.client.DisenchantedKeys;
 import net.midget807.disenchanted.screen.FletchingScreen;
 import net.minecraft.client.gui.screens.MenuScreens;
+import net.minecraft.client.particle.PortalParticle;
+import net.minecraft.client.particle.ReversePortalParticle;
+import net.minecraft.client.particle.SuspendedParticle;
+import net.minecraft.client.particle.SuspendedTownParticle;
+import net.minecraft.client.particle.TotemParticle;
 import net.minecraft.client.renderer.entity.EntityRenderers;
 
 public class DisenchantedClient implements ClientModInitializer {
@@ -34,6 +43,11 @@ public class DisenchantedClient implements ClientModInitializer {
         EntityRenderers.register(DisenchantedEntities.ECHO_ARROW, EchoArrowRenderer::new);
 
         ParticleProviderRegistry.getInstance().register(DisenchantedParticles.SONAR_PULSE, SonarPulseParticle.Provider::new);
+        ParticleProviderRegistry.getInstance().register(DisenchantedParticles.GILDED_STRAND, ExpandParticle.Provider::new);
+        ParticleProviderRegistry.getInstance().register(DisenchantedParticles.REVERSE_GILDED_STRAND, ReverseExpandParticle.Provider::new);
+        ParticleProviderRegistry.getInstance().register(DisenchantedParticles.GILDED_DUST, BrightSuspendedParticle.SporeProvider::new);
+        ParticleProviderRegistry.getInstance().register(DisenchantedParticles.GILDED_SPARK, BrightSuspendedTownParticle.Provider::new);
+        ParticleProviderRegistry.getInstance().register(DisenchantedParticles.GILDED_STAR, TotemParticle.Provider::new);
 
         ClientTooltipComponentListener.execute();
         ClientTickEventListener.execute();

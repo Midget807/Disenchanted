@@ -42,6 +42,7 @@
   "block.disenchanted.glistering_melon": "Glistering Melon",
   "container.disenchanted.fletching": "Fletching",
   "container.disenchanted.fletching.missing_base_tooltip": "Add A Base",
+  "creativeTab.disenchanted.main": "Disenchanted",
   "death.attack.pufferfish": "%s was pricked to death by Pufferfish",
   "item.disenchanted.abyssal_fang": "Abyssal Fang",
   "item.disenchanted.aerialite_shard": "Aerialite Shard",

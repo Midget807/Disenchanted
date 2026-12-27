@@ -3,16 +3,17 @@ package net.midget807.disenchanted.world.event;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.midget807.disenchanted.DisenchantedMain;
+import net.midget807.disenchanted.registry.DisenchantedParticles;
 import net.midget807.disenchanted.util.DisenchantedParticleUtil;
 import net.midget807.disenchanted.world.data.SavedCharterEnvoyData;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.CandleBlock;
 import net.minecraft.world.level.saveddata.SavedData;
 import net.minecraft.world.level.saveddata.SavedDataType;
@@ -168,22 +169,78 @@ public class EnvoyAscensionManager extends SavedData {
         }
 
         public void tick(ServerLevel level) {
-            if (this.timer == MAX_TIMER + 1) {
-                this.completeEvent(level);
-            }
             List<BlockPos> candlePositions = new ArrayList<>();
             this.checkCandlePositions(level, candlePositions, this.pos);
-            if (candlePositions.size() == 8) {
+            if (this.timer == MAX_TIMER) {
+                this.completeEvent(level);
+                this.extinguishCandles(candlePositions, level);
+            }
+            if (candlePositions.size() == 8 && this.checkDeepslatePositions(level) && this.checkRawGold(level)) {
                 this.incrementTimer();
-                if (this.timer < 580) {
+                if (this.timer < 560) {
                     for (BlockPos candlePos : candlePositions) {
                         Player player = level.getPlayerByUUID(this.player);
                         if (player != null) {
                             Vec3 start = new Vec3(candlePos.getX() + 0.5, candlePos.getY() + 0.3, candlePos.getZ() + 0.5);
                             Vec3 end = player.position().add(0, player.getScale(), 0);
-                            DisenchantedParticleUtil.spawnBeam(level, ParticleTypes.FLAME, start, end, 0.3, 0.3);
+                            if (this.timer % 10 == 0) {
+                                DisenchantedParticleUtil.spawnBeam(level, DisenchantedParticles.GILDED_SPARK, start, end, 0.1, 0.0);
+                            }
                         }
                     }
+                    level.sendParticles(DisenchantedParticles.GILDED_DUST, pos.getX() + 0.5, pos.getY() + 1.0, pos.getZ() + 0.5, 20, 2, 3, 2, 0.0);
+                }
+            }
+        }
+
+        private boolean checkRawGold(ServerLevel level) {
+            return level.getBlockState(this.pos).is(Blocks.RAW_GOLD_BLOCK);
+        }
+
+        private boolean checkDeepslatePositions(ServerLevel level) {
+            List<BlockPos> deepslatePositions = new ArrayList<>();
+            for (int y = -3; y < 4; y++) {
+                for (int x = -3; x < 4; x++) {
+                    BlockPos checkPos = pos.offset(x, 0, y);
+                    switch (y) {
+                        case -1, 1, -3, 3: {
+                            if (x == 0) {
+                                if (level.getBlockState(checkPos).is(Blocks.CHISELED_DEEPSLATE)) {
+                                    deepslatePositions.add(checkPos);
+                                }
+                            }
+                            break;
+                        }
+                        case -2, 2: {
+                            if (x == -2 || x == 2) {
+                                if (level.getBlockState(checkPos).is(Blocks.CHISELED_DEEPSLATE)) {
+                                    deepslatePositions.add(checkPos);
+                                }
+                            }
+                            break;
+                        }
+                        case 0: {
+                            if (x == -3 || x == 3 || x == -1 || x == 1) {
+                                if (level.getBlockState(checkPos).is(Blocks.CHISELED_DEEPSLATE)) {
+                                    deepslatePositions.add(checkPos);
+                                }
+                            }
+                            break;
+                        }
+                        default: {
+                            break;
+                        }
+                    }
+                }
+            }
+            return deepslatePositions.size() == 12;
+        }
+
+        private void extinguishCandles(List<BlockPos> candlePositions, ServerLevel level) {
+            for (BlockPos candlePos : candlePositions) {
+                if (level.getBlockState(candlePos).is(BlockTags.CANDLES) && level.getBlockState(candlePos).getValue(CandleBlock.LIT)) {
+                    level.getBlockState(candlePos).setValue(CandleBlock.LIT, false);
+                    level.updateNeighborsAt(candlePos, level.getBlockState(candlePos).getBlock());
                 }
             }
         }
@@ -231,11 +288,10 @@ public class EnvoyAscensionManager extends SavedData {
         }
 
         private void completeEvent(ServerLevel level) {
-            level.sendParticles(ParticleTypes.REVERSE_PORTAL, pos.getX() + 0.5, pos.getY() + 1.5, pos.getZ() + 0.5, 20, 0, 0, 0, 0.5);
+            level.sendParticles(DisenchantedParticles.REVERSE_GILDED_STRAND, pos.getX() + 0.5, pos.getY() + 1.0, pos.getZ() + 0.5, 100, 0, 0, 0, 2.0);
 
-            for (ServerPlayer serverPlayer : level.players()) {
-                serverPlayer.playSound(SoundEvents.LIGHTNING_BOLT_THUNDER, 1.0F, 1.0F);
-            }
+            level.playSound(null, this.pos.above(), SoundEvents.LIGHTNING_BOLT_THUNDER, SoundSource.NEUTRAL, 1.0f, 1.0f);
+            level.playSound(null, this.pos.above(), SoundEvents.WITHER_SPAWN, SoundSource.NEUTRAL, 1.0f, 1.0f);
             SavedCharterEnvoyData envoyData = SavedCharterEnvoyData.getEnvoyData(level.getServer());
             envoyData.addEnvoy(level.getServer(), this.player);
             this.discard(level);
