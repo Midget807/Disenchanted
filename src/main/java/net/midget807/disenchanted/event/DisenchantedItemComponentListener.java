@@ -51,7 +51,25 @@ public class DisenchantedItemComponentListener {
             context.modify(DisenchantedItems.TERMINATOR, builder -> modifyTerminator(builder));
             context.modify(DisenchantedItems.COBWEB_CLEANERS, builder -> modifyCobwebCleaners(builder));
             context.modify(DisenchantedItems.ARMOR_BOX, builder -> modifyArmorBox(builder));
+            context.modify(DisenchantedItems.EMPTY_EFFIGY, builder -> modifyEmptyEffigy(builder));
+            context.modify(DisenchantedItems.CONTRACT, builder -> modifyContract(builder));
         });
+    }
+
+    private static void modifyContract(DataComponentMap.Builder builder) {
+        builder.set(DisenchantedDataComponents.EXPANDABLE_TOOLTIP, ExpandableTooltip.create(List.of(
+                Component.literal("Can only be created by envoys of ").setStyle(Style.EMPTY.withColor(TextColor.GRAY)),
+                Component.literal("Charter").setStyle(Style.EMPTY.withColor(TextColor.GOLD))
+        )));
+    }
+
+    private static void modifyEmptyEffigy(DataComponentMap.Builder builder) {
+        builder.set(DisenchantedDataComponents.EXPANDABLE_TOOLTIP, ExpandableTooltip.create(List.of(
+                Component.literal("Siphons the souls of slain enemies ").setStyle(Style.EMPTY.withColor(TextColor.GRAY)),
+                Component.literal("(players)").setStyle(Style.EMPTY.withColor(TextColor.DARK_GRAY)),
+                Component.literal(". Each time a soul is siphoned, the \"victim\" ").setStyle(Style.EMPTY.withColor(TextColor.GRAY)),
+                Component.literal("permanently looses a heart.").setStyle(Style.EMPTY.withColor(TextColor.RED))
+        )));
     }
 
     private static void modifyArmorBox(DataComponentMap.Builder builder) {
