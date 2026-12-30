@@ -29,6 +29,7 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ShearsItem;
 import net.minecraft.world.item.ToolMaterial;
+import net.minecraft.world.item.alchemy.PotionContents;
 import net.minecraft.world.item.component.DamageResistant;
 import net.minecraft.world.item.component.Tool;
 import net.minecraft.world.item.enchantment.Enchantment;
@@ -154,6 +155,11 @@ public class DisenchantedItems {
             properties
                     .stacksTo(1)
                     .component(DisenchantedDataComponents.ARMOR_BOX_CONTENTS, ArmorBoxContents.EMPTY)
+    ));
+    public static final Item SPLASH_POTION_BUNDLE = register("splash_potion_bundle", properties -> new SplashPotionBundleItem(
+            properties
+                    .stacksTo(1)
+                    .component(DataComponents.POTION_CONTENTS, PotionContents.EMPTY)
     ));
 
     // Charter hehehehe

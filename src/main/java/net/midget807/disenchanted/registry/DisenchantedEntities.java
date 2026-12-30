@@ -7,6 +7,7 @@ import net.midget807.disenchanted.entity.FrostArrow;
 import net.midget807.disenchanted.entity.MagicArrow;
 import net.midget807.disenchanted.entity.RicochetArrow;
 import net.midget807.disenchanted.entity.WarpArrow;
+import net.midget807.disenchanted.event.ThrownSplashPotionBundle;
 import net.midget807.disenchanted.item.arrow.RicochetArrowItem;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -23,6 +24,7 @@ public class DisenchantedEntities {
     public static final ResourceKey<EntityType<?>> RICOCHET_ARROW_ID = createId("ricochet_arrow");
     public static final ResourceKey<EntityType<?>> MAGIC_ARROW_ID = createId("magic_arrow");
     public static final ResourceKey<EntityType<?>> ECHO_ARROW_ID = createId("echo_arrow");
+    public static final ResourceKey<EntityType<?>> SPLASH_POTION_BUNDLE_ID = createId("splash_potion_bundle");
 
     public static final EntityType<FrostArrow> FROST_ARROW = register(
             FROST_ARROW_ID,
@@ -77,6 +79,15 @@ public class DisenchantedEntities {
                     .eyeHeight(0.13f)
                     .clientTrackingRange(4)
                     .updateInterval(20)
+    );
+
+    public static final EntityType<ThrownSplashPotionBundle> SPLASH_POTION_BUNDLE = register(
+            SPLASH_POTION_BUNDLE_ID,
+            EntityType.Builder.<ThrownSplashPotionBundle>of(ThrownSplashPotionBundle::new, MobCategory.MISC)
+                    .noLootTable()
+                    .sized(0.25F, 0.25F)
+                    .clientTrackingRange(4)
+                    .updateInterval(10)
     );
 
     private static <T extends Entity> EntityType<T> register(ResourceKey<EntityType<?>> entityId, EntityType.Builder<T> builder) {
