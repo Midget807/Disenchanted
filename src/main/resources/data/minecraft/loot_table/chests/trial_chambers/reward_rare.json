@@ -60,6 +60,11 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:iron_boots"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "disenchanted:longbow",
+          "weight": 5
         }
       ],
       "rolls": 1

@@ -2,11 +2,27 @@ package net.midget807.disenchanted.datagen;
 
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricLanguageProvider;
-import net.midget807.disenchanted.registry.DisenchantedItems;
+import net.midget807.disenchanted.registry.DisenchantedItemGroups;
+import net.midget807.disenchanted.registry.DisenchantedSounds;
+import net.midget807.disenchanted.registry.client.DisenchantedKeys;
 import net.midget807.disenchanted.util.DisenchantedTextUtil;
+import net.minecraft.client.KeyMapping;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.Identifier;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.Item;
 
 import java.util.concurrent.CompletableFuture;
+
+import static net.midget807.disenchanted.registry.DisenchantedItems.ECHO_ARROW;
+import static net.midget807.disenchanted.registry.DisenchantedItems.EXPLOSIVE_ARROW;
+import static net.midget807.disenchanted.registry.DisenchantedItems.FROST_ARROW;
+import static net.midget807.disenchanted.registry.DisenchantedItems.ITEMS;
+import static net.midget807.disenchanted.registry.DisenchantedBlocks.BLOCKS;
+import static net.midget807.disenchanted.registry.DisenchantedItems.MAGIC_ARROW;
+import static net.midget807.disenchanted.registry.DisenchantedItems.RICOCHET_ARROW;
 
 public class DisenchantedLangProvider extends FabricLanguageProvider {
     public DisenchantedLangProvider(FabricPackOutput packOutput, CompletableFuture<HolderLookup.Provider> registryLookup) {
@@ -15,7 +31,12 @@ public class DisenchantedLangProvider extends FabricLanguageProvider {
 
     @Override
     public void generateTranslations(HolderLookup.Provider provider, TranslationBuilder translationBuilder) {
-        DisenchantedItems.ITEMS.forEach((identifier, item) -> {
+        ITEMS.forEach((identifier, item) -> {
+            String output = DisenchantedTextUtil.convertPathNameToName(identifier.getPath());
+            translationBuilder.add(item, output);
+        });
+
+        BLOCKS.forEach((identifier, item) -> {
             String output = DisenchantedTextUtil.convertPathNameToName(identifier.getPath());
             translationBuilder.add(item, output);
         });
@@ -80,6 +101,31 @@ public class DisenchantedLangProvider extends FabricLanguageProvider {
         addMythicsAdvancement(translationBuilder, "aerolite_mace", "Mace of the Heavens", "Wield the Aerolite Mace");
         addMythicsAdvancement(translationBuilder, "scylla", "Dagger of the Deep Sea", "Wield Scylla's Blade");
         addMythicsAdvancement(translationBuilder, "draconian_edge", "Sword of the Inferno", "Wield the Draconian Edge");
+
+        translationBuilder.add("item.disenchanted.custom_arrow_loadable", "Cannot be loaded in Crossbow");
+        translationBuilder.add("item.disenchanted.heavy_crossbow.empty.description", "Can hold up to 3 stacks of Arrows.");
+        addCustomArrowDesciption(translationBuilder, FROST_ARROW, "Freezes water and slows enemies temporarily.");
+        addCustomArrowDesciption(translationBuilder, EXPLOSIVE_ARROW, "Explodes on impact.");
+        addCustomArrowDesciption(translationBuilder, RICOCHET_ARROW, "Bounces off blocks twice before landing.");
+        addCustomArrowDesciption(translationBuilder, MAGIC_ARROW, "Flies through blocks for a short period of time. Ignores gravity and pierces mobs.");
+        addCustomArrowDesciption(translationBuilder, ECHO_ARROW, "Pulses in a block periodically, revealing nearby entities in a 16 block radius.");
+        translationBuilder.add("item.disenchanted.armor_box.empty.description", "Can hold an armor piece for each slot.");
+
+        translationBuilder.add("death.attack.pufferfish", "%s was pricked to death by Pufferfish");
+
+        translationBuilder.add("jei.disenchanted.fletching", "Fletching");
+
+        addSoundEvent(translationBuilder, DisenchantedSounds.SONAR_PULSE, "Sonar pulses");
+        addSoundEvent(translationBuilder, DisenchantedSounds.HAHA, "Get fucked buddy");
+        addSoundEvent(translationBuilder, DisenchantedSounds.CAT_LAUGH, "Smh my head...");
+
+        translationBuilder.add("item.disenchanted.charter.signed_contract.subtext.null", "This contract is sealed but unsigned.");
+        translationBuilder.add("item.disenchanted.charter.signed_contract.subtext.signed", "Signed by: ");
+
+        translationBuilder.add("key.category.disenchanted.main", "Disenchanted");
+        addKey(translationBuilder, DisenchantedKeys.TOGGLE_ENVOY_REVEAL, "Toggle Envoy Reveal");
+
+        addItemGroup(translationBuilder, DisenchantedItemGroups.MAIN, "Disenchanted");
     }
 
     /** Adds translation for Smithing Template tooltips. Uses the prepended string of <blockquote><pre>"item.disenchanted.smithing_template."</pre></blockquote>. <br>
@@ -115,7 +161,11 @@ public class DisenchantedLangProvider extends FabricLanguageProvider {
         translationBuilder.add("advancements.disenchanted.progression.".concat(append).concat(".description"), description);
     }
 
-    /** Adds translation for Disenchanted's custom mythics advancements. Defines both a title and description for a given advancement under the following translation key: <blockquote><pre>advancements.progression.[append]</pre></blockquote>
+    /** Adds translation for Disenchanted's custom mythics advancements.
+     * Defines both a title and description for a given advancement under the following translation key:
+     * <blockquote><pre>
+     *     advancements.disenchanted.progression.[append]
+     * </pre></blockquote>
      * @param translationBuilder translationBuilder
      * @param append The id of the advancement, eg "decent_tools"
      * @param title The title of the Advancement, eg "Decent Tools"
@@ -126,5 +176,32 @@ public class DisenchantedLangProvider extends FabricLanguageProvider {
         translationBuilder.add("advancements.disenchanted.mythics.".concat(append).concat(".description"), description);
     }
 
+    /** Adds translation for Disenchanted's custom arrows' description. Defines it under the following translation key:
+     * <blockquote><pre>
+     *     item.disenchanted.[item].desc
+     * </pre></blockquote>
+     * @param translationBuilder translationBuilder
+     * @param item The custom arrow item
+     * @param description The custom arrow's description
+     */
+    public static void addCustomArrowDesciption(TranslationBuilder translationBuilder, Item item, String description) {
+        ITEMS.forEach((identifier, item1) -> {
+            if (item1.equals(item)) {
+                translationBuilder.add("item.disenchanted." + identifier.getPath() + ".desc", description);
+            }
+        });
+    }
 
+    public static void addSoundEvent(TranslationBuilder translationBuilder, SoundEvent soundEvent, String translation) {
+        Identifier identifier = BuiltInRegistries.SOUND_EVENT.getKey(soundEvent);
+        translationBuilder.add("sound.disenchanted." + identifier.getPath(), translation);
+    }
+
+    public static void addKey(TranslationBuilder translationBuilder, KeyMapping key, String translation) {
+        translationBuilder.add(key.getName(), translation);
+    }
+
+    public static void addItemGroup(TranslationBuilder translationBuilder, CreativeModeTab tab, String translation) {
+        translationBuilder.add(tab.getDisplayName().getString(), translation);
+    }
 }

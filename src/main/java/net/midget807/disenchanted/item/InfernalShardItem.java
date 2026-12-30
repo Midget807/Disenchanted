@@ -1,7 +1,9 @@
 package net.midget807.disenchanted.item;
 
 import net.midget807.disenchanted.registry.DisenchantedItems;
+import net.midget807.disenchanted.registry.DisenchantedSounds;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
@@ -28,6 +30,7 @@ public class InfernalShardItem extends Item {
     @Override
     public InteractionResult useOn(UseOnContext context) {
 
+
         Level level = context.getLevel();
         Player player = context.getPlayer();
         ItemStack itemStack = context.getItemInHand();
@@ -38,33 +41,105 @@ public class InfernalShardItem extends Item {
 
                 if (RitualManager.isClaimed(ShardType.INFERNAL.id())) {
                     if (player != null) {
+
+                        Component message = Component.literal("The Draconic Flame continues, unwavering; its power has already manifested.").withColor(0xAA0000);
+
+                        player.sendSystemMessage(message);
+
+                        serverLevel.playSound(
+                                    null,
+                                    pos,
+                                    SoundEvents.ALLAY_HURT,
+                                    SoundSource.BLOCKS,
+                                    0.4F,
+                                    0.5F
+                            );
+
+                    }
+                    return InteractionResult.FAIL;
+
+                } else if (!RitualManager.isRitualTime()) {
+                    if (player != null) {
                         player.sendSystemMessage(
-                                Component.literal("The Draconic Flame Continues Blazing, It's Power Already Manifested."));
+                                Component.literal("Ancient spirits whisper... \"Is this guy seriously trying to start a ritual outside of 7-10pm? smh\"").withColor(0x808080));
+
+                        serverLevel.playSound(
+                                null,
+                                pos,
+                                DisenchantedSounds.CAT_LAUGH,
+                                SoundSource.MASTER,
+                                0.4F,
+                                1F
+                        );
+
                     }
                     return InteractionResult.FAIL;
                 }
 
-                RitualManager.start(serverLevel, pos, ShardType.INFERNAL);
+                RitualManager.start(serverLevel, pos, ShardType.INFERNAL,
+                        player != null ? player.getName().getString() : "unknown");
 
-                serverLevel.playSound(
-                        null,
-                        pos,
-                        SoundEvents.ENDER_DRAGON_GROWL,
-                        SoundSource.MASTER,
-                        1.0F,
-                        0.8F
-                );
-                serverLevel.playSound(
-                        null,
-                        pos,
-                        SoundEvents.END_PORTAL_SPAWN,
-                        SoundSource.MASTER,
-                        0.25F,
-                        0.8F
+                for (ServerPlayer p : serverLevel.getServer().getPlayerList().getPlayers()) {
+                    p.level().playSound(
+                            null,
+                            p.blockPosition(),
+                            SoundEvents.ENDER_DRAGON_GROWL,
+                            SoundSource.MASTER,
+                            1.0F,
+                            0.8F
+                    );
+                    p.level().playSound(
+                            null,
+                            p.blockPosition(),
+                            SoundEvents.END_PORTAL_SPAWN,
+                            SoundSource.MASTER,
+                            0.25F,
+                            0.8F
+                    );
+                }
+                serverLevel.sendParticles(
+                        ParticleTypes.TRIAL_SPAWNER_DETECTED_PLAYER_OMINOUS,
+                        pos.getX() + 0.5,
+                        pos.getY() + 1.0,
+                        pos.getZ() + 0.5,
+                        50,
+                        1.0,
+                        0.5,
+                        1.0,
+                        0.03
                 );
 
                 if (player != null) {
-                    player.sendSystemMessage(Component.literal("The Draconic Flame Rekindles..."));
+
+                    Component message = Component.literal("The Draconic Flame rekindles...").withColor(0xAA0000);
+
+                    for (ServerPlayer p : serverLevel.getServer().getPlayerList().getPlayers()) {
+                        p.sendSystemMessage(message);
+                    }
+
+                    for (ServerPlayer nearby : serverLevel.getEntitiesOfClass(ServerPlayer.class,
+                            new AABB(pos).inflate(15.0))) {
+                        nearby.addEffect(
+                                new MobEffectInstance(
+                                        MobEffects.GLOWING,
+                                        20*60*16,
+                                        0,
+                                        false,
+                                        true,
+                                        true
+                                )
+                        );
+                        nearby.addEffect(
+                                new MobEffectInstance(
+                                        MobEffects.RESISTANCE,
+                                        20*60*16,
+                                        0,
+                                        false,
+                                        true,
+                                        true
+                                )
+                        );
+                    }
                 }
 
                 itemStack.shrink(1);
@@ -89,22 +164,25 @@ public class InfernalShardItem extends Item {
 
         serverLevel.addFreshEntity(itemEntity);
 
-        serverLevel.playSound(
-                null,
-                pos,
-                SoundEvents.END_PORTAL_SPAWN,
-                SoundSource.MASTER,
-                1.0F,
-                0.8F);
 
-        serverLevel.playSound(
-                null,
-                pos,
-                SoundEvents.TOTEM_USE,
-                SoundSource.MASTER,
-                1.0F,
-                0.5F
-        );
+        for (ServerPlayer p : serverLevel.getServer().getPlayerList().getPlayers()) {
+            p.level().playSound(
+                    null,
+                    p.blockPosition(),
+                    SoundEvents.END_PORTAL_SPAWN,
+                    SoundSource.MASTER,
+                    1.0F,
+                    0.8F
+            );
+            p.level().playSound(
+                    null,
+                    p.blockPosition(),
+                    SoundEvents.TOTEM_USE,
+                    SoundSource.MASTER,
+                    1.0F,
+                    0.5F
+            );
+        }
 
         serverLevel.sendParticles(
                 ParticleTypes.SOUL,
@@ -141,11 +219,6 @@ public class InfernalShardItem extends Item {
                 3,
                 0.07
         );
-
-        for (ServerPlayer nearby : serverLevel.getEntitiesOfClass(ServerPlayer.class,
-                new AABB(pos).inflate(16.0))) {
-            nearby.addEffect(new MobEffectInstance(MobEffects.GLOWING, 20 * 600, 0, false, true, true));
-        }
 
     }
 }

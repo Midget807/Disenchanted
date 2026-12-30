@@ -1,6 +1,6 @@
 {
   "type": "minecraft:crafting_shaped",
-  "group": "equipment",
+  "category": "equipment",
   "key": {
     "X": "disenchanted:chain_mail"
   },

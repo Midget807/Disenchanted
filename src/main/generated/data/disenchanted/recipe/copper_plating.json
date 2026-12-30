@@ -1,6 +1,6 @@
 {
   "type": "minecraft:crafting_shaped",
-  "group": "equipment",
+  "category": "equipment",
   "key": {
     "B": "minecraft:copper_block",
     "C": "minecraft:copper_ingot"

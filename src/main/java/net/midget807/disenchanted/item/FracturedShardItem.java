@@ -1,6 +1,8 @@
 package net.midget807.disenchanted.item;
 
 import net.midget807.disenchanted.registry.DisenchantedItems;
+import net.midget807.disenchanted.registry.DisenchantedSounds;
+import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
@@ -36,35 +38,110 @@ public class FracturedShardItem extends Item {
         if (level.getBlockState(pos).is(Blocks.REINFORCED_DEEPSLATE)) {
             if (level instanceof ServerLevel serverLevel) {
 
+
+
                 if (RitualManager.isClaimed(ShardType.FRACTURED.id())) {
                     if (player != null) {
+
+                        Component message = Component.literal("The Heavens remain silent; its power has already manifested.").withColor(0x55FFFF);
+
+                        player.sendSystemMessage(message);
+
+                        serverLevel.playSound(
+                                null,
+                                pos,
+                                SoundEvents.ALLAY_HURT,
+                                SoundSource.BLOCKS,
+                                0.4F,
+                                0.5F
+                        );
+
+                    }
+                    return InteractionResult.FAIL;
+
+                } else if (!RitualManager.isRitualTime()) {
+                    if (player != null) {
                         player.sendSystemMessage(
-                                Component.literal("The Heavens Remain Silent, It's Power Already Manifested."));
+                                Component.literal("Ancient spirits whisper... \"Is this guy seriously trying to start a ritual outside of 7-10pm? smh\"").withColor(0x808080));
+
+                        serverLevel.playSound(
+                                null,
+                                pos,
+                                DisenchantedSounds.CAT_LAUGH,
+                                SoundSource.MASTER,
+                                0.4F,
+                                1F
+                        );
+
                     }
                     return InteractionResult.FAIL;
                 }
 
-                RitualManager.start(serverLevel, pos, ShardType.FRACTURED);
+                RitualManager.start(serverLevel, pos, ShardType.FRACTURED,
+                        player != null ? player.getName().getString() : "unknown");
 
-                serverLevel.playSound(
-                        null,
-                        pos,
-                        SoundEvents.TRIDENT_THUNDER.value(),
-                        SoundSource.MASTER,
-                        1.0F,
-                        0.9F
-                );
-                serverLevel.playSound(
-                        null,
-                        pos,
-                        SoundEvents.END_PORTAL_SPAWN,
-                        SoundSource.MASTER,
-                        0.25F,
-                        0.8F
-                );
+                for (ServerPlayer p : serverLevel.getServer().getPlayerList().getPlayers()) {
+
+                    p.level().playSound(
+                            null,
+                            p.blockPosition(),
+                            SoundEvents.LIGHTNING_BOLT_THUNDER,
+                            SoundSource.MASTER,
+                            1.0F,
+                            0.9F
+                    );
+                    p.level().playSound(
+                            null,
+                            p.blockPosition(),
+                            SoundEvents.END_PORTAL_SPAWN,
+                            SoundSource.MASTER,
+                            0.25F,
+                            0.8F
+                    );
+                    serverLevel.sendParticles(
+                            ParticleTypes.TRIAL_SPAWNER_DETECTED_PLAYER_OMINOUS,
+                            pos.getX() + 0.5,
+                            pos.getY() + 1.0,
+                            pos.getZ() + 0.5,
+                            50,
+                            1.0,
+                            0.5,
+                            1.0,
+                            0.03
+                    );
+                }
 
                 if (player != null) {
-                    player.sendSystemMessage(Component.literal("The Heavens Tremble..."));
+
+                    Component message = Component.literal("The Heavens grow restless...").withColor(0x55FFFF);
+
+                    for (ServerPlayer p : serverLevel.getServer().getPlayerList().getPlayers()) {
+                        p.sendSystemMessage(message);
+                    }
+
+                    for (ServerPlayer nearby : serverLevel.getEntitiesOfClass(ServerPlayer.class,
+                            new AABB(pos).inflate(15.0))) {
+                        nearby.addEffect(
+                                new MobEffectInstance(
+                                        MobEffects.GLOWING,
+                                        20*60*16,
+                                        0,
+                                        false,
+                                        true,
+                                        true
+                                )
+                        );
+                        nearby.addEffect(
+                                new MobEffectInstance(
+                                        MobEffects.RESISTANCE,
+                                        20*60*16,
+                                        0,
+                                        false,
+                                        true,
+                                        true
+                                )
+                        );
+                    }
                 }
 
                 itemStack.shrink(1);
@@ -89,23 +166,24 @@ public class FracturedShardItem extends Item {
 
         serverLevel.addFreshEntity(itemEntity);
 
-        serverLevel.playSound(
-                null,
-                pos,
-                SoundEvents.END_PORTAL_SPAWN,
-                SoundSource.MASTER,
-                1.0F,
-                0.8F
-        );
-
-        serverLevel.playSound(
-                null,
-                pos,
-                SoundEvents.TOTEM_USE,
-                SoundSource.MASTER,
-                1.0F,
-                0.5F
-        );
+        for (ServerPlayer p : serverLevel.getServer().getPlayerList().getPlayers()) {
+            p.level().playSound(
+                    null,
+                    p.blockPosition(),
+                    SoundEvents.END_PORTAL_SPAWN,
+                    SoundSource.MASTER,
+                    1.0F,
+                    0.8F
+            );
+            p.level().playSound(
+                    null,
+                    p.blockPosition(),
+                    SoundEvents.TOTEM_USE,
+                    SoundSource.MASTER,
+                    1.0F,
+                    0.5F
+            );
+        }
 
         serverLevel.sendParticles(
                 ParticleTypes.SOUL,
@@ -142,11 +220,6 @@ public class FracturedShardItem extends Item {
                 3,
                 0.07
         );
-
-        for (ServerPlayer nearby : serverLevel.getEntitiesOfClass(ServerPlayer.class,
-                new AABB(pos).inflate(16.0))) {
-            nearby.addEffect(new MobEffectInstance(MobEffects.GLOWING, 20 * 600, 0, false, true, true));
-        }
 
     }
 }

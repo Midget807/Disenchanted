@@ -1,10 +1,10 @@
 {
   "criteria": {
-    "has_crafting_table": {
+    "has_amethyst": {
       "conditions": {
         "items": [
           {
-            "items": "minecraft:crafting_table"
+            "items": "minecraft:amethyst_shard"
           }
         ]
       },
@@ -18,7 +18,7 @@
       "translate": "advancements.disenchanted.mythics.root.description"
     },
     "icon": {
-      "id": "disenchanted:crystallised_affinity"
+      "id": "minecraft:amethyst_shard"
     },
     "show_toast": false,
     "title": {
@@ -27,7 +27,7 @@
   },
   "requirements": [
     [
-      "has_crafting_table"
+      "has_amethyst"
     ]
   ],
   "sends_telemetry_event": true

@@ -8,7 +8,8 @@ import net.minecraft.world.level.block.Block;
 
 public class DisenchantedTags {
     public static class Blocks {
-        public static final TagKey<Block> EMPTY_TAG = createTag("advancement_disabler");
+        public static final TagKey<Block> EMPTY_TAG = createTag("empty_block_tag");
+        public static final TagKey<Block> INCORRECT_FOR_SOUL_STEEL_TOOL = createTag("incorrect_for_soul_steel_tool");
 
         private static TagKey<Block> createTag(String name) {
             return TagKey.create(Registries.BLOCK, DisenchantedMain.id(name));
@@ -53,11 +54,41 @@ public class DisenchantedTags {
         public static final TagKey<Item> IRON_ARMOR = createTag("iron_armor");
         public static final TagKey<Item> DIAMOND_ARMOR = createTag("diamond_armor");
         public static final TagKey<Item> NETHERITE_ARMOR = createTag("netherite_armor");
+        public static final TagKey<Item> ARMOR = createTag("armor");
 
         public static final TagKey<Item> OTHER_TOOLS = createTag("other_tools");
         public static final TagKey<Item> MYTHICS = createTag("mythics");
 
+        public static final TagKey<Item> ARROWS = createTag("arrows");
+        public static final TagKey<Item> PRICKLY = createTag("prickly");
+
+        public static final TagKey<Item> INNATE_SILK_TOUCH = createTag("innate_silktouch");
+        public static final TagKey<Item> INNATE_FORTUNE = createTag("innate_fortune");
+
+        public static final TagKey<Item> INNATE_BLAST_PROTECTION = createTag("innate_blast_protection");
+        public static final TagKey<Item> INNATE_PROJECTILE_PROTECTION = createTag("innate_projectile_protection");
+        public static final TagKey<Item> INNATE_FIRE_PROTECTION = createTag("innate_fire_protection");
+
+        public static final TagKey<Item> INNATE_BANE_OF_ARTHROPODS = createTag("innate_bane_of_arthropods");
+        public static final TagKey<Item> INNATE_KNOCKBACK = createTag("innate_knockback");
+        public static final TagKey<Item> INNATE_KNOCKBACK_II = createTag("innate_knockback_ii");
+        public static final TagKey<Item> INNATE_SWEEPING_EDGE = createTag("innate_sweeping_edge");
+        public static final TagKey<Item> INNATE_SMITE = createTag("innate_smite");
+        
+        public static final TagKey<Item> INNATE_LOYALTY = createTag("innate_loyalty");
+
+        public static final TagKey<Item> HAS_INNATE_ENCHANTMENTS = createTag("has_innate_enchantments");
+
         public static final TagKey<Item> ALL_TOOLS_AND_WEAPONS = createTag("all_tools_and_weapons");
+
+        public static final TagKey<Item> TOOLS_OF_THE_HEAVENS_TRIGGERS = createTag("tools_of_the_heavens_triggers");
+        public static final TagKey<Item> TOOLS_OF_THE_UNDERWORLD_TRIGGERS = createTag("tools_of_the_underworld_triggers");
+
+        public static final TagKey<Item> GLINTLESS = createTag("glintless");
+        public static final TagKey<Item> NO_ENDERCHEST = createTag("no_enderchest");
+
+        public static final TagKey<Item> SOUL_STEEL_MATERIALS = createTag("soul_steel_materials");
+        public static final TagKey<Item> LOCKED_BEHIND_ENVOY = createTag("locked_behind_envoy");
 
         private static TagKey<Item> createTag(String name) {
             return TagKey.create(Registries.ITEM, DisenchantedMain.id(name));

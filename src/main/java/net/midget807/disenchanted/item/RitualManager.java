@@ -3,51 +3,114 @@ package net.midget807.disenchanted.item;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.time.LocalTime;
+import java.time.ZoneId;
+import java.time.ZonedDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.HashSet;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
-import java.util.Set;
 import java.util.UUID;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.protocol.game.ClientboundSetEntityMotionPacket;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.server.permissions.PermissionLevel;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.decoration.ArmorStand;
 import net.minecraft.world.level.storage.LevelResource;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
 
 public class RitualManager {
-    public static final long RITUAL_TICKS = 20 * 5 ;
+    public static final long RITUAL_TICKS = 20*15*60;
 
-    private record Ritual(String id, String dimension, BlockPos pos, long endTick) {
+    public record Ritual(String id, String dimension, BlockPos pos, long endTick) {
     }
 
-    private static final Set<String> CLAIMED = new HashSet<>();
-    private static final List<Ritual> ACTIVE = new ArrayList<>();
+    private record Claim(String player, String time) {
+    }
+
+    private static final DateTimeFormatter TIME_FORMAT = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss z");
+
+    private static final Map<String, Claim> CLAIMED = new HashMap<>();
+    public static final List<Ritual> ACTIVE = new ArrayList<>();
     private static final Map<BlockPos, UUID> TIMER_STANDS = new HashMap<>();
 
-
     public static boolean isClaimed(String id) {
-        return CLAIMED.contains(id);
+        return CLAIMED.containsKey(id);
     }
 
-    public static void start(ServerLevel level, BlockPos pos, ShardType type) {
-        CLAIMED.add(type.id());
+    private static final ZoneId RITUAL_ZONE = ZoneId.of("Australia/Adelaide");
+    private static final LocalTime WINDOW_START = LocalTime.of(19, 0);
+    private static final LocalTime WINDOW_END = LocalTime.of(22, 0);
+
+    public static boolean isRitualTime() {
+        return true;
+        /*LocalTime now = ZonedDateTime.now(RITUAL_ZONE).toLocalTime();
+        return !now.isBefore(WINDOW_START) && now.isBefore(WINDOW_END);*/
+    }
+
+    private record Announcement(String dimension, long tick, String message) {
+    }
+
+    private static final List<Announcement> ANNOUNCEMENTS = new ArrayList<>();
+
+    private static void spawnRing(ServerLevel level, ParticleOptions particle,
+                                  double cx, double cy, double cz, int points, double speed) {
+        for (int i = 0; i < points; i++) {
+            double angle = 2 * Math.PI * i / points;
+            double dx = Math.cos(angle);
+            double dz = Math.sin(angle);
+
+            level.sendParticles(particle, cx, cy, cz, 0, dx, 0, dz, speed);
+        }
+    }
+
+    public static void start(ServerLevel level, BlockPos pos, ShardType type, String playerName) {
+        String safeName = playerName.replace("|", "");
+        CLAIMED.put(type.id(), new Claim(safeName, ZonedDateTime.now().format(TIME_FORMAT)));
+
         ACTIVE.add(new Ritual(type.id(), level.dimension().toString(), pos.immutable(),
                 level.getGameTime() + RITUAL_TICKS));
         save(level.getServer());
+
+        ANNOUNCEMENTS.add(new Announcement(
+                level.dimension().toString(),
+                level.getGameTime() + 20 * 5,
+                safeName + " has started a mythic summoning ritual at "
+                        + pos.getX() + ", " + pos.getY() + ", " + pos.getZ()));
     }
+
+
 
     public static void tick(MinecraftServer server) {
         boolean changed = false;
         Iterator<Ritual> it = ACTIVE.iterator();
+
+        Iterator<Announcement> announcements = ANNOUNCEMENTS.iterator();
+        while (announcements.hasNext()) {
+            Announcement a = announcements.next();
+            ServerLevel announceLevel = findLevel(server, a.dimension());
+
+            if (announceLevel != null && announceLevel.getGameTime() >= a.tick()) {
+                Component msg = Component.literal(a.message()).withColor(0xFFAA00);
+                for (ServerPlayer p : server.getPlayerList().getPlayers()) {
+                    p.sendSystemMessage(msg);
+                }
+                announcements.remove();
+            }
+        }
 
         while (it.hasNext()) {
             Ritual ritual = it.next();
@@ -69,10 +132,10 @@ public class RitualManager {
             double z = ritual.pos().getZ() + 0.5;
 
             if (now % 4 == 0) {
-                level.sendParticles(type.particle(), x, y, z, 4, 0.3, 0.6, 0.3, 0.02);
+                level.sendParticles(type.particle(), x, y, z, 10, 2.5, 0.6, 2.5, 0.02);
             }
             if (now % 10 == 0) {
-                level.sendParticles(ParticleTypes.ENCHANT, x, y + 1.0, z, 25, 1.0, 0.8, 1.0, 0.05);
+                level.sendParticles(ParticleTypes.ENCHANT, x, y + 1.0, z, 50, 5.0, 1.5, 5.0, 0.05);
             }
 
             if (now % 20 == 0) {
@@ -131,12 +194,61 @@ public class RitualManager {
     private static void complete(MinecraftServer server, ServerLevel level, Ritual ritual, ShardType type) {
         removeTimerText(level, ritual.pos());
 
+        Vec3 center = Vec3.atCenterOf(ritual.pos());
+
+        double cx = ritual.pos().getX() + 0.5;
+        double cy = ritual.pos().getY() + 1.1;
+        double cz = ritual.pos().getZ() + 0.5;
+
+        spawnRing(level, type.particle(), cx, cy, cz, 120, 0.75);
+
+        AABB area = new AABB(ritual.pos()).inflate(15.0);
+        List<ServerPlayer> targets = level.getEntitiesOfClass(ServerPlayer.class, area, e -> e.position().distanceTo(center) <= 15.0);
+        DamageSource source = level.damageSources().generic();
+
+        for (ServerPlayer target : targets) {
+            double dx = center.x - target.getX();
+            double dz = center.z - target.getZ();
+            target.knockback(1.75, dx, dz, source, 0.0F);
+            target.connection.send(new ClientboundSetEntityMotionPacket(target));
+        }
+
         type.finish(level, ritual.pos());
 
-        Component message = Component.literal(type.completeMessage());
+        Component message = Component.literal(type.completeMessage()).withColor(0xFFAA00);
         for (ServerPlayer p : server.getPlayerList().getPlayers()) {
             p.sendSystemMessage(message);
         }
+
+    }
+
+    public static void reset(MinecraftServer server, ServerLevel level, Ritual ritual) {
+        removeTimerText(level, ritual.pos());
+
+        if (!ACTIVE.isEmpty()) {
+            ACTIVE.removeIf(ritual1 -> ritual1.id.equals(ritual.id));
+        }
+        if (!CLAIMED.isEmpty()) {
+            CLAIMED.keySet().removeIf(string -> string.equals(ritual.id));
+        }
+
+        save(server);
+
+    }
+
+    public static void resetAll(MinecraftServer server, ServerLevel level) {
+        TIMER_STANDS.forEach((blockPos, uuid) -> {
+            Entity entity = level.getEntity(uuid);
+            if (entity != null) {
+                entity.discard();
+            }
+        });
+        TIMER_STANDS.clear();
+        CLAIMED.clear();
+        ACTIVE.clear();
+
+        save(server);
+
     }
 
     private static Path file(MinecraftServer server) {
@@ -154,8 +266,8 @@ public class RitualManager {
 
     private static void save(MinecraftServer server) {
         List<String> lines = new ArrayList<>();
-        for (String id : CLAIMED) {
-            lines.add("claimed|" + id);
+        for (Map.Entry<String, Claim> e : CLAIMED.entrySet()) {
+            lines.add("claimed|" + e.getKey() + "|" + e.getValue().player() + "|" + e.getValue().time());
         }
         for (Ritual r : ACTIVE) {
             lines.add("active|" + r.id() + "|" + r.dimension() + "|"
@@ -185,7 +297,9 @@ public class RitualManager {
             for (String line : Files.readAllLines(path)) {
                 String[] p = line.split("\\|");
                 if (p[0].equals("claimed") && p.length >= 2) {
-                    CLAIMED.add(p[1]);
+                    String player = p.length >= 3 ? p[2] : "unknown";
+                    String time = p.length >= 4 ? p[3] : "unknown";
+                    CLAIMED.put(p[1], new Claim(player, time));
                 } else if (p[0].equals("active") && p.length >= 7) {
                     ACTIVE.add(new Ritual(p[1], p[2],
                             new BlockPos(Integer.parseInt(p[3]), Integer.parseInt(p[4]), Integer.parseInt(p[5])),

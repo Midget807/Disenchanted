@@ -1,0 +1,14 @@
+{
+  "sonar_pulse": {
+    "subtitle": "sound.disenchanted.sonar_pulse",
+    "sounds": ["disenchanted:sonar_pulse"]
+  },
+  "haha": {
+    "subtitle": "sound.disenchanted.haha",
+    "sounds": ["disenchanted:haha"]
+  },
+  "cat_laugh": {
+    "subtitle": "sound.disenchanted.cat_laugh",
+    "sounds": ["disenchanted:cat_laugh"]
+  }
+}

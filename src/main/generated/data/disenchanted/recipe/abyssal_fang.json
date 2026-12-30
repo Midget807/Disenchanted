@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "C": "minecraft:amethyst_shard",
+    "H": "minecraft:heart_of_the_sea",
+    "N": "minecraft:nautilus_shell"
+  },
+  "pattern": [
+    " NC",
+    "NHN",
+    "CN "
+  ],
+  "result": {
+    "id": "disenchanted:abyssal_fang"
+  }
+}

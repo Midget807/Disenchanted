@@ -3,19 +3,16 @@ package net.midget807.disenchanted;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
+import net.midget807.disenchanted.effect.ModEffects;
 import net.midget807.disenchanted.event.DefaultItemComponentListener;
 import net.midget807.disenchanted.event.DisenchantedItemComponentListener;
 import net.midget807.disenchanted.event.LootTableListener;
+import net.midget807.disenchanted.event.ServerLifecycleEventListener;
+import net.midget807.disenchanted.event.ServerTickEventListener;
 import net.midget807.disenchanted.event.UseBlockListener;
+import net.midget807.disenchanted.item.MaceCooldownEvents;
 import net.midget807.disenchanted.item.RitualManager;
-import net.midget807.disenchanted.registry.DisenchantedDataComponents;
-import net.midget807.disenchanted.registry.DisenchantedEntities;
-import net.midget807.disenchanted.registry.DisenchantedItemGroups;
-import net.midget807.disenchanted.registry.DisenchantedItems;
-import net.midget807.disenchanted.registry.DisenchantedMenus;
-import net.midget807.disenchanted.registry.DisenchantedRecipe;
-import net.midget807.disenchanted.registry.DisenchantedRecipeBookCategories;
-import net.midget807.disenchanted.registry.DisenchantedStats;
+import net.midget807.disenchanted.registry.*;
 import net.minecraft.resources.Identifier;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -36,22 +33,34 @@ public class DisenchantedMain implements ModInitializer {
 
 		LOGGER.info("Hello Fabric world!");
 
-		DisenchantedItems.registerModItems();
-		DisenchantedItemGroups.registerModItemGroups();
 		DisenchantedDataComponents.registerModDataComponents();
+		DisenchantedItems.registerModItems();
+		DisenchantedBlocks.registerModBlocks();
+		DisenchantedItemGroups.registerModItemGroups();
 		DisenchantedStats.registerModStats();
 		DisenchantedMenus.registerModMenus();
-		DisenchantedRecipe.registerModRecipes();
+		DisenchantedRecipes.registerModRecipes();
 		DisenchantedRecipeBookCategories.registerModRecipeCategories();
 		DisenchantedEntities.registerModEntities();
+		DisenchantedDamageTypes.registerModDamageTypes();
+		DisenchantedParticles.registerModParticles();
+		DisenchantedSounds.registerModSounds();
+		DisenchantedNetworking.registerModNetworkingServerside();
+		DisenchantedCommands.registerModCommands();
 
 		DefaultItemComponentListener.execute();
 		DisenchantedItemComponentListener.execute();
 		UseBlockListener.execute();
 		LootTableListener.execute();
+		ServerTickEventListener.execute();
+		ServerLifecycleEventListener.execute();
+
+		ModEffects.registerEffects();
 
 		ServerLifecycleEvents.SERVER_STARTED.register(RitualManager::load);
 		ServerTickEvents.END_SERVER_TICK.register(RitualManager::tick);
+
+		MaceCooldownEvents.register();
 	}
 
 	public static Identifier id(String path) {

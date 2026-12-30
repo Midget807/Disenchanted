@@ -2,15 +2,19 @@ package net.midget807.disenchanted.datagen;
 
 import net.fabricmc.fabric.api.client.datagen.v1.provider.FabricModelProvider;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
-import net.midget807.disenchanted.registry.DisenchantedItems;
+import net.midget807.disenchanted.registry.DisenchantedBlocks;
 import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.ItemModelGenerators;
 import net.minecraft.client.data.models.model.ItemModelUtils;
 import net.minecraft.client.data.models.model.ModelLocationUtils;
 import net.minecraft.client.data.models.model.ModelTemplates;
+import net.minecraft.client.data.models.model.TexturedModel;
 import net.minecraft.client.renderer.item.ItemModel;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
+
+import static net.midget807.disenchanted.registry.DisenchantedItems.*;
+import static net.minecraft.client.data.models.model.ModelTemplates.*;
 
 public class DisenchantedModelProvider extends FabricModelProvider {
     public DisenchantedModelProvider(FabricPackOutput output) {
@@ -19,38 +23,67 @@ public class DisenchantedModelProvider extends FabricModelProvider {
 
     @Override
     public void generateBlockStateModels(BlockModelGenerators blockModelGenerators) {
-
+        blockModelGenerators.createTrivialBlock(DisenchantedBlocks.GLISTERING_MELON, TexturedModel.COLUMN);
     }
 
     @Override
     public void generateItemModels(ItemModelGenerators itemModelGenerators) {
-        itemModelGenerators.createFlatItemModel(DisenchantedItems.DEBUGGER, Items.STICK, ModelTemplates.FLAT_HANDHELD_ITEM);
+        itemModelGenerators.generateFlatItem(DEBUGGER, Items.STICK, FLAT_ITEM);
 
-        itemModelGenerators.generateFlatItem(DisenchantedItems.HARVEST_TABLET_FRAGMENT, ModelTemplates.FLAT_ITEM);
-        itemModelGenerators.generateFlatItem(DisenchantedItems.VAULT_TABLET_FRAGMENT, ModelTemplates.FLAT_ITEM);
-        itemModelGenerators.generateFlatItem(DisenchantedItems.FORTRESS_TABLET_FRAGMENT, ModelTemplates.FLAT_ITEM);
-        itemModelGenerators.generateFlatItem(DisenchantedItems.BASTION_TABLET_FRAGMENT, ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(HARVEST_TABLET_FRAGMENT, FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(VAULT_TABLET_FRAGMENT, FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(FORTRESS_TABLET_FRAGMENT, FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(BASTION_TABLET_FRAGMENT, FLAT_ITEM);
 
-        itemModelGenerators.generateFlatItem(DisenchantedItems.OVERWORLD_TABLET, ModelTemplates.FLAT_ITEM);
-        itemModelGenerators.generateFlatItem(DisenchantedItems.UNDERWORLD_TABLET, ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(OVERWORLD_TABLET, FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(UNDERWORLD_TABLET, FLAT_ITEM);
 
-        itemModelGenerators.generateFlatItem(DisenchantedItems.HEAVY_CRYSTAL, ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(HEAVY_CRYSTAL, FLAT_ITEM);
 
-        itemModelGenerators.generateFlatItem(DisenchantedItems.CUT_LEATHER, ModelTemplates.FLAT_ITEM);
-        itemModelGenerators.generateFlatItem(DisenchantedItems.COPPER_PLATING, ModelTemplates.FLAT_ITEM);
-        itemModelGenerators.generateFlatItem(DisenchantedItems.GILDED_PLATING, ModelTemplates.FLAT_ITEM);
-        itemModelGenerators.generateFlatItem(DisenchantedItems.CHAIN_MAIL, ModelTemplates.FLAT_ITEM);
-        itemModelGenerators.generateFlatItem(DisenchantedItems.REINFORCED_IRON_PLATING, ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(CUT_LEATHER, FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(COPPER_PLATING, FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(GILDED_PLATING, FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(CHAIN_MAIL, FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(REINFORCED_IRON_PLATING, FLAT_ITEM);
 
-        this.generateWithCustomHandModel(itemModelGenerators, DisenchantedItems.DRACONIAN_EDGE);
-        this.generateWithCustomHandModel(itemModelGenerators, DisenchantedItems.SKY_FRACTURE);
-        this.generateWithCustomHandModel(itemModelGenerators, DisenchantedItems.SCYLLA);
+        this.generateWithCustomHandModel(itemModelGenerators, DRACONIAN_EDGE);
+        this.generateWithCustomHandModel(itemModelGenerators, SKY_FRACTURE);
+        this.generateWithCustomHandModel(itemModelGenerators, SCYLLA);
 
-        itemModelGenerators.generateFlatItem(DisenchantedItems.INFERNAL_SHARD, ModelTemplates.FLAT_ITEM);
-        itemModelGenerators.generateFlatItem(DisenchantedItems.ABYSSOPALEGIC_SHARD, ModelTemplates.FLAT_ITEM);
-        itemModelGenerators.generateFlatItem(DisenchantedItems.FRACTURED_SHARD, ModelTemplates.FLAT_ITEM);
-        itemModelGenerators.generateFlatItem(DisenchantedItems.AERIALITE_SHARD, ModelTemplates.FLAT_ITEM);
-        itemModelGenerators.generateFlatItem(DisenchantedItems.CRYSTALLISED_AFFINITY, ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(INFERNAL_SHARD, FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(ABYSSAL_FANG, FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(FRACTURED_SHARD, FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(CRYSTALLISED_AFFINITY, FLAT_ITEM);
+
+        itemModelGenerators.generateFlatItem(ENCHANTED_ECHO_SHARD, ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(HOLLOW_CRYSTAL, ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(HERETIC_CRYSTAL, ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(SHARD_OF_MALICE, ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(COVERTOUS_CRYSTAL, ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(SHARD_OF_AVARICE, ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(GILDED_CRYSTAL, ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(SHARD_OF_CONCEIT, ModelTemplates.FLAT_ITEM);
+
+        itemModelGenerators.generateBow(LONGBOW);
+        itemModelGenerators.generateCrossbow(HEAVY_CROSSBOW);
+        itemModelGenerators.generateBow(TERMINATOR);
+        itemModelGenerators.createFlatItemModel(TERMINATOR, BOW);
+        itemModelGenerators.generateFlatItem(HIGH_TENSILE_STRING, FLAT_ITEM);
+        itemModelGenerators.createFlatItemModel(HEAVY_CROSSBOW, CROSSBOW);
+        itemModelGenerators.generateFlatItem(FROST_ARROW, FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(EXPLOSIVE_ARROW, FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(RICOCHET_ARROW, FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(MAGIC_ARROW, FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(ECHO_ARROW, FLAT_ITEM);
+
+        itemModelGenerators.generateFlatItem(COBWEB_CLEANERS, FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(ARMOR_BOX, FLAT_ITEM);
+
+        itemModelGenerators.generateFlatItem(CONTRACT, FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(SIGNED_CONTRACT, FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(EMPTY_EFFIGY, FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(SOUL_EFFIGY, FLAT_ITEM);
+
     }
 
     /** Generates the 16x16 GUI model and allows for a custom handheld model to be used. Append "_handheld" to assign the desired model JSON.
@@ -62,7 +95,7 @@ public class DisenchantedModelProvider extends FabricModelProvider {
      * </pre></blockquote>
      * */
     public void generateWithCustomHandModel(ItemModelGenerators itemModelGenerators, Item item) {
-        ItemModel.Unbaked flatModel = ItemModelUtils.plainModel(itemModelGenerators.createFlatItemModel(item, ModelTemplates.FLAT_ITEM));
+        ItemModel.Unbaked flatModel = ItemModelUtils.plainModel(itemModelGenerators.createFlatItemModel(item, FLAT_ITEM));
         ItemModel.Unbaked handModel = ItemModelUtils.plainModel(ModelLocationUtils.getModelLocation(item, "_handheld"));
         itemModelGenerators.itemModelOutput.accept(item, ItemModelGenerators.createFlatModelDispatch(flatModel, handModel));
     }

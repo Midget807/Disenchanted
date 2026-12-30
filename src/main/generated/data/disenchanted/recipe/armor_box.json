@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "A": "minecraft:armor_stand",
+    "C": "minecraft:chest",
+    "P": "disenchanted:copper_plating"
+  },
+  "pattern": [
+    " A ",
+    "PCP"
+  ],
+  "result": {
+    "id": "disenchanted:armor_box"
+  }
+}

@@ -16,7 +16,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:crossbow",
+          "name": "disenchanted:heavy_crossbow",
           "weight": 4
         },
         {
