@@ -16,6 +16,7 @@ import net.midget807.disenchanted.item.charter.ContractItem;
 import net.midget807.disenchanted.item.charter.EffigyItem;
 import net.midget807.disenchanted.item.charter.EmptyEffigyItem;
 import net.midget807.disenchanted.item.charter.SignedContractItem;
+import net.midget807.disenchanted.item.charter.SoulCleaveGlaive;
 import net.minecraft.core.HolderSet;
 import net.minecraft.core.Registry;
 import net.minecraft.core.component.DataComponents;
@@ -182,6 +183,13 @@ public class DisenchantedItems {
             properties
                     .stacksTo(1)
     ));
+    public static final Item SOUL_CLEAVE_GLAIVE = register("soul_cleave_glaive", properties -> new SoulCleaveGlaive(
+            properties
+                    .stacksTo(1)
+    ));
+    public static final Item MARK_OF_BENEFACTOR = register("mark_of_the_benefactor", Item::new);
+
+
 
     private static Item register(String name, Function<Item.Properties, Item> function) {
         Identifier id = DisenchantedMain.id(name);

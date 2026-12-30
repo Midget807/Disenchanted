@@ -6,4 +6,6 @@ public class SoulCleaveGlaive extends Item {
     public SoulCleaveGlaive(Properties properties) {
         super(properties);
     }
+
+
 }
