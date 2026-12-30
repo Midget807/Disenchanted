@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "disenchanted:item/two_potion_overlay",
+    "layer1": "disenchanted:item/two_splash_potion_bundle"
+  }
+}

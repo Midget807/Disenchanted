@@ -2,22 +2,27 @@ package net.midget807.disenchanted.datagen;
 
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricRecipeProvider;
+import net.midget807.disenchanted.DisenchantedMain;
 import net.midget807.disenchanted.datagen.builder.FletchingCraftingRecipeBuilder;
+import net.midget807.disenchanted.recipe.PotionBundlingRecipe;
 import net.midget807.disenchanted.registry.DisenchantedBlocks;
 import net.midget807.disenchanted.util.DisenchantedTags;
 import net.minecraft.advancements.Advancement;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.data.recipes.CustomCraftingRecipeBuilder;
 import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.RecipeProvider;
 import net.minecraft.data.recipes.SmithingTransformRecipeBuilder;
 import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.level.block.Blocks;
 
+import java.util.List;
 import java.util.concurrent.CompletableFuture;
 
 import static net.midget807.disenchanted.DisenchantedMain.*;
@@ -149,7 +154,7 @@ public class DisenchantedRecipeProvider extends FabricRecipeProvider {
                         .pattern("X X")
                         .pattern(" X ")
                         .pattern("X X")
-                        .define('X',Ingredient.of(STRING))
+                        .define('X', Ingredient.of(STRING))
                         .unlockedBy("has_string", this.has(STRING))
                         .save(this.output);
 
@@ -157,18 +162,18 @@ public class DisenchantedRecipeProvider extends FabricRecipeProvider {
                         .pattern("XBX")
                         .pattern("BSB")
                         .pattern("XBX")
-                        .define('S',Ingredient.of(SULFUR))
-                        .define('B',Ingredient.of(BAMBOO))
-                        .define('X',Ingredient.of(STRING))
+                        .define('S', Ingredient.of(SULFUR))
+                        .define('B', Ingredient.of(BAMBOO))
+                        .define('X', Ingredient.of(STRING))
                         .unlockedBy("has_sulfur", this.has(SULFUR))
                         .save(this.output);
-                
+
                 this.shaped(RecipeCategory.MISC, SCULK_CATALYST, 1)
                         .pattern(" E ")
                         .pattern("EHE")
                         .pattern(" E ")
-                        .define('E',Ingredient.of(ECHO_SHARD))
-                        .define('H',Ingredient.of(BONE_BLOCK))
+                        .define('E', Ingredient.of(ECHO_SHARD))
+                        .define('H', Ingredient.of(BONE_BLOCK))
                         .unlockedBy("has_bone_block", this.has(BONE_BLOCK))
                         .save(this.output);
 
@@ -178,8 +183,8 @@ public class DisenchantedRecipeProvider extends FabricRecipeProvider {
                         .pattern("LS ")
                         .pattern("SLS")
                         .pattern(" SL")
-                        .define('L',Ingredient.of(LEATHER))
-                        .define('S',Ingredient.of(STRING))
+                        .define('L', Ingredient.of(LEATHER))
+                        .define('S', Ingredient.of(STRING))
                         .unlockedBy("has_leather", this.has(LEATHER))
                         .save(this.output);
 
@@ -187,8 +192,8 @@ public class DisenchantedRecipeProvider extends FabricRecipeProvider {
                         .pattern("CC ")
                         .pattern("CBC")
                         .pattern(" CC")
-                        .define('C',Ingredient.of(COPPER_INGOT))
-                        .define('B',Ingredient.of(Blocks.COPPER_BLOCK.weathering().unaffected()))
+                        .define('C', Ingredient.of(COPPER_INGOT))
+                        .define('B', Ingredient.of(Blocks.COPPER_BLOCK.weathering().unaffected()))
                         .unlockedBy("has_copper", this.has(COPPER_INGOT))
                         .save(this.output);
 
@@ -196,8 +201,8 @@ public class DisenchantedRecipeProvider extends FabricRecipeProvider {
                         .pattern("IN ")
                         .pattern("NIN")
                         .pattern(" NI")
-                        .define('I',Ingredient.of(IRON_INGOT))
-                        .define('N',Ingredient.of(IRON_NUGGET))
+                        .define('I', Ingredient.of(IRON_INGOT))
+                        .define('N', Ingredient.of(IRON_NUGGET))
                         .unlockedBy("has_iron", this.has(IRON_INGOT))
                         .save(this.output);
 
@@ -205,8 +210,8 @@ public class DisenchantedRecipeProvider extends FabricRecipeProvider {
                         .pattern("II ")
                         .pattern("IDI")
                         .pattern(" II")
-                        .define('I',Ingredient.of(IRON_INGOT))
-                        .define('D',Ingredient.of(DIAMOND))
+                        .define('I', Ingredient.of(IRON_INGOT))
+                        .define('D', Ingredient.of(DIAMOND))
                         .unlockedBy("has_diamond", this.has(DIAMOND))
                         .save(this.output);
 
@@ -214,8 +219,8 @@ public class DisenchantedRecipeProvider extends FabricRecipeProvider {
                         .pattern("GG ")
                         .pattern("GAG")
                         .pattern(" GG")
-                        .define('A',Ingredient.of(AMETHYST_SHARD))
-                        .define('G',Ingredient.of(GOLD_INGOT))
+                        .define('A', Ingredient.of(AMETHYST_SHARD))
+                        .define('G', Ingredient.of(GOLD_INGOT))
                         .unlockedBy("has_iron", this.has(GOLD_INGOT))
                         .save(this.output);
 
@@ -224,8 +229,8 @@ public class DisenchantedRecipeProvider extends FabricRecipeProvider {
                         .pattern("X X")
                         .pattern("XLX")
                         .pattern("X X")
-                        .define('X',Ingredient.of(COPPER_PLATING))
-                        .define('L',Ingredient.of(LEATHER_HORSE_ARMOR))
+                        .define('X', Ingredient.of(COPPER_PLATING))
+                        .define('L', Ingredient.of(LEATHER_HORSE_ARMOR))
                         .unlockedBy("has_horse_armore", this.has(LEATHER_HORSE_ARMOR))
                         .save(this.output);
 
@@ -233,8 +238,8 @@ public class DisenchantedRecipeProvider extends FabricRecipeProvider {
                         .pattern("X X")
                         .pattern("XLX")
                         .pattern("X X")
-                        .define('X',Ingredient.of(REINFORCED_IRON_PLATING))
-                        .define('L',Ingredient.of(LEATHER_HORSE_ARMOR))
+                        .define('X', Ingredient.of(REINFORCED_IRON_PLATING))
+                        .define('L', Ingredient.of(LEATHER_HORSE_ARMOR))
                         .unlockedBy("has_horse_armore", this.has(LEATHER_HORSE_ARMOR))
                         .save(this.output);
 
@@ -242,8 +247,8 @@ public class DisenchantedRecipeProvider extends FabricRecipeProvider {
                         .pattern("X X")
                         .pattern("XLX")
                         .pattern("X X")
-                        .define('X',Ingredient.of(GILDED_PLATING))
-                        .define('L',Ingredient.of(LEATHER_HORSE_ARMOR))
+                        .define('X', Ingredient.of(GILDED_PLATING))
+                        .define('L', Ingredient.of(LEATHER_HORSE_ARMOR))
                         .unlockedBy("has_horse_armore", this.has(LEATHER_HORSE_ARMOR))
                         .save(this.output);
 
@@ -252,7 +257,7 @@ public class DisenchantedRecipeProvider extends FabricRecipeProvider {
                 this.shaped(RecipeCategory.COMBAT, CHAINMAIL_BOOTS, 1)
                         .pattern("X X")
                         .pattern("X X")
-                        .define('X',Ingredient.of(CHAIN_MAIL))
+                        .define('X', Ingredient.of(CHAIN_MAIL))
                         .unlockedBy("has_iron", this.has(IRON_INGOT))
                         .save(this.output);
 
@@ -260,7 +265,7 @@ public class DisenchantedRecipeProvider extends FabricRecipeProvider {
                         .pattern("XXX")
                         .pattern("X X")
                         .pattern("X X")
-                        .define('X',Ingredient.of(CHAIN_MAIL))
+                        .define('X', Ingredient.of(CHAIN_MAIL))
                         .unlockedBy("has_iron", this.has(IRON_INGOT))
                         .save(this.output);
 
@@ -268,14 +273,14 @@ public class DisenchantedRecipeProvider extends FabricRecipeProvider {
                         .pattern("X X")
                         .pattern("XXX")
                         .pattern("XXX")
-                        .define('X',Ingredient.of(CHAIN_MAIL))
+                        .define('X', Ingredient.of(CHAIN_MAIL))
                         .unlockedBy("has_iron", this.has(IRON_INGOT))
                         .save(this.output);
 
                 this.shaped(RecipeCategory.COMBAT, CHAINMAIL_HELMET, 1)
                         .pattern("XXX")
                         .pattern("X X")
-                        .define('X',Ingredient.of(CHAIN_MAIL))
+                        .define('X', Ingredient.of(CHAIN_MAIL))
                         .unlockedBy("has_iron", this.has(IRON_INGOT))
                         .save(this.output);
 
@@ -284,11 +289,10 @@ public class DisenchantedRecipeProvider extends FabricRecipeProvider {
                         .pattern(" D ")
                         .pattern("DAD")
                         .pattern(" D ")
-                        .define('D',Ingredient.of(DIAMOND))
-                        .define('A',Ingredient.of(AMETHYST_SHARD))
+                        .define('D', Ingredient.of(DIAMOND))
+                        .define('A', Ingredient.of(AMETHYST_SHARD))
                         .unlockedBy("has_diamond", this.has(DIAMOND))
                         .save(this.output);
-
 
 
                 //tablets
@@ -298,9 +302,9 @@ public class DisenchantedRecipeProvider extends FabricRecipeProvider {
                         .pattern("A  ")
                         .pattern(" X ")
                         .pattern("  B")
-                        .define('A',Ingredient.of(HARVEST_TABLET_FRAGMENT))
-                        .define('X',Ingredient.of(BLAZE_POWDER))
-                        .define('B',Ingredient.of(VAULT_TABLET_FRAGMENT))
+                        .define('A', Ingredient.of(HARVEST_TABLET_FRAGMENT))
+                        .define('X', Ingredient.of(BLAZE_POWDER))
+                        .define('B', Ingredient.of(VAULT_TABLET_FRAGMENT))
                         .unlockedBy("has_fragment", this.has(DisenchantedTags.Items.TABLET_FRAGMENTS))
                         .save(this.output);
 
@@ -309,9 +313,9 @@ public class DisenchantedRecipeProvider extends FabricRecipeProvider {
                         .pattern("A  ")
                         .pattern(" X ")
                         .pattern("  B")
-                        .define('A',Ingredient.of(FORTRESS_TABLET_FRAGMENT))
-                        .define('X',Ingredient.of(BLAZE_POWDER))
-                        .define('B',Ingredient.of(BASTION_TABLET_FRAGMENT))
+                        .define('A', Ingredient.of(FORTRESS_TABLET_FRAGMENT))
+                        .define('X', Ingredient.of(BLAZE_POWDER))
+                        .define('B', Ingredient.of(BASTION_TABLET_FRAGMENT))
                         .unlockedBy("has_fragment", this.has(DisenchantedTags.Items.TABLET_FRAGMENTS))
                         .save(this.output);
 
@@ -362,9 +366,9 @@ public class DisenchantedRecipeProvider extends FabricRecipeProvider {
                         .pattern(" NC")
                         .pattern("NHN")
                         .pattern("CN ")
-                        .define('H',Ingredient.of(HEART_OF_THE_SEA))
-                        .define('N',Ingredient.of(NAUTILUS_SHELL))
-                        .define('C',Ingredient.of(AMETHYST_SHARD))
+                        .define('H', Ingredient.of(HEART_OF_THE_SEA))
+                        .define('N', Ingredient.of(NAUTILUS_SHELL))
+                        .define('C', Ingredient.of(AMETHYST_SHARD))
                         .unlockedBy("has_amethyst", this.has(AMETHYST_SHARD))
                         .save(this.output);
 
@@ -372,9 +376,9 @@ public class DisenchantedRecipeProvider extends FabricRecipeProvider {
                         .pattern(" NC")
                         .pattern("NHN")
                         .pattern("CN ")
-                        .define('H',Ingredient.of(NETHER_STAR))
-                        .define('N',Ingredient.of(ECHO_SHARD))
-                        .define('C',Ingredient.of(AMETHYST_SHARD))
+                        .define('H', Ingredient.of(NETHER_STAR))
+                        .define('N', Ingredient.of(ECHO_SHARD))
+                        .define('C', Ingredient.of(AMETHYST_SHARD))
                         .unlockedBy("has_amethyst", this.has(AMETHYST_SHARD))
                         .save(this.output);
 
@@ -382,9 +386,9 @@ public class DisenchantedRecipeProvider extends FabricRecipeProvider {
                         .pattern(" NC")
                         .pattern("NHN")
                         .pattern("CN ")
-                        .define('H',Ingredient.of(WITHER_SKELETON_SKULL))
-                        .define('N',Ingredient.of(NETHERITE_SCRAP))
-                        .define('C',Ingredient.of(AMETHYST_SHARD))
+                        .define('H', Ingredient.of(WITHER_SKELETON_SKULL))
+                        .define('N', Ingredient.of(NETHERITE_SCRAP))
+                        .define('C', Ingredient.of(AMETHYST_SHARD))
                         .unlockedBy("has_amethyst", this.has(AMETHYST_SHARD))
                         .save(this.output);
                 this.shaped(RecipeCategory.MISC, ENCHANTED_ECHO_SHARD, 1)
@@ -453,6 +457,16 @@ public class DisenchantedRecipeProvider extends FabricRecipeProvider {
                         .unlockedBy("has_soul_block", this.has(ItemTags.SOUL_FIRE_BASE_BLOCKS))
                         .unlockedBy("has_netherite_scrap", this.has(NETHERITE_SCRAP))
                         .save(this.output);
+
+                CustomCraftingRecipeBuilder.customCrafting(
+                                RecipeCategory.MISC,
+                                (commonInfo, craftingBookInfo) -> new PotionBundlingRecipe(
+                                        commonInfo, craftingBookInfo, List.of(this.tag(DisenchantedTags.Items.POTIONS), this.tag(DisenchantedTags.Items.POTIONS), Ingredient.of(STRING)), new ItemStackTemplate(TWO_SPLASH_POTION_BUNDLE)
+                                )
+                        )
+                        .unlockedBy("has_string", this.has(STRING))
+                        .unlockedBy("has_potions", this.has(DisenchantedTags.Items.POTIONS))
+                        .save(this.output, DisenchantedMain.id("two_splash_potion_bundle").toString());
             }
 
             public void diamondSmithing(final Item base, final RecipeCategory category, final Item result) {

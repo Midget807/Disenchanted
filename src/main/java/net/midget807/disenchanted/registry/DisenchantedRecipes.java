@@ -4,6 +4,7 @@ import net.midget807.disenchanted.DisenchantedMain;
 import net.midget807.disenchanted.recipe.FletchingCraftingRecipe;
 import net.midget807.disenchanted.recipe.FletchingRecipe;
 import net.midget807.disenchanted.recipe.FletchingRecipeDisplay;
+import net.midget807.disenchanted.recipe.PotionBundlingRecipe;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.crafting.Recipe;
@@ -25,6 +26,7 @@ public class DisenchantedRecipes {
 
 
     public static final RecipeSerializer<FletchingCraftingRecipe> FLETCHING_SERIALIZER = registerSerializer("fletching", FletchingCraftingRecipe.SERIALIZER);
+    public static final RecipeSerializer<PotionBundlingRecipe> POTION_BUNDLING_SERIALIZER = registerSerializer("potion_bundling", PotionBundlingRecipe.SERIALIZER);
 
     private static <T extends Recipe<?>> RecipeSerializer<T> registerSerializer(String name, RecipeSerializer<T> serializer) {
         return Registry.register(BuiltInRegistries.RECIPE_SERIALIZER, DisenchantedMain.id(name), serializer);

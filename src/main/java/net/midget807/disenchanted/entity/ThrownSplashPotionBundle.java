@@ -1,4 +1,4 @@
-package net.midget807.disenchanted.event;
+package net.midget807.disenchanted.entity;
 
 import net.midget807.disenchanted.registry.DisenchantedEntities;
 import net.midget807.disenchanted.registry.DisenchantedItems;
@@ -36,7 +36,7 @@ public class ThrownSplashPotionBundle extends AbstractThrownPotion {
 
     @Override
     protected Item getDefaultItem() {
-        return DisenchantedItems.SPLASH_POTION_BUNDLE;
+        return DisenchantedItems.TWO_SPLASH_POTION_BUNDLE;
     }
 
     @Override

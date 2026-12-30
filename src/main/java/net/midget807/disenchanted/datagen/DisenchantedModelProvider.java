@@ -2,14 +2,14 @@ package net.midget807.disenchanted.datagen;
 
 import net.fabricmc.fabric.api.client.datagen.v1.provider.FabricModelProvider;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
+import net.midget807.disenchanted.DisenchantedMain;
 import net.midget807.disenchanted.registry.DisenchantedBlocks;
 import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.ItemModelGenerators;
-import net.minecraft.client.data.models.model.ItemModelUtils;
-import net.minecraft.client.data.models.model.ModelLocationUtils;
-import net.minecraft.client.data.models.model.ModelTemplates;
-import net.minecraft.client.data.models.model.TexturedModel;
+import net.minecraft.client.data.models.model.*;
 import net.minecraft.client.renderer.item.ItemModel;
+import net.minecraft.client.resources.model.sprite.Material;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 
@@ -78,12 +78,19 @@ public class DisenchantedModelProvider extends FabricModelProvider {
 
         itemModelGenerators.generateFlatItem(COBWEB_CLEANERS, FLAT_ITEM);
         itemModelGenerators.generateFlatItem(ARMOR_BOX, FLAT_ITEM);
+        this.generateCustomPotion(itemModelGenerators, TWO_SPLASH_POTION_BUNDLE, "two");
+        this.generateCustomPotion(itemModelGenerators, THREE_SPLASH_POTION_BUNDLE, "three");
 
         itemModelGenerators.generateFlatItem(CONTRACT, FLAT_ITEM);
         itemModelGenerators.generateFlatItem(SIGNED_CONTRACT, FLAT_ITEM);
         itemModelGenerators.generateFlatItem(EMPTY_EFFIGY, FLAT_ITEM);
         itemModelGenerators.generateFlatItem(SOUL_EFFIGY, FLAT_ITEM);
 
+    }
+
+    public void generateCustomPotion(ItemModelGenerators itemModelGenerators, Item item, String numberOfOverlays) {
+        Identifier model = itemModelGenerators.generateLayeredItem(item, new Material(DisenchantedMain.id("item/" + numberOfOverlays + "_potion_overlay")), TextureMapping.getItemTexture(item));
+        itemModelGenerators.addPotionTint(item, model);
     }
 
     /** Generates the 16x16 GUI model and allows for a custom handheld model to be used. Append "_handheld" to assign the desired model JSON.

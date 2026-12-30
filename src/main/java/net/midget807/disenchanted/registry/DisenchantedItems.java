@@ -16,7 +16,6 @@ import net.midget807.disenchanted.item.charter.ContractItem;
 import net.midget807.disenchanted.item.charter.EffigyItem;
 import net.midget807.disenchanted.item.charter.EmptyEffigyItem;
 import net.midget807.disenchanted.item.charter.SignedContractItem;
-import net.minecraft.core.Holder;
 import net.minecraft.core.HolderSet;
 import net.minecraft.core.Registry;
 import net.minecraft.core.component.DataComponents;
@@ -32,9 +31,6 @@ import net.minecraft.world.item.ToolMaterial;
 import net.minecraft.world.item.alchemy.PotionContents;
 import net.minecraft.world.item.component.DamageResistant;
 import net.minecraft.world.item.component.Tool;
-import net.minecraft.world.item.enchantment.Enchantment;
-import net.minecraft.world.item.enchantment.Enchantments;
-import net.minecraft.world.item.enchantment.ItemEnchantments;
 import net.minecraft.world.level.block.Blocks;
 
 import java.util.HashMap;
@@ -156,7 +152,12 @@ public class DisenchantedItems {
                     .stacksTo(1)
                     .component(DisenchantedDataComponents.ARMOR_BOX_CONTENTS, ArmorBoxContents.EMPTY)
     ));
-    public static final Item SPLASH_POTION_BUNDLE = register("splash_potion_bundle", properties -> new SplashPotionBundleItem(
+    public static final Item TWO_SPLASH_POTION_BUNDLE = register("two_splash_potion_bundle", properties -> new ThreeSplashPotionBundleItem(
+            properties
+                    .stacksTo(1)
+                    .component(DataComponents.POTION_CONTENTS, PotionContents.EMPTY)
+    ));
+    public static final Item THREE_SPLASH_POTION_BUNDLE = register("three_splash_potion_bundle", properties -> new ThreeSplashPotionBundleItem(
             properties
                     .stacksTo(1)
                     .component(DataComponents.POTION_CONTENTS, PotionContents.EMPTY)

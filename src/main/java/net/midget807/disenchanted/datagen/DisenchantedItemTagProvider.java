@@ -3,7 +3,6 @@ package net.midget807.disenchanted.datagen;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagsProvider;
 import net.midget807.disenchanted.registry.DisenchantedBlocks;
-import net.midget807.disenchanted.registry.DisenchantedItems;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.Items;
@@ -11,9 +10,7 @@ import net.minecraft.world.item.Items;
 import java.util.concurrent.CompletableFuture;
 
 import static net.midget807.disenchanted.registry.DisenchantedItems.*;
-import static net.midget807.disenchanted.registry.DisenchantedItems.getResourceKey;
 import static net.midget807.disenchanted.util.DisenchantedTags.Items.*;
-import static net.midget807.disenchanted.util.DisenchantedTags.Items.GOLDEN_WEAPONS;
 import static net.minecraft.references.ItemIds.*;
 
 public class DisenchantedItemTagProvider extends FabricTagsProvider.ItemTagsProvider {
@@ -29,6 +26,13 @@ public class DisenchantedItemTagProvider extends FabricTagsProvider.ItemTagsProv
         tag(DIAMOND_SMITHING_UPGRADE_TEMPLATES).add(
                 getResourceKey(OVERWORLD_TABLET)
         );
+
+        tag(POTIONS)
+                .add(
+                        POTION,
+                        SPLASH_POTION,
+                        LINGERING_POTION
+                );
 
         tag(TABLET_FRAGMENTS).add(
                 getResourceKey(HARVEST_TABLET_FRAGMENT),

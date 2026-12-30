@@ -1,0 +1,11 @@
+{
+  "type": "disenchanted:potion_bundling",
+  "ingredients": [
+    "#disenchanted:potions",
+    "#disenchanted:potions",
+    "minecraft:string"
+  ],
+  "result": {
+    "id": "disenchanted:two_splash_potion_bundle"
+  }
+}

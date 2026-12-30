@@ -1,6 +1,6 @@
 package net.midget807.disenchanted.item;
 
-import net.midget807.disenchanted.event.ThrownSplashPotionBundle;
+import net.midget807.disenchanted.entity.ThrownThreeSplashPotionBundle;
 import net.minecraft.core.Position;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
@@ -10,13 +10,12 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.throwableitemprojectile.AbstractThrownPotion;
-import net.minecraft.world.entity.projectile.throwableitemprojectile.ThrownSplashPotion;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ThrowablePotionItem;
 import net.minecraft.world.level.Level;
 
-public class SplashPotionBundleItem extends ThrowablePotionItem {
-    public SplashPotionBundleItem(Properties properties) {
+public class ThreeSplashPotionBundleItem extends ThrowablePotionItem {
+    public ThreeSplashPotionBundleItem(Properties properties) {
         super(properties);
     }
 
@@ -37,11 +36,11 @@ public class SplashPotionBundleItem extends ThrowablePotionItem {
 
     @Override
     protected AbstractThrownPotion createPotion(ServerLevel level, LivingEntity owner, ItemStack itemStack) {
-        return new ThrownSplashPotionBundle(level, owner, itemStack);
+        return new ThrownThreeSplashPotionBundle(level, owner, itemStack);
     }
 
     @Override
     protected AbstractThrownPotion createPotion(Level level, Position position, ItemStack itemStack) {
-        return new ThrownSplashPotionBundle(level, position.x(), position.y(), position.z(), itemStack);
+        return new ThrownThreeSplashPotionBundle(level, position.x(), position.y(), position.z(), itemStack);
     }
 }
