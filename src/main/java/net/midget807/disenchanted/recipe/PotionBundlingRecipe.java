@@ -13,16 +13,14 @@ import net.minecraft.world.item.alchemy.PotionContents;
 import net.minecraft.world.item.crafting.*;
 import net.minecraft.world.level.Level;
 
-import java.util.ArrayList;
 import java.util.List;
-import java.util.Optional;
 
 public class PotionBundlingRecipe extends NormalCraftingRecipe {
     public static final MapCodec<PotionBundlingRecipe> MAP_CODEC = RecordCodecBuilder.mapCodec(
             i -> i.group(
                     CommonInfo.MAP_CODEC.forGetter(o -> o.commonInfo),
                     CraftingBookInfo.MAP_CODEC.forGetter(o -> o.bookInfo),
-                    Ingredient.CODEC.listOf(1, 4).fieldOf("ingredients").forGetter(o -> o.ingredients),
+                    Ingredient.CODEC.listOf(1, 9).fieldOf("ingredients").forGetter(o -> o.ingredients),
                     ItemStackTemplate.CODEC.fieldOf("result").forGetter(o -> o.result)
             ).apply(i, PotionBundlingRecipe::new)
     );
@@ -56,7 +54,7 @@ public class PotionBundlingRecipe extends NormalCraftingRecipe {
 
     @Override
     public ItemStack assemble(CraftingInput input) {
-        int ingredientCount = input.ingredientCount();
+        int ingredientCount = ingredients.size();
         ItemStack result = this.result.create();
         PotionContents newContents = PotionContents.EMPTY;
         for (int i = 0; i < ingredientCount; i++) {

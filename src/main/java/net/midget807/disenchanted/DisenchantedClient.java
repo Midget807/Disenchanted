@@ -27,6 +27,7 @@ import net.minecraft.client.particle.SuspendedParticle;
 import net.minecraft.client.particle.SuspendedTownParticle;
 import net.minecraft.client.particle.TotemParticle;
 import net.minecraft.client.renderer.entity.EntityRenderers;
+import net.minecraft.client.renderer.entity.ThrownItemRenderer;
 
 public class DisenchantedClient implements ClientModInitializer {
     @Override
@@ -41,6 +42,8 @@ public class DisenchantedClient implements ClientModInitializer {
         EntityRenderers.register(DisenchantedEntities.RICOCHET_ARROW, RicochetArrowRenderer::new);
         EntityRenderers.register(DisenchantedEntities.MAGIC_ARROW, MagicArrowRenderer::new);
         EntityRenderers.register(DisenchantedEntities.ECHO_ARROW, EchoArrowRenderer::new);
+
+        EntityRenderers.register(DisenchantedEntities.SPLASH_POTION_BUNDLE, ThrownItemRenderer::new);
 
         ParticleProviderRegistry.getInstance().register(DisenchantedParticles.SONAR_PULSE, SonarPulseParticle.Provider::new);
         ParticleProviderRegistry.getInstance().register(DisenchantedParticles.GILDED_STRAND, ExpandParticle.Provider::new);

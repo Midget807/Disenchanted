@@ -41,6 +41,9 @@ public class DisenchantedLangProvider extends FabricLanguageProvider {
             translationBuilder.add(item, output);
         });
 
+        translationBuilder.add("item.disenchanted.two_splash_potion_bundle.effect.empty", "Splash Potion Bundle");
+        translationBuilder.add("item.disenchanted.three_splash_potion_bundle.effect.empty", "Splash Potion Bundle");
+
         addSmithingTooltips(translationBuilder, "diamond_upgrade.applies_to", "Iron Equipment");
         addSmithingTooltips(translationBuilder, "diamond_upgrade.ingredients", "Heavy Crystal");
         addSmithingTooltips(translationBuilder, "diamond_upgrade.base_slot_description", "Add iron armor, weapon, or tool");

@@ -4,11 +4,14 @@ import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricRecipeProvider;
 import net.midget807.disenchanted.DisenchantedMain;
 import net.midget807.disenchanted.datagen.builder.FletchingCraftingRecipeBuilder;
+import net.midget807.disenchanted.datagen.builder.PotionBundlingRecipeBuilder;
 import net.midget807.disenchanted.recipe.PotionBundlingRecipe;
 import net.midget807.disenchanted.registry.DisenchantedBlocks;
 import net.midget807.disenchanted.util.DisenchantedTags;
 import net.minecraft.advancements.Advancement;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.data.recipes.CustomCraftingRecipeBuilder;
 import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.RecipeProvider;
@@ -25,7 +28,7 @@ import net.minecraft.world.level.block.Blocks;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
 
-import static net.midget807.disenchanted.DisenchantedMain.*;
+import static net.midget807.disenchanted.DisenchantedMain.id;
 import static net.midget807.disenchanted.registry.DisenchantedItems.*;
 import static net.minecraft.world.item.Items.*;
 
@@ -39,6 +42,8 @@ public class DisenchantedRecipeProvider extends FabricRecipeProvider {
         return new RecipeProvider(bootstrapContext, bootstrapContext1) {
             @Override
             public void buildRecipes() {
+                HolderGetter<Item> items = bootstrapContext.lookup(Registries.ITEM);
+
                 /*
                 this.diamondSmithing(Items.IRON_CHESTPLATE, RecipeCategory.COMBAT, Items.DIAMOND_CHESTPLATE);
                 this.diamondSmithing(Items.IRON_LEGGINGS, RecipeCategory.COMBAT, Items.DIAMOND_LEGGINGS);
@@ -458,15 +463,21 @@ public class DisenchantedRecipeProvider extends FabricRecipeProvider {
                         .unlockedBy("has_netherite_scrap", this.has(NETHERITE_SCRAP))
                         .save(this.output);
 
-                CustomCraftingRecipeBuilder.customCrafting(
-                                RecipeCategory.MISC,
-                                (commonInfo, craftingBookInfo) -> new PotionBundlingRecipe(
-                                        commonInfo, craftingBookInfo, List.of(this.tag(DisenchantedTags.Items.POTIONS), this.tag(DisenchantedTags.Items.POTIONS), Ingredient.of(STRING)), new ItemStackTemplate(TWO_SPLASH_POTION_BUNDLE)
-                                )
-                        )
+                PotionBundlingRecipeBuilder.potionBundling(items, RecipeCategory.FOOD, TWO_SPLASH_POTION_BUNDLE)
+                        .requires(SPLASH_POTION)
+                        .requires(SPLASH_POTION)
+                        .requires(STRING)
                         .unlockedBy("has_string", this.has(STRING))
                         .unlockedBy("has_potions", this.has(DisenchantedTags.Items.POTIONS))
-                        .save(this.output, DisenchantedMain.id("two_splash_potion_bundle").toString());
+                        .save(this.output);
+                PotionBundlingRecipeBuilder.potionBundling(items, RecipeCategory.FOOD, THREE_SPLASH_POTION_BUNDLE)
+                        .requires(SPLASH_POTION)
+                        .requires(SPLASH_POTION)
+                        .requires(SPLASH_POTION)
+                        .requires(STRING)
+                        .unlockedBy("has_string", this.has(STRING))
+                        .unlockedBy("has_potions", this.has(DisenchantedTags.Items.POTIONS))
+                        .save(this.output);
             }
 
             public void diamondSmithing(final Item base, final RecipeCategory category, final Item result) {

@@ -29,6 +29,7 @@
     "accessor.CrossbowItemAccessor",
     "accessor.ProjectileAccessor",
     "accessor.RecipeManagerAccessor",
+    "accessor.RecipeProviderAccessor",
     "accessor.ServerPlayerAccessor"
   ],
   "injectors": {
