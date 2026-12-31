@@ -12,7 +12,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 
 public class MaceCooldownEvents {
-    private static final int COOLDOWN_TICKS = 20 * 60;   // 60 seconds
+    private static final int COOLDOWN_TICKS = 20 * 60;
     private static final Map<UUID, Long> pendingSmash = new HashMap<>();
 
     private static void startCooldownIfSmashed(ServerPlayer attacker) {

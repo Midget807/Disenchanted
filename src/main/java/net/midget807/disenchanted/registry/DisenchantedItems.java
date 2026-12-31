@@ -16,7 +16,7 @@ import net.midget807.disenchanted.item.charter.ContractItem;
 import net.midget807.disenchanted.item.charter.EffigyItem;
 import net.midget807.disenchanted.item.charter.EmptyEffigyItem;
 import net.midget807.disenchanted.item.charter.SignedContractItem;
-import net.midget807.disenchanted.item.charter.SoulCleaveGlaive;
+import net.minecraft.core.Holder;
 import net.minecraft.core.HolderSet;
 import net.minecraft.core.Registry;
 import net.minecraft.core.component.DataComponents;
@@ -32,6 +32,9 @@ import net.minecraft.world.item.ToolMaterial;
 import net.minecraft.world.item.alchemy.PotionContents;
 import net.minecraft.world.item.component.DamageResistant;
 import net.minecraft.world.item.component.Tool;
+import net.minecraft.world.item.enchantment.Enchantment;
+import net.minecraft.world.item.enchantment.Enchantments;
+import net.minecraft.world.item.enchantment.ItemEnchantments;
 import net.minecraft.world.level.block.Blocks;
 
 import java.util.HashMap;
@@ -101,20 +104,14 @@ public class DisenchantedItems {
             )
     );
 
-    public static final Item SHARD_OF_MALICE = register("shard_of_malice", properties -> new
-                    Item(properties
+    public static final Item SIN_OF_MALICE = register("shard_of_malice", properties -> new
+            SinOfMaliceItem(properties
                     .stacksTo(1)
             )
     );
 
-    public static final Item SHARD_OF_AVARICE = register("shard_of_avarice", properties -> new
-                    Item(properties
-                    .stacksTo(1)
-            )
-    );
-
-    public static final Item SHARD_OF_CONCEIT = register("shard_of_conceit", properties -> new
-                    Item(properties
+    public static final Item SIN_OF_AVARICE = register("shard_of_avarice", properties -> new
+            SinOfAvariceItem(properties
                     .stacksTo(1)
             )
     );
@@ -124,9 +121,8 @@ public class DisenchantedItems {
     public static final Item FRACTURED_SHARD = register("fractured_shard", properties -> new FracturedShardItem(properties));
     public static final Item AERIALITE_SHARD = register("aerialite_shard", properties -> new AerialiteShardItem(properties));
     public static final Item HOLLOW_CRYSTAL = register("hollow_crystal", properties -> new HollowCrystalItem(properties));
-    public static final Item HERETIC_CRYSTAL = register("heretic_crystal", properties -> new HereticCrystalItem(properties));
-    public static final Item COVERTOUS_CRYSTAL = register("covertous_crystal", properties -> new CovertousCrystalItem(properties));
-    public static final Item GILDED_CRYSTAL = register("gilded_shard", properties -> new GildedCrystalItem(properties));
+    public static final Item HERETIC_SHARD = register("heretic_shard", properties -> new HereticShardItem(properties));
+    public static final Item COVERTOUS_SHARD = register("covertous_shard", properties -> new CovertousShardItem(properties));
     public static final Item CRYSTALLISED_AFFINITY = register("crystallised_affinity", Item::new);
     public static final Item ENCHANTED_ECHO_SHARD = register("enchanted_echo_shard", properties -> new EnchantedEchoShardItem(properties));
 
@@ -153,6 +149,7 @@ public class DisenchantedItems {
                     .stacksTo(1)
                     .component(DisenchantedDataComponents.ARMOR_BOX_CONTENTS, ArmorBoxContents.EMPTY)
     ));
+
     public static final Item TWO_SPLASH_POTION_BUNDLE = register("two_splash_potion_bundle", properties -> new ThreeSplashPotionBundleItem(
             properties
                     .stacksTo(1)
@@ -183,13 +180,11 @@ public class DisenchantedItems {
             properties
                     .stacksTo(1)
     ));
-    public static final Item SOUL_CLEAVE_GLAIVE = register("soul_cleave_glaive", properties -> new SoulCleaveGlaive(
+    public static final Item SOUL_CLEAVE_GLAIVE = register("soul_cleave_glaive", properties -> new Item(
             properties
                     .stacksTo(1)
     ));
     public static final Item MARK_OF_BENEFACTOR = register("mark_of_the_benefactor", Item::new);
-
-
 
     private static Item register(String name, Function<Item.Properties, Item> function) {
         Identifier id = DisenchantedMain.id(name);

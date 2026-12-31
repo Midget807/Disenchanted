@@ -13,12 +13,10 @@ public enum ShardType {
             "The Abyss Stares Back. The Scylla Fang has Emerged.", AbyssopalegicShardItem::finishRitual),
     INFERNAL("infernal", "Infernal Shard", ParticleTypes.FLAME,
             "The Draconic Inferno Blazes. The Draconian Edge has Manifested.", InfernalShardItem::finishRitual),
-    HERETIC("heretic", "Heretic Crystal", new DustParticleOptions( 0xAA0000, 1.0F),
-            "Ancient blood hungers for retribution. The Blood Tithe has Manifested.", HereticCrystalItem::finishRitual),
-    COVERTOUS("tempest", "Tempest Fragment", ParticleTypes.POOF,
-            "The ceaseless storm reaches it's zenith. The Storm's Eye has made Landfall.", CovertousCrystalItem::finishRitual),
-    GILDED("unstable", "Unstable Fragment", ParticleTypes.POOF,
-            "§k123§r Reality unthreads. The Dissonance has Entered. §k123§r", HereticCrystalItem::finishRitual);
+    HERETIC("heretic", "Heretic Shard", new DustParticleOptions( 0xAA0000, 1.0F),
+            "Ancient blood hungers for retribution. The Sin of Malice has Manifested.", HereticShardItem::finishRitual),
+    COVERTOUS("covertous", "Covertous Shard", new DustParticleOptions( 0x006400, 1.0F),
+            "The ceaseless greed of man blights the world. The Sin of Avarice has Manifested.", CovertousShardItem::finishRitual);
 
     @FunctionalInterface
     public interface Finisher {

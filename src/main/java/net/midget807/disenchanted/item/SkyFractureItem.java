@@ -1,5 +1,6 @@
 package net.midget807.disenchanted.item;
 
+import net.midget807.disenchanted.registry.DisenchantedModEffects;
 import net.minecraft.client.resources.sounds.Sound;
 import net.minecraft.client.resources.sounds.SoundEventRegistration;
 import net.minecraft.core.Holder;
@@ -93,9 +94,9 @@ public class SkyFractureItem extends Item {
             mob.hurtServer(serverLevel, source, 15.0F);
             mob.addEffect(
                     new MobEffectInstance(
-                            MobEffects.SLOWNESS,
+                            DisenchantedModEffects.STUN,
                             20*2,
-                            5,
+                            0,
                             false,
                             true,
                             true

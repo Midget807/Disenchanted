@@ -21,8 +21,8 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.AABB;
 
-public class CovertousCrystalItem extends Item {
-        public CovertousCrystalItem(Properties properties) {
+public class CovertousShardItem extends Item {
+        public CovertousShardItem(Properties properties) {
             super(properties.stacksTo(1));
         }
 
@@ -41,7 +41,7 @@ public class CovertousCrystalItem extends Item {
                     if (RitualManager.isClaimed(ShardType.COVERTOUS.id())) {
                         if (player != null) {
 
-                            Component message = Component.literal("The ceaseless storm continues raging, it's power has already manifested.").withColor(0xAA0000);
+                            Component message = Component.literal("The product of human greed has already manifested.").withColor(0xAA0000);
 
                             player.sendSystemMessage(message);
 
@@ -110,7 +110,7 @@ public class CovertousCrystalItem extends Item {
 
                     if (player != null) {
 
-                        Component message = Component.literal("A ceaseless storm begins to brew...").withColor(0xAA0000);
+                        Component message = Component.literal("Human greed begins to congregate...").withColor(0xAA0000);
 
                         for (ServerPlayer p : serverLevel.getServer().getPlayerList().getPlayers()) {
                             p.sendSystemMessage(message);
@@ -150,7 +150,7 @@ public class CovertousCrystalItem extends Item {
 
         public static void finishRitual(ServerLevel serverLevel, BlockPos pos) {
 
-            ItemStack dropStack = new ItemStack(DisenchantedItems.SHARD_OF_AVARICE);
+            ItemStack dropStack = new ItemStack(DisenchantedItems.SIN_OF_AVARICE);
 
             ItemEntity itemEntity = new ItemEntity(
                     serverLevel,

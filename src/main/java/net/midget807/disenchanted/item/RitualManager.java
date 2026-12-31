@@ -33,7 +33,7 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
 public class RitualManager {
-    public static final long RITUAL_TICKS = 20*15*60;
+    public static final long RITUAL_TICKS = 20*60*15;
 
     public record Ritual(String id, String dimension, BlockPos pos, long endTick) {
     }
@@ -95,6 +95,7 @@ public class RitualManager {
 
 
     public static void tick(MinecraftServer server) {
+        if (RitualBarrierManager.tick(server)) save(server);
         boolean changed = false;
         Iterator<Ritual> it = ACTIVE.iterator();
 
@@ -193,6 +194,7 @@ public class RitualManager {
 
     private static void complete(MinecraftServer server, ServerLevel level, Ritual ritual, ShardType type) {
         removeTimerText(level, ritual.pos());
+        RitualBarrierManager.add(level, ritual.pos());
 
         Vec3 center = Vec3.atCenterOf(ritual.pos());
 
@@ -232,6 +234,12 @@ public class RitualManager {
             CLAIMED.keySet().removeIf(string -> string.equals(ritual.id));
         }
 
+        RitualBarrierManager.ACTIVE.removeIf(b -> {
+            if (!b.pos.equals(ritual.pos())) return false;
+            RitualBarrierManager.release(server, b);
+            return true;
+        });
+
         save(server);
 
     }
@@ -246,6 +254,9 @@ public class RitualManager {
         TIMER_STANDS.clear();
         CLAIMED.clear();
         ACTIVE.clear();
+
+        RitualBarrierManager.ACTIVE.forEach(b -> RitualBarrierManager.release(server, b));
+        RitualBarrierManager.ACTIVE.clear();
 
         save(server);
 
@@ -277,6 +288,10 @@ public class RitualManager {
             BlockPos p = e.getKey();
             lines.add("stand|" + p.getX() + "|" + p.getY() + "|" + p.getZ() + "|" + e.getValue());
         }
+        for (RitualBarrierManager.Barrier b : RitualBarrierManager.ACTIVE) {
+            lines.add("barrier|" + b.dimension + "|" + b.pos.getX() + "|" + b.pos.getY()
+                    + "|" + b.pos.getZ() + "|" + b.endTick);
+        }
         try {
             Files.write(file(server), lines);
         } catch (IOException e) {
@@ -288,6 +303,7 @@ public class RitualManager {
         CLAIMED.clear();
         ACTIVE.clear();
         TIMER_STANDS.clear();
+        RitualBarrierManager.ACTIVE.clear();
 
         Path path = file(server);
         if (!Files.exists(path)) {
@@ -308,6 +324,11 @@ public class RitualManager {
                     TIMER_STANDS.put(
                             new BlockPos(Integer.parseInt(p[1]), Integer.parseInt(p[2]), Integer.parseInt(p[3])),
                             UUID.fromString(p[4]));
+                }
+                else if (p[0].equals("barrier") && p.length >= 6) {
+                    RitualBarrierManager.ACTIVE.add(new RitualBarrierManager.Barrier(p[1],
+                            new BlockPos(Integer.parseInt(p[2]), Integer.parseInt(p[3]), Integer.parseInt(p[4])),
+                            Long.parseLong(p[5])));
                 }
             }
         } catch (IOException | IllegalArgumentException e) {

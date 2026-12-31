@@ -43,9 +43,8 @@ public class DisenchantedItemComponentListener {
             context.modify(DisenchantedItems.FRACTURED_SHARD, builder -> modifyFracturedShard(builder));
             context.modify(DisenchantedItems.ENCHANTED_ECHO_SHARD, builder -> modifyEnchantedEchoShard(builder));
             context.modify(DisenchantedItems.HOLLOW_CRYSTAL, builder -> modifyHollowCrystal(builder));
-            context.modify(DisenchantedItems.HERETIC_CRYSTAL, builder -> modifyHereticCrystal(builder));
-            context.modify(DisenchantedItems.COVERTOUS_CRYSTAL, builder -> modifyCovertousCrystal(builder));
-            context.modify(DisenchantedItems.GILDED_CRYSTAL, builder -> modifyGildedCrystal(builder));
+            context.modify(DisenchantedItems.HERETIC_SHARD, builder -> modifyHereticShard(builder));
+            context.modify(DisenchantedItems.COVERTOUS_SHARD, builder -> modifyCovertousShard(builder));
             //context.modify(DisenchantedItems.AERIALITE_SHARD, builder -> modifyAerialiteShard(builder));
 
             context.modify(DisenchantedItems.TERMINATOR, builder -> modifyTerminator(builder));
@@ -555,7 +554,7 @@ public class DisenchantedItemComponentListener {
 
     }
 
-    private static void modifyHereticCrystal(DataComponentMap.Builder builder) {
+    private static void modifyHereticShard(DataComponentMap.Builder builder) {
 
         builder.set(DataComponents.RARITY, Rarity.EPIC);
         builder.set(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true);
@@ -565,8 +564,8 @@ public class DisenchantedItemComponentListener {
         )));
 
         builder.set(DisenchantedDataComponents.EXPANDABLE_TOOLTIP, ExpandableTooltip.create(List.of(
-                Component.literal("Holds the fragmented power within the ").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY)),
-                Component.literal("Shard of Malice").withStyle(Style.EMPTY.withColor(ChatFormatting.GOLD).withItalic(Boolean.TRUE)),
+                Component.literal("Manifests the ").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY)),
+                Component.literal("Sin of Malice").withStyle(Style.EMPTY.withColor(ChatFormatting.GOLD).withItalic(Boolean.TRUE)),
                 Component.literal(". \\n \\n Use this item at the ").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY)),
                 Component.literal("mythic altar ").withStyle(Style.EMPTY.withColor(ChatFormatting.WHITE)),
                 Component.literal("to begin a ").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY)),
@@ -579,7 +578,7 @@ public class DisenchantedItemComponentListener {
 
     }
 
-    private static void modifyCovertousCrystal(DataComponentMap.Builder builder) {
+    private static void modifyCovertousShard(DataComponentMap.Builder builder) {
 
         builder.set(DataComponents.RARITY, Rarity.EPIC);
         builder.set(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true);
@@ -589,8 +588,8 @@ public class DisenchantedItemComponentListener {
         )));
 
         builder.set(DisenchantedDataComponents.EXPANDABLE_TOOLTIP, ExpandableTooltip.create(List.of(
-                Component.literal("Holds the fragmented power within the ").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY)),
-                Component.literal("Shard of Avarice").withStyle(Style.EMPTY.withColor(ChatFormatting.GOLD).withItalic(Boolean.TRUE)),
+                Component.literal("Manifests the ").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY)),
+                Component.literal("Sin of Avarice").withStyle(Style.EMPTY.withColor(ChatFormatting.GOLD).withItalic(Boolean.TRUE)),
                 Component.literal(". \\n \\n Use this item at the ").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY)),
                 Component.literal("mythic altar ").withStyle(Style.EMPTY.withColor(ChatFormatting.WHITE)),
                 Component.literal("to begin a ").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY)),
@@ -603,29 +602,6 @@ public class DisenchantedItemComponentListener {
 
     }
 
-    private static void modifyGildedCrystal(DataComponentMap.Builder builder) {
-
-        builder.set(DataComponents.RARITY, Rarity.EPIC);
-        builder.set(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true);
-
-        builder.set(DataComponents.LORE, new ItemLore(List.of(
-                Component.literal("Mythic Ritual Shard").withStyle(Style.EMPTY.withColor(ChatFormatting.DARK_GRAY).withItalic(false))
-        )));
-
-        builder.set(DisenchantedDataComponents.EXPANDABLE_TOOLTIP, ExpandableTooltip.create(List.of(
-                Component.literal("Holds the fragmented power within the ").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY)),
-                Component.literal("Shard of Conceit").withStyle(Style.EMPTY.withColor(ChatFormatting.GOLD).withItalic(Boolean.TRUE)),
-                Component.literal(". \\n \\n Use this item at the ").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY)),
-                Component.literal("mythic altar ").withStyle(Style.EMPTY.withColor(ChatFormatting.WHITE)),
-                Component.literal("to begin a ").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY)),
-                Component.literal("summoning ritual. ").withStyle(Style.EMPTY.withColor(ChatFormatting.WHITE)),
-                Component.literal("You will gain ").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY)),
-                Component.literal("Resistance I ").withStyle(Style.EMPTY.withColor(ChatFormatting.DARK_PURPLE)),
-                Component.literal("for the duration of the ritual. \\n \\n  ").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY)),
-                Component.literal("Be warned! Beginning a ritual will alert all online players...").withStyle(Style.EMPTY.withColor(ChatFormatting.DARK_RED).withItalic(Boolean.TRUE))
-        )));
-
-    }
 
     private static void modifyTerminator(DataComponentMap.Builder builder) {
 

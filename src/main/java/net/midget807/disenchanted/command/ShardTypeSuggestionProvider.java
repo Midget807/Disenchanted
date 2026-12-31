@@ -15,7 +15,9 @@ public class ShardTypeSuggestionProvider implements SuggestionProvider<CommandSo
     public static final Iterable<String> SHARD_TYPE_IDS = List.of(
             ShardType.FRACTURED.id(),
             ShardType.ABYSSOPALEGIC.id(),
-            ShardType.INFERNAL.id()
+            ShardType.INFERNAL.id(),
+            ShardType.COVERTOUS.id(),
+            ShardType.HERETIC.id()
     );
 
     @Override

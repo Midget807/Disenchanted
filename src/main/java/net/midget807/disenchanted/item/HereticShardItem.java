@@ -21,8 +21,8 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.AABB;
 
-public class HereticCrystalItem extends Item {
-    public HereticCrystalItem(Properties properties) {
+public class HereticShardItem extends Item {
+    public HereticShardItem(Properties properties) {
         super(properties.stacksTo(1));
     }
 
@@ -150,7 +150,7 @@ public class HereticCrystalItem extends Item {
 
     public static void finishRitual(ServerLevel serverLevel, BlockPos pos) {
 
-        ItemStack dropStack = new ItemStack(DisenchantedItems.SHARD_OF_MALICE);
+        ItemStack dropStack = new ItemStack(DisenchantedItems.SIN_OF_MALICE);
 
         ItemEntity itemEntity = new ItemEntity(
                 serverLevel,

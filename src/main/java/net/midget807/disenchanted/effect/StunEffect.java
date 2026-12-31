@@ -1,6 +1,7 @@
 package net.midget807.disenchanted.effect;
 
 import net.fabricmc.fabric.api.event.player.*;
+import net.midget807.disenchanted.registry.DisenchantedModEffects;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionResult;
@@ -51,7 +52,7 @@ public class StunEffect extends MobEffect {
     }
 
     private static boolean stunned(Player player) {
-        return player.hasEffect(ModEffects.STUN);
+        return player.hasEffect(DisenchantedModEffects.STUN);
     }
 
     public static void register() {

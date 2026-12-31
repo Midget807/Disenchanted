@@ -396,6 +396,43 @@ public class DisenchantedRecipeProvider extends FabricRecipeProvider {
                         .define('C', Ingredient.of(AMETHYST_SHARD))
                         .unlockedBy("has_amethyst", this.has(AMETHYST_SHARD))
                         .save(this.output);
+
+                this.shaped(RecipeCategory.MISC, HOLLOW_CRYSTAL, 1)
+                        .pattern(" SN")
+                        .pattern("SCS")
+                        .pattern("NS ")
+                        .define('S',Ingredient.of(PRISMARINE_SHARD))
+                        .define('C',Ingredient.of(CRYSTALLISED_AFFINITY))
+                        .define('N',Ingredient.of(NETHERITE_SCRAP))
+                        .unlockedBy("has_amethyst", this.has(AMETHYST_SHARD))
+                        .save(this.output);
+
+                this.shaped(RecipeCategory.MISC, HERETIC_SHARD, 1)
+                        .pattern(" ZR")
+                        .pattern("GHF")
+                        .pattern("RT ")
+                        .define('R',Ingredient.of(RESIN_CLUMP))
+                        .define('Z',Ingredient.of(ZOMBIE_HEAD))
+                        .define('G',Ingredient.of(GHAST_TEAR))
+                        .define('F',Ingredient.of(RABBIT_FOOT))
+                        .define('T',Ingredient.of(TURTLE_SCUTE))
+                        .define('H',Ingredient.of(HOLLOW_CRYSTAL))
+                        .unlockedBy("has_amethyst", this.has(AMETHYST_SHARD))
+                        .save(this.output);
+
+                this.shaped(RecipeCategory.MISC, COVERTOUS_SHARD, 1)
+                        .pattern(" AV")
+                        .pattern("BHD")
+                        .pattern("VG ")
+                        .define('V',Ingredient.of(VILLAGER_SPAWN_EGG))
+                        .define('H',Ingredient.of(HOLLOW_CRYSTAL))
+                        .define('A',Ingredient.of(ANCIENT_DEBRIS))
+                        .define('D',Ingredient.of(DIAMOND_BLOCK))
+                        .define('B',Ingredient.of(GILDED_BLACKSTONE))
+                        .define('G',Ingredient.of(GOLD_BLOCK))
+                        .unlockedBy("has_amethyst", this.has(AMETHYST_SHARD))
+                        .save(this.output);
+
                 this.shaped(RecipeCategory.MISC, ENCHANTED_ECHO_SHARD, 1)
                         .group("equipment")
                         .pattern(" SH")
@@ -407,12 +444,14 @@ public class DisenchantedRecipeProvider extends FabricRecipeProvider {
                         .define('H', Ingredient.of(HEAVY_CRYSTAL))
                         .unlockedBy("has_amethyst", this.has(AMETHYST_SHARD))
                         .save(this.output);
+
                 this.shapeless(RecipeCategory.MISC, PUFFERFISH, 1)
                         .requires(ItemTags.FISHES)
                         .requires(DisenchantedTags.Items.PRICKLY)
                         .unlockedBy("has_fishes", this.has(ItemTags.FISHES))
                         .unlockedBy("has_prickly", this.has(DisenchantedTags.Items.PRICKLY))
                         .save(this.output);
+
                 this.shapeless(RecipeCategory.MISC, PUFFERFISH_BUCKET, 1)
                         .requires(PUFFERFISH)
                         .requires(BUCKET)

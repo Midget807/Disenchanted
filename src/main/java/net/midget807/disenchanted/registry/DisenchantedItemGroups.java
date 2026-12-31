@@ -43,18 +43,16 @@ public class DisenchantedItemGroups {
                 output.accept(SKY_FRACTURE);
                 output.accept(SCYLLA);
                 output.accept(AEROLITE_MACE);
-                output.accept(SHARD_OF_MALICE);
-                output.accept(SHARD_OF_AVARICE);
-                output.accept(SHARD_OF_CONCEIT);
+                output.accept(SIN_OF_MALICE);
+                output.accept(SIN_OF_AVARICE);
 
                 output.accept(ABYSSAL_FANG);
                 output.accept(INFERNAL_SHARD);
                 output.accept(FRACTURED_SHARD);
                 output.accept(AERIALITE_SHARD);
                 output.accept(HOLLOW_CRYSTAL);
-                output.accept(HERETIC_CRYSTAL);
-                output.accept(COVERTOUS_CRYSTAL);
-                output.accept(GILDED_CRYSTAL);
+                output.accept(HERETIC_SHARD);
+                output.accept(COVERTOUS_SHARD);
                 output.accept(CRYSTALLISED_AFFINITY);
                 output.accept(ENCHANTED_ECHO_SHARD);
 
@@ -111,10 +109,10 @@ public class DisenchantedItemGroups {
                     INFERNAL_SHARD,
                     FRACTURED_SHARD,
                     ENCHANTED_ECHO_SHARD,
+                    CRYSTALLISED_AFFINITY,
                     HOLLOW_CRYSTAL,
-                    HERETIC_CRYSTAL,
-                    COVERTOUS_CRYSTAL,
-                    GILDED_CRYSTAL
+                    HERETIC_SHARD,
+                    COVERTOUS_SHARD
             );
             output.insertAfter(STRING,
                     HIGH_TENSILE_STRING
@@ -126,9 +124,8 @@ public class DisenchantedItemGroups {
                     DRACONIAN_EDGE,
                     SCYLLA,
                     SKY_FRACTURE,
-                    SHARD_OF_MALICE,
-                    SHARD_OF_AVARICE,
-                    SHARD_OF_CONCEIT
+                    SIN_OF_MALICE,
+                    SIN_OF_AVARICE
             );
             output.insertAfter(BOW, LONGBOW);
             output.insertAfter(CROSSBOW, HEAVY_CROSSBOW);

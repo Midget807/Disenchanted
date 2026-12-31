@@ -1,5 +1,6 @@
 package net.midget807.disenchanted.item;
 
+import net.midget807.disenchanted.registry.DisenchantedModEffects;
 import net.minecraft.client.multiplayer.chat.report.ReportEnvironment;
 import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponents;
@@ -291,9 +292,9 @@ public class DraconianEdgeItem extends Item {
             );
             target.addEffect(
                     new MobEffectInstance(
-                            MobEffects.SLOWNESS,
+                            DisenchantedModEffects.STUN,
                             20*2,
-                            5,
+                            0,
                             false,
                             true,
                             true

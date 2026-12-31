@@ -3,7 +3,9 @@ package net.midget807.disenchanted;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
-import net.midget807.disenchanted.effect.ModEffects;
+import net.midget807.disenchanted.item.RitualBarrierManager;
+import net.midget807.disenchanted.item.SinOfMaliceItem;
+import net.midget807.disenchanted.registry.DisenchantedModEffects;
 import net.midget807.disenchanted.event.DefaultItemComponentListener;
 import net.midget807.disenchanted.event.DisenchantedItemComponentListener;
 import net.midget807.disenchanted.event.LootTableListener;
@@ -47,6 +49,7 @@ public class DisenchantedMain implements ModInitializer {
 		DisenchantedSounds.registerModSounds();
 		DisenchantedNetworking.registerModNetworkingServerside();
 		DisenchantedCommands.registerModCommands();
+		DisenchantedModEffects.registerEffects();
 
 		DefaultItemComponentListener.execute();
 		DisenchantedItemComponentListener.execute();
@@ -55,12 +58,13 @@ public class DisenchantedMain implements ModInitializer {
 		ServerTickEventListener.execute();
 		ServerLifecycleEventListener.execute();
 
-		ModEffects.registerEffects();
 
 		ServerLifecycleEvents.SERVER_STARTED.register(RitualManager::load);
 		ServerTickEvents.END_SERVER_TICK.register(RitualManager::tick);
-
+		RitualBarrierManager.register();
 		MaceCooldownEvents.register();
+
+		SinOfMaliceItem.register();
 	}
 
 	public static Identifier id(String path) {
