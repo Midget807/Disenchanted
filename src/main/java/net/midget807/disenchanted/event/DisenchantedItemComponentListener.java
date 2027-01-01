@@ -704,7 +704,8 @@ public class DisenchantedItemComponentListener {
                 Component.literal("You will gain ").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY)),
                 Component.literal("Resistance I ").withStyle(Style.EMPTY.withColor(ChatFormatting.DARK_PURPLE)),
                 Component.literal("for the duration of the ritual. \\n \\n  ").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY)),
-                Component.literal("Be warned! Beginning a ritual will alert all online players...").withStyle(Style.EMPTY.withColor(ChatFormatting.DARK_RED).withItalic(Boolean.TRUE))
+                Component.literal("Be warned! Beginning a ritual will alert all online players... \\n \\n ").withStyle(Style.EMPTY.withColor(ChatFormatting.DARK_RED).withItalic(Boolean.TRUE)),
+                Component.literal("Only 2 Cyrstallied Affinity can be formed a day.").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY))
         )));
 
     }
