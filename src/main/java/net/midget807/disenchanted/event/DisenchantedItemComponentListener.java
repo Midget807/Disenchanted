@@ -19,10 +19,12 @@ import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
 import net.minecraft.world.item.component.ItemLore;
 import net.minecraft.world.item.component.TooltipDisplay;
+import net.minecraft.world.item.crafting.Ingredient;
 
 import java.util.List;
 
 import static net.minecraft.core.component.DataComponents.*;
+import static net.minecraft.world.item.Items.TURTLE_SCUTE;
 
 public class DisenchantedItemComponentListener {
     public static void execute() {
@@ -42,9 +44,12 @@ public class DisenchantedItemComponentListener {
             context.modify(DisenchantedItems.INFERNAL_SHARD, builder -> modifyInfernalShard(builder));
             context.modify(DisenchantedItems.FRACTURED_SHARD, builder -> modifyFracturedShard(builder));
             context.modify(DisenchantedItems.ENCHANTED_ECHO_SHARD, builder -> modifyEnchantedEchoShard(builder));
-            context.modify(DisenchantedItems.HOLLOW_CRYSTAL, builder -> modifyHollowCrystal(builder));
+            context.modify(DisenchantedItems.GREATER_AMETHYST_SHARD, builder -> modifyGreaterAmethystShard(builder));
+            context.modify(DisenchantedItems.CRYSTALLISED_AFFINITY, builder -> modifyCrystallisedAffinity(builder));
             context.modify(DisenchantedItems.HERETIC_SHARD, builder -> modifyHereticShard(builder));
+            context.modify(DisenchantedItems.SIN_OF_MALICE, builder -> modifySinofMalice(builder));
             context.modify(DisenchantedItems.COVERTOUS_SHARD, builder -> modifyCovertousShard(builder));
+            context.modify(DisenchantedItems.SIN_OF_AVARICE, builder -> modifySinOfAvarice(builder));
             //context.modify(DisenchantedItems.AERIALITE_SHARD, builder -> modifyAerialiteShard(builder));
 
             context.modify(DisenchantedItems.TERMINATOR, builder -> modifyTerminator(builder));
@@ -455,6 +460,95 @@ public class DisenchantedItemComponentListener {
 
     }
 
+    private static void modifySinofMalice(DataComponentMap.Builder builder) {
+
+        builder.set(DataComponents.ITEM_NAME, Component.empty()
+                .append(Component.literal("S").withColor(0xAA0000))
+                .append(Component.literal("i").withColor(0xC40606))
+                .append(Component.literal("n ").withColor(0xCA0C0C))
+                .append(Component.literal("O").withColor(0xD11212))
+                .append(Component.literal("f ").withColor(0xD71919))
+                .append(Component.literal("M").withColor(0xDE1F1F))
+                .append(Component.literal("a").withColor(0xE42525))
+                .append(Component.literal("l").withColor(0xEA2C2C))
+                .append(Component.literal("i").withColor(0xF13232))
+                .append(Component.literal("c").withColor(0xF73838))
+                .append(Component.literal("e ").withColor(0xFF5555))
+        );
+        builder.set(DataComponents.CUSTOM_NAME, Component.empty().withStyle(style -> style.withItalic(false))
+                .append(Component.literal("S").withColor(0xAA0000))
+                .append(Component.literal("i").withColor(0xC40606))
+                .append(Component.literal("n ").withColor(0xCA0C0C))
+                .append(Component.literal("O").withColor(0xD11212))
+                .append(Component.literal("f ").withColor(0xD71919))
+                .append(Component.literal("M").withColor(0xDE1F1F))
+                .append(Component.literal("a").withColor(0xE42525))
+                .append(Component.literal("l").withColor(0xEA2C2C))
+                .append(Component.literal("i").withColor(0xF13232))
+                .append(Component.literal("c").withColor(0xF73838))
+                .append(Component.literal("e ").withColor(0xFF5555))
+        );
+        builder.set(DataComponents.RARITY, Rarity.EPIC);
+        builder.set(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true);
+        builder.set(DataComponents.REPAIR_COST, 999);
+        builder.set(DataComponents.UNBREAKABLE, Unit.INSTANCE);
+        builder.set(DisenchantedDataComponents.EXPANDABLE_TOOLTIP, ExpandableTooltip.create(List.of(
+                Component.literal("Blood Tithe \\n").withColor(0x8B0000),
+                Component.literal("On Shift-Right Click: Consumes 4 of the wielder's hearts to apply Haemorrhaged to all players within 10 blocks for 90s. \\n").withColor(0xFFFFFF),
+                Component.literal("Haemorrhaged temporarily removes 3 max hearts whilst obscuring health, hunger, and potion effect displays. \\n \\n").withColor(0xFFFFFF),
+                Component.literal("Frenzy \\n").withColor(0x8B0000),
+                Component.literal("Whilst in Offhand: Reduces wind charge cooldown to 0.5s, golden apple cooldown to 2s, and mace cooldown to 30s.").withColor(0xFFFFFF)
+        )));
+
+    }
+
+    private static void modifySinOfAvarice(DataComponentMap.Builder builder) {
+
+        builder.set(DataComponents.ITEM_NAME, Component.empty()
+                .append(Component.literal("S").withColor(0x00AA00))
+                .append(Component.literal("i").withColor(0x05C305))
+                .append(Component.literal("n ").withColor(0x0BC90B))
+                .append(Component.literal("O").withColor(0x11CF11))
+                .append(Component.literal("f ").withColor(0x16D516))
+                .append(Component.literal("A").withColor(0x1CDB1C))
+                .append(Component.literal("v").withColor(0x22E022))
+                .append(Component.literal("a").withColor(0x28E628))
+                .append(Component.literal("r").withColor(0x2DEC2D))
+                .append(Component.literal("i").withColor(0x33F233))
+                .append(Component.literal("c").withColor(0x39F839))
+                .append(Component.literal("e").withColor(0x55FF55))
+        );
+        builder.set(DataComponents.CUSTOM_NAME, Component.empty().withStyle(style -> style.withItalic(false))
+                .append(Component.literal("S").withColor(0x00AA00))
+                .append(Component.literal("i").withColor(0x05C305))
+                .append(Component.literal("n ").withColor(0x0BC90B))
+                .append(Component.literal("O").withColor(0x11CF11))
+                .append(Component.literal("f ").withColor(0x16D516))
+                .append(Component.literal("A").withColor(0x1CDB1C))
+                .append(Component.literal("v").withColor(0x22E022))
+                .append(Component.literal("a").withColor(0x28E628))
+                .append(Component.literal("r").withColor(0x2DEC2D))
+                .append(Component.literal("i").withColor(0x33F233))
+                .append(Component.literal("c").withColor(0x39F839))
+                .append(Component.literal("e").withColor(0x55FF55))
+        );
+        builder.set(DataComponents.RARITY, Rarity.EPIC);
+        builder.set(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true);
+        builder.set(DataComponents.REPAIR_COST, 999);
+        builder.set(DataComponents.UNBREAKABLE, Unit.INSTANCE);
+        builder.set(DisenchantedDataComponents.EXPANDABLE_TOOLTIP, ExpandableTooltip.create(List.of(
+                Component.literal("Deluding Greed \\n").withColor(0x009C12),
+                Component.literal("On Shift-Right Clicking a Player: Applies Ill-Fated for 45s to the player within 7 blocks. \\n").withColor(0xFFFFFF),
+                Component.literal("Consumes 10 Avarice. \\n").withColor(0xFFFFFF),
+                Component.literal("Ill-Fated causes 45% of all actions to fail. \\n \\n").withColor(0xFFFFFF),
+                Component.literal("Avarice's Absolution \\n").withColor(0x009C12),
+                Component.literal("When Above 5 Avarice: Gain immunity to debuffs. \\n \\n").withColor(0xFFFFFF),
+                Component.literal("Avarice attempts to charge every 12s, consuming gold ingots or emeralds for 0.5 Avarice, diamonds for 1 Avarice, and Netherite Scrap for 2 Avarice per charge. \\n \\n").withColor(0xFFFFFF)
+
+        )));
+
+    }
+
     private static void modifyAbyssopalegicShard(DataComponentMap.Builder builder) {
 
         builder.set(DataComponents.RARITY, Rarity.EPIC);
@@ -543,17 +637,6 @@ public class DisenchantedItemComponentListener {
 
     }
 
-    private static void modifyHollowCrystal(DataComponentMap.Builder builder) {
-
-        builder.set(DataComponents.RARITY, Rarity.RARE);
-        builder.set(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true);
-
-        builder.set(DisenchantedDataComponents.EXPANDABLE_TOOLTIP, ExpandableTooltip.create(List.of(
-                Component.literal("An empty crystal that is capable of containing immense power.").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY))
-        )));
-
-    }
-
     private static void modifyHereticShard(DataComponentMap.Builder builder) {
 
         builder.set(DataComponents.RARITY, Rarity.EPIC);
@@ -598,6 +681,43 @@ public class DisenchantedItemComponentListener {
                 Component.literal("Resistance I ").withStyle(Style.EMPTY.withColor(ChatFormatting.DARK_PURPLE)),
                 Component.literal("for the duration of the ritual. \\n \\n  ").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY)),
                 Component.literal("Be warned! Beginning a ritual will alert all online players...").withStyle(Style.EMPTY.withColor(ChatFormatting.DARK_RED).withItalic(Boolean.TRUE))
+        )));
+
+    }
+
+    private static void modifyGreaterAmethystShard(DataComponentMap.Builder builder) {
+
+        builder.set(DataComponents.RARITY, Rarity.RARE);
+        builder.set(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true);
+
+        builder.set(DataComponents.LORE, new ItemLore(List.of(
+                Component.literal("Mythic Ritual Shard").withStyle(Style.EMPTY.withColor(ChatFormatting.DARK_GRAY).withItalic(false))
+        )));
+
+        builder.set(DisenchantedDataComponents.EXPANDABLE_TOOLTIP, ExpandableTooltip.create(List.of(
+                Component.literal("Concentrates enchanted power to form ").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY)),
+                Component.literal("Crystallised Affinity").withStyle(Style.EMPTY.withColor(ChatFormatting.GOLD).withItalic(Boolean.TRUE)),
+                Component.literal(". \\n \\n Use this item at the ").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY)),
+                Component.literal("mythic altar ").withStyle(Style.EMPTY.withColor(ChatFormatting.WHITE)),
+                Component.literal("to begin a ").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY)),
+                Component.literal("summoning ritual. ").withStyle(Style.EMPTY.withColor(ChatFormatting.WHITE)),
+                Component.literal("You will gain ").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY)),
+                Component.literal("Resistance I ").withStyle(Style.EMPTY.withColor(ChatFormatting.DARK_PURPLE)),
+                Component.literal("for the duration of the ritual. \\n \\n  ").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY)),
+                Component.literal("Be warned! Beginning a ritual will alert all online players...").withStyle(Style.EMPTY.withColor(ChatFormatting.DARK_RED).withItalic(Boolean.TRUE))
+        )));
+
+    }
+
+    private static void modifyCrystallisedAffinity(DataComponentMap.Builder builder) {
+
+        builder.set(DataComponents.RARITY, Rarity.EPIC);
+        builder.set(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true);
+
+        builder.set(DisenchantedDataComponents.EXPANDABLE_TOOLTIP, ExpandableTooltip.create(List.of(
+                Component.literal("Shift-right click to consume and gain a ").withStyle(Style.EMPTY.withColor(ChatFormatting.WHITE)),
+                Component.literal("permanent heart. \\n ").withStyle(Style.EMPTY.withColor(ChatFormatting.GOLD).withItalic(Boolean.TRUE)),
+                Component.literal("(Max 13 hearts)").withStyle(Style.EMPTY.withColor(ChatFormatting.GRAY))
         )));
 
     }

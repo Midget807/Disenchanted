@@ -1,10 +1,13 @@
 package net.midget807.disenchanted.item;
 
+import net.midget807.disenchanted.registry.DisenchantedItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.item.ItemStack;
 
 public enum ShardType {
     FRACTURED("fractured", "Fractured Shard", ParticleTypes.SOUL_FIRE_FLAME,
@@ -16,7 +19,9 @@ public enum ShardType {
     HERETIC("heretic", "Heretic Shard", new DustParticleOptions( 0xAA0000, 1.0F),
             "Ancient blood hungers for retribution. The Sin of Malice has Manifested.", HereticShardItem::finishRitual),
     COVERTOUS("covertous", "Covertous Shard", new DustParticleOptions( 0x006400, 1.0F),
-            "The ceaseless greed of man blights the world. The Sin of Avarice has Manifested.", CovertousShardItem::finishRitual);
+            "The ceaseless greed of man blights the world. The Sin of Avarice has Manifested.", CovertousShardItem::finishRitual),
+    AMETHYST("amethyst", "Amethyst", new DustParticleOptions( 0x800080, 1.0F),
+            "Enchanted power concentrates at the ritual altar. A Crystalised Affinity has Formed.", GreaterAmethystShardItem::finishRitual);
 
     @FunctionalInterface
     public interface Finisher {

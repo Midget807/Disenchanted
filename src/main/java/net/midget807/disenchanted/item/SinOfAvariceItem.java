@@ -44,7 +44,7 @@ public class SinOfAvariceItem extends Item {
 
             if (!(hit instanceof EntityHitResult entityHitResult) || !(entityHitResult.getEntity() instanceof ServerPlayer target)) {
 
-                CustomData.update(DataComponents.CUSTOM_DATA, shard, tag -> tag.putFloat("avarice", getAvarice(shard)-3));
+                CustomData.update(DataComponents.CUSTOM_DATA, shard, tag -> tag.putFloat("avarice", getAvarice(shard)-2));
 
                 serverLevel.playSound(
                         null,

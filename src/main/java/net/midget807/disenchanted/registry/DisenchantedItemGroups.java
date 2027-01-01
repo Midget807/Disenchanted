@@ -50,9 +50,9 @@ public class DisenchantedItemGroups {
                 output.accept(INFERNAL_SHARD);
                 output.accept(FRACTURED_SHARD);
                 output.accept(AERIALITE_SHARD);
-                output.accept(HOLLOW_CRYSTAL);
                 output.accept(HERETIC_SHARD);
                 output.accept(COVERTOUS_SHARD);
+                output.accept(GREATER_AMETHYST_SHARD);
                 output.accept(CRYSTALLISED_AFFINITY);
                 output.accept(ENCHANTED_ECHO_SHARD);
 
@@ -109,8 +109,8 @@ public class DisenchantedItemGroups {
                     INFERNAL_SHARD,
                     FRACTURED_SHARD,
                     ENCHANTED_ECHO_SHARD,
+                    GREATER_AMETHYST_SHARD,
                     CRYSTALLISED_AFFINITY,
-                    HOLLOW_CRYSTAL,
                     HERETIC_SHARD,
                     COVERTOUS_SHARD
             );

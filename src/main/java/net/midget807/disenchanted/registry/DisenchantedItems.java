@@ -104,15 +104,17 @@ public class DisenchantedItems {
             )
     );
 
-    public static final Item SIN_OF_MALICE = register("shard_of_malice", properties -> new
+    public static final Item SIN_OF_MALICE = register("sin_of_malice", properties -> new
             SinOfMaliceItem(properties
                     .stacksTo(1)
+                    .delayedComponent(DataComponents.DAMAGE_RESISTANT, context -> new DamageResistant(context.getOrThrow(DisenchantedDamageTypeTagProvider.MYTHICS_IMMUNE_TO)))
             )
     );
 
-    public static final Item SIN_OF_AVARICE = register("shard_of_avarice", properties -> new
+    public static final Item SIN_OF_AVARICE = register("sin_of_avarice", properties -> new
             SinOfAvariceItem(properties
                     .stacksTo(1)
+                    .delayedComponent(DataComponents.DAMAGE_RESISTANT, context -> new DamageResistant(context.getOrThrow(DisenchantedDamageTypeTagProvider.MYTHICS_IMMUNE_TO)))
             )
     );
 
@@ -120,10 +122,10 @@ public class DisenchantedItems {
     public static final Item INFERNAL_SHARD = register("infernal_shard", properties -> new InfernalShardItem(properties));
     public static final Item FRACTURED_SHARD = register("fractured_shard", properties -> new FracturedShardItem(properties));
     public static final Item AERIALITE_SHARD = register("aerialite_shard", properties -> new AerialiteShardItem(properties));
-    public static final Item HOLLOW_CRYSTAL = register("hollow_crystal", properties -> new HollowCrystalItem(properties));
     public static final Item HERETIC_SHARD = register("heretic_shard", properties -> new HereticShardItem(properties));
     public static final Item COVERTOUS_SHARD = register("covertous_shard", properties -> new CovertousShardItem(properties));
-    public static final Item CRYSTALLISED_AFFINITY = register("crystallised_affinity", Item::new);
+    public static final Item GREATER_AMETHYST_SHARD = register("greater_amethyst_shard", properties -> new GreaterAmethystShardItem(properties));
+    public static final Item CRYSTALLISED_AFFINITY = register("crystallised_affinity", CrystallisedAffinityItem::new);
     public static final Item ENCHANTED_ECHO_SHARD = register("enchanted_echo_shard", properties -> new EnchantedEchoShardItem(properties));
 
     public static final Item HIGH_TENSILE_STRING = register("high_tensile_string", Item::new);

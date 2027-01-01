@@ -15,25 +15,28 @@ import java.util.Map;
 import java.util.UUID;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.game.ClientboundSetEntityMotionPacket;
-import net.minecraft.resources.Identifier;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.server.permissions.PermissionLevel;
 import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.decoration.ArmorStand;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.level.storage.LevelResource;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
 public class RitualManager {
-    public static final long RITUAL_TICKS = 20*60*15;
+    public static final long RITUAL_TICKS = 20*15;
 
     public record Ritual(String id, String dimension, BlockPos pos, long endTick) {
     }
@@ -47,7 +50,21 @@ public class RitualManager {
     public static final List<Ritual> ACTIVE = new ArrayList<>();
     private static final Map<BlockPos, UUID> TIMER_STANDS = new HashMap<>();
 
+    private static final int AMETHYST_PER_DAY = 2;
+
+    private static String amethystPrefix() {
+        return ShardType.AMETHYST.id() + ":" + java.time.LocalDate.now(RITUAL_ZONE) + ":";
+    }
+
+    private static long amethystUsedToday() {
+        String prefix = amethystPrefix();
+        return CLAIMED.keySet().stream().filter(k -> k.startsWith(prefix)).count();
+    }
+
     public static boolean isClaimed(String id) {
+        if (id.equals(ShardType.AMETHYST.id())) {
+            return amethystUsedToday() >= AMETHYST_PER_DAY;
+        }
         return CLAIMED.containsKey(id);
     }
 
@@ -66,6 +83,38 @@ public class RitualManager {
 
     private static final List<Announcement> ANNOUNCEMENTS = new ArrayList<>();
 
+    private static final String FRESH_KEY = "fresh_until";
+    private static final long GLOWING_AFTER_BARRIER = 20*60*5;
+
+    private static void markFresh(ServerLevel level, BlockPos pos) {
+        long until = level.getServer().overworld().getGameTime()
+                + RitualBarrierManager.DURATION + GLOWING_AFTER_BARRIER;
+
+        for (ItemEntity drop : level.getEntitiesOfClass(ItemEntity.class,
+                new AABB(pos).inflate(3.0), e -> e.getAge() == 0)) {
+            CustomData.update(DataComponents.CUSTOM_DATA, drop.getItem(),
+                    tag -> tag.putLong(FRESH_KEY, until));
+        }
+    }
+
+    private static void glowCarriers(MinecraftServer server) {
+        long now = server.overworld().getGameTime();
+        if (now % 20 != 0) return;
+
+        for (ServerPlayer player : server.getPlayerList().getPlayers()) {
+            for (int i = 0; i < player.getInventory().getContainerSize(); i++) {
+                long until = player.getInventory().getItem(i)
+                        .getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY)
+                        .copyTag().getLongOr(FRESH_KEY, 0L);
+
+                if (until > now) {
+                    player.addEffect(new MobEffectInstance(MobEffects.GLOWING, 40, 0));
+                    break;
+                }
+            }
+        }
+    }
+
     private static void spawnRing(ServerLevel level, ParticleOptions particle,
                                   double cx, double cy, double cz, int points, double speed) {
         for (int i = 0; i < points; i++) {
@@ -79,7 +128,10 @@ public class RitualManager {
 
     public static void start(ServerLevel level, BlockPos pos, ShardType type, String playerName) {
         String safeName = playerName.replace("|", "");
-        CLAIMED.put(type.id(), new Claim(safeName, ZonedDateTime.now().format(TIME_FORMAT)));
+        String claimKey = type == ShardType.AMETHYST
+                ? amethystPrefix() + amethystUsedToday()
+                : type.id();
+        CLAIMED.put(claimKey, new Claim(safeName, ZonedDateTime.now().format(TIME_FORMAT)));
 
         ACTIVE.add(new Ritual(type.id(), level.dimension().toString(), pos.immutable(),
                 level.getGameTime() + RITUAL_TICKS));
@@ -95,6 +147,7 @@ public class RitualManager {
 
 
     public static void tick(MinecraftServer server) {
+        glowCarriers(server);
         if (RitualBarrierManager.tick(server)) save(server);
         boolean changed = false;
         Iterator<Ritual> it = ACTIVE.iterator();
@@ -216,6 +269,7 @@ public class RitualManager {
         }
 
         type.finish(level, ritual.pos());
+        if (type != ShardType.AMETHYST) markFresh(level, ritual.pos());
 
         Component message = Component.literal(type.completeMessage()).withColor(0xFFAA00);
         for (ServerPlayer p : server.getPlayerList().getPlayers()) {
@@ -231,7 +285,7 @@ public class RitualManager {
             ACTIVE.removeIf(ritual1 -> ritual1.id.equals(ritual.id));
         }
         if (!CLAIMED.isEmpty()) {
-            CLAIMED.keySet().removeIf(string -> string.equals(ritual.id));
+            CLAIMED.keySet().removeIf(key -> key.equals(ritual.id) || key.startsWith(ritual.id + ":"));
         }
 
         RitualBarrierManager.ACTIVE.removeIf(b -> {

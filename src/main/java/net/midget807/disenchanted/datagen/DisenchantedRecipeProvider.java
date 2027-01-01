@@ -397,39 +397,39 @@ public class DisenchantedRecipeProvider extends FabricRecipeProvider {
                         .unlockedBy("has_amethyst", this.has(AMETHYST_SHARD))
                         .save(this.output);
 
-                this.shaped(RecipeCategory.MISC, HOLLOW_CRYSTAL, 1)
-                        .pattern(" SN")
-                        .pattern("SCS")
-                        .pattern("NS ")
-                        .define('S',Ingredient.of(PRISMARINE_SHARD))
-                        .define('C',Ingredient.of(CRYSTALLISED_AFFINITY))
-                        .define('N',Ingredient.of(NETHERITE_SCRAP))
-                        .unlockedBy("has_amethyst", this.has(AMETHYST_SHARD))
-                        .save(this.output);
-
                 this.shaped(RecipeCategory.MISC, HERETIC_SHARD, 1)
                         .pattern(" ZR")
-                        .pattern("GHF")
+                        .pattern("GAF")
                         .pattern("RT ")
                         .define('R',Ingredient.of(RESIN_CLUMP))
                         .define('Z',Ingredient.of(ZOMBIE_HEAD))
                         .define('G',Ingredient.of(GHAST_TEAR))
                         .define('F',Ingredient.of(RABBIT_FOOT))
                         .define('T',Ingredient.of(TURTLE_SCUTE))
-                        .define('H',Ingredient.of(HOLLOW_CRYSTAL))
+                        .define('A',Ingredient.of(CRYSTALLISED_AFFINITY))
                         .unlockedBy("has_amethyst", this.has(AMETHYST_SHARD))
                         .save(this.output);
 
                 this.shaped(RecipeCategory.MISC, COVERTOUS_SHARD, 1)
                         .pattern(" AV")
-                        .pattern("BHD")
+                        .pattern("BCD")
                         .pattern("VG ")
                         .define('V',Ingredient.of(VILLAGER_SPAWN_EGG))
-                        .define('H',Ingredient.of(HOLLOW_CRYSTAL))
+                        .define('C',Ingredient.of(CRYSTALLISED_AFFINITY))
                         .define('A',Ingredient.of(ANCIENT_DEBRIS))
                         .define('D',Ingredient.of(DIAMOND_BLOCK))
                         .define('B',Ingredient.of(GILDED_BLACKSTONE))
                         .define('G',Ingredient.of(GOLD_BLOCK))
+                        .unlockedBy("has_amethyst", this.has(AMETHYST_SHARD))
+                        .save(this.output);
+
+                this.shaped(RecipeCategory.MISC, GREATER_AMETHYST_SHARD, 1)
+                        .group("equipment")
+                        .pattern(" A ")
+                        .pattern("ASA")
+                        .pattern(" A ")
+                        .define('A', Ingredient.of(AMETHYST_SHARD))
+                        .define('S', Ingredient.of(NETHER_STAR))
                         .unlockedBy("has_amethyst", this.has(AMETHYST_SHARD))
                         .save(this.output);
 

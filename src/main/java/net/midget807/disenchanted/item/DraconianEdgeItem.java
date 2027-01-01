@@ -154,13 +154,13 @@ public class DraconianEdgeItem extends Item {
 
             long elapsed = level.getGameTime() - charge.get(owner.getUUID());
 
-            if (!owner.isShiftKeyDown() || elapsed > 80) {
+            if (!owner.isShiftKeyDown() || elapsed > 50) {
                 charge.remove(owner.getUUID());
             } else {
                 ((ServerPlayer) owner).addEffect(
                         new MobEffectInstance(
                                 MobEffects.WEAKNESS,
-                                20*3,
+                                20*2,
                                 5,
                                 false,
                                 true,
@@ -170,7 +170,7 @@ public class DraconianEdgeItem extends Item {
                 ((ServerPlayer) owner).addEffect(
                         new MobEffectInstance(
                                 MobEffects.SLOWNESS,
-                                20*3,
+                                20*2,
                                 5,
                                 false,
                                 true,
@@ -221,7 +221,7 @@ public class DraconianEdgeItem extends Item {
                             1.0F
                     );
                 }
-                if (elapsed == 45) {
+                if (elapsed == 30) {
                     owner.level().playSound(
                             null,
                             owner.getX(),
@@ -234,7 +234,7 @@ public class DraconianEdgeItem extends Item {
                     );
                 }
 
-                if (elapsed >= 60) {
+                if (elapsed >= 40) {
                     ((ServerPlayer) owner).removeEffect(
                             MobEffects.WEAKNESS
                     );

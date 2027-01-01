@@ -19,7 +19,7 @@ public class IllFatedEffect extends MobEffect {
     }
 
     public static InteractionResult attempt(Player player) {
-        if (player instanceof ServerPlayer serverPlayer && serverPlayer.hasEffect(DisenchantedModEffects.ILL_FATED) && serverPlayer.getRandom().nextFloat() < 0.4F) {
+        if (player instanceof ServerPlayer serverPlayer && serverPlayer.hasEffect(DisenchantedModEffects.ILL_FATED) && serverPlayer.getRandom().nextFloat() < 0.45F) {
             serverPlayer.containerMenu.sendAllDataToRemote();
             serverPlayer.level().playSound(
                     null,

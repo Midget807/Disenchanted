@@ -58,7 +58,6 @@ public class DisenchantedMain implements ModInitializer {
 		ServerTickEventListener.execute();
 		ServerLifecycleEventListener.execute();
 
-
 		ServerLifecycleEvents.SERVER_STARTED.register(RitualManager::load);
 		ServerTickEvents.END_SERVER_TICK.register(RitualManager::tick);
 		RitualBarrierManager.register();
