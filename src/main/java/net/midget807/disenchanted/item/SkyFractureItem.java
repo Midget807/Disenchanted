@@ -38,8 +38,6 @@ public class SkyFractureItem extends Item {
         super(properties.stacksTo(1));
     }
 
-    private final Map<UUID, Integer> fracture_marks = new HashMap<>();
-    private final Map<UUID, Long> marking_time = new HashMap<>();
 
     @Override
     public void hurtEnemy(ItemStack itemStack, LivingEntity mob, LivingEntity attacker) {
