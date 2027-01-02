@@ -8,6 +8,7 @@ import net.midget807.disenchanted.networking.ClientboundPackets;
 import net.midget807.disenchanted.networking.ServerboundPackets;
 import net.midget807.disenchanted.networking.payload.c2s.SelectArmorBoxItemC2SPayload;
 import net.midget807.disenchanted.networking.payload.c2s.SelectTripleShotItemC2SPayload;
+import net.midget807.disenchanted.networking.payload.s2c.SyncSavedCharterMarkDataPayload;
 import net.midget807.disenchanted.networking.payload.s2c.SyncSavedEnvoyDataPayload;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 
@@ -18,6 +19,8 @@ public class DisenchantedNetworking {
 
         registry.register(SyncSavedEnvoyDataPayload.TYPE, SyncSavedEnvoyDataPayload.STREAM_CODEC);
         ClientPlayNetworking.registerGlobalReceiver(SyncSavedEnvoyDataPayload.TYPE, ClientboundPackets::handleSyncSavedEnvoyData);
+        registry.register(SyncSavedCharterMarkDataPayload.TYPE, SyncSavedCharterMarkDataPayload.STREAM_CODEC);
+        ClientPlayNetworking.registerGlobalReceiver(SyncSavedCharterMarkDataPayload.TYPE, ClientboundPackets::handleSyncSavedCharterMarkData);
     }
     private static void registerServerbound(PayloadTypeRegistry<RegistryFriendlyByteBuf> registry) {
         // These are C2S

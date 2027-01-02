@@ -22,6 +22,8 @@ import net.midget807.disenchanted.registry.DisenchantedMenus;
 import net.midget807.disenchanted.registry.DisenchantedModEffects;
 import net.midget807.disenchanted.registry.DisenchantedParticles;
 import net.midget807.disenchanted.registry.client.DisenchantedKeys;
+import net.midget807.disenchanted.registry.client.DisenchantedRenderPipelines;
+import net.midget807.disenchanted.render.CharterMarkPipeline;
 import net.midget807.disenchanted.screen.FletchingScreen;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.MenuScreens;
@@ -36,7 +38,10 @@ import net.minecraft.resources.Identifier;
 public class DisenchantedClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
+        DisenchantedRenderPipelines.registerModRenderPipelines();
         DisenchantedKeys.registerModKeys();
+
+        CharterMarkPipeline.init();
 
         MenuScreens.register(DisenchantedMenus.FLETCHING, FletchingScreen::new);
 

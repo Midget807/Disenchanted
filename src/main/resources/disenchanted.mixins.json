@@ -43,7 +43,9 @@
     "client.AbstractContainerScreenMixin",
     "client.AvatarRendererMixin",
     "client.ChargeMixin",
+    "client.GameRendererMixin",
     "client.LevelExtractorMixin",
+    "client.LevelRendererMixin",
     "client.PlayerTabOverlayMixin"
   ]
 }
